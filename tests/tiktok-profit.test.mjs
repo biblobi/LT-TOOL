@@ -52,6 +52,7 @@ test('TikTok profit workspace is available behind the platform switch', () => {
     assert.match(html, /id="tkActualWeightG"/);
     assert.match(html, /id="tkStorageFee"/);
     assert.match(html, /href="https:\/\/www\.tiktokshopglobalselling\.com/);
+    assert.ok((html.match(/class="fee-rule-link"/g) ?? []).length >= 8);
     assert.match(html, /id="tkCategory"/);
     assert.match(html, /id="tkProcessCross"/);
     assert.match(html, /id="tkFreightCompare"/);
@@ -95,6 +96,13 @@ test('embedded Southeast Asia rate card matches the freight workbook', () => {
     assert.equal(TK_MARKETS.MY.fxDate, '2026-11-30');
     assert.equal(TK_MARKETS.MY.fx, 1.623667);
     assert.equal(TK_MARKETS.TH.fx, 5.0817);
+    assert.equal(TK_MARKETS.TH.weightMode, 'actual');
+    assert.equal(TK_MARKETS.SG.weightMode, 'actual');
+    assert.equal(TK_MARKETS.MY.divisor, 5000);
+    assert.equal(TK_MARKETS.PH.divisor, 3500);
+    assert.equal(TK_MARKETS.VN.divisor, 6000);
+    assert.equal(TK_MARKETS.TH.infraFee, 1.07);
+    assert.equal(TK_MARKETS.PH.infraFee, 5);
     assert.deepEqual(Array.from(TK_MARKETS.PH.regions, region => region[1]), [40, 60]);
 });
 
@@ -144,6 +152,14 @@ test('TikTok calculation applies SST, shipping offsets and price targets', () =>
 
     const expensive = {...values, tkPurchaseCny: '5.5'};
     assert.ok(Math.abs(calculate('TH', expensive).profit - (result.profit - 5.08665)) < 1e-9);
+
+    const thFee = calculate('TH', {...values, tkTransactionRate: '3.21', tkBuyerShipping: '23'});
+    assert.ok(Math.abs(thFee.transactionBase - 118) < 1e-9);
+    assert.ok(Math.abs(thFee.transaction - 3.7878) < 1e-9);
+    const myFee = calculate('MY', {...values, tkLocalDeliveryCost: '4.9', tkLocalSstRate: '6', tkTransactionRate: '3.78'});
+    assert.ok(Math.abs(myFee.transactionBase - (myFee.settlement + myFee.buyerShip)) < 1e-9);
+    const cappedGrowth = calculate('TH', {...values, tkSalePrice: '10000', tkGrowthRate: '8.03'});
+    assert.equal(cappedGrowth.growth, 199);
 
     const adRate = {...values, tkAdRate: '10'};
     assert.ok(Math.abs(calculate('TH', adRate).ads - 11.8) < 1e-9);

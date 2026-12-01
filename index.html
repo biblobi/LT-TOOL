@@ -585,6 +585,8 @@
         .tk-details > summary { color: var(--accent); cursor: pointer; font: 700 0.78rem Roboto, sans-serif; }
         .tk-details > .tk-fields { margin-top: 8px; }
         .tk-subtle { color: var(--text-subtle); font: 500 0.74rem/1.5 Roboto, sans-serif; }
+        .fee-rule-link { color: var(--accent); font-weight: 700; text-decoration: none; white-space: nowrap; }
+        .fee-rule-link:hover { text-decoration: underline; }
         .tk-note { margin: 8px 0 0; padding: 7px 9px; border: 1px solid var(--border-color); color: var(--text-muted); background: var(--surface-raised); font: 500 0.74rem/1.5 Roboto, sans-serif; }
         .tk-note.ok { border-color: var(--success); color: var(--success); }
         .tk-note.warn { border-color: var(--accent); color: var(--text-primary); }
@@ -1295,7 +1297,7 @@
                                     <label class="storage-switch"><input id="tkFreeShipping" type="checkbox" checked onchange="updateTkCalculator()"><span class="term-tip" tabindex="0" data-tip="开启后买家不另付运费，买家运费计入总运费；关闭后买家运费不加入合计。">卖家包邮</span></label>
                                 </div>
                                 <div class="cargo-fee-hero">
-                                    <div class="cargo-fee-label">合计运费（跨境 + 当地派送含税 + 包邮买家运费）</div>
+                                    <div class="cargo-fee-label">合计运费（跨境 + 当地派送含税）<a class="fee-rule-link" href="https://seller.tiktokglobalshop.com/university/essay?knowledge_id=6837850331186946&default_language=zh-CN" target="_blank" rel="noopener">规则 ↗</a></div>
                                     <div class="cargo-fee-amount"><strong id="tkFreightCrossHero">-</strong><span class="cargo-fee-rmb" id="tkFreightLocalHero">-</span></div>
                                     <div class="cargo-fee-meta" id="tkFreightHeroMeta">填写尺寸、实重并选择区域后显示</div>
                                 </div>
@@ -1321,15 +1323,15 @@
                     <div class="profit-section-title">TK 物流与仓储</div>
                     <div class="calculator-fields">
                         <label><span>派送区域</span><select id="tkRegion" onchange="onTkRegionChange()"></select></label>
-                        <label><span class="term-tip" tabindex="0" data-tip="买家运费就是当地派送含税，自动取自派送区域价卡；包邮时由卖家承担并计入合计。">买家运费（当地派送含税）</span><input id="tkBuyerShippingDisplay" type="text" readonly></label>
+                        <label><span class="term-tip" tabindex="0" data-tip="买家运费就是当地派送含税，自动取自派送区域价卡；包邮时由卖家承担并计入合计。"><a class="fee-rule-link" href="https://seller.tiktokglobalshop.com/university/essay?knowledge_id=6837850331186946&default_language=zh-CN" target="_blank" rel="noopener">买家运费 ↗</a>（当地派送含税）</span><input id="tkBuyerShippingDisplay" type="text" readonly></label>
                         <label><span class="term-tip" tabindex="0" data-tip="TikTok 跨境直邮没有统一 FBA 式仓储费；海外仓/本地仓租金按合同填写，默认 0。">本地仓储（本币/件/月，可选）</span><input id="tkStorageFee" type="number" min="0" step="0.01" value="0"></label>
                         <label><span>库存月数</span><input id="tkStorageMonths" type="number" min="0" step="0.1" value="1"></label>
                     </div>
                     <details class="tk-details">
                         <summary>高级：价卡参数与体积系数（默认自动，无需填写）</summary>
                         <div class="calculator-fields">
-                            <label><span>体积系数</span><input id="tkDivisor" type="number" min="1" step="1" value="6000"></label>
-                            <label><span>计费重量口径</span><select id="tkWeightMode"><option value="max" selected>实重 / 体积重取大</option><option value="actual">仅实重</option><option value="volume">仅体积重</option></select></label>
+                            <label><span><a class="fee-rule-link" href="https://seller.tiktokglobalshop.com/university/course?learning_id=806823071614737&content_id=752633581422352&default_language=zh-CN" target="_blank" rel="noopener">体积系数 ↗</a></span><input id="tkDivisor" type="number" min="1" step="1" value="6000"></label>
+                            <label><span><a class="fee-rule-link" href="https://seller.tiktokglobalshop.com/university/course?learning_id=806823071614737&content_id=752633581422352&default_language=zh-CN" target="_blank" rel="noopener">计费重量口径 ↗</a></span><select id="tkWeightMode"><option value="max" selected>实重 / 体积重取大</option><option value="actual">仅实重</option><option value="volume">仅体积重</option></select></label>
                             <label><span>起重重量（g）</span><input id="tkBaseWeight" type="number" min="0" step="1" value="10"></label>
                             <label><span>起重价格</span><input id="tkBaseFreight" type="number" min="0" step="0.001" value="0.4"></label>
                             <label><span>续重单位（g）</span><input id="tkStepWeight" type="number" min="1" step="1" value="10"></label>
@@ -1459,16 +1461,16 @@
                         <section class="tk-card">
                             <div class="profit-section-title">平台费用、达人与损耗</div>
                             <div class="tk-fields">
-                                <label><span>平台佣金率（%）<a href="https://seller.tiktokshopglobalselling.com/university/home?default_language=zh-CN" target="_blank" rel="noopener" class="tk-subtle">费率规则 ↗</a></span><input id="tkCommissionRate" type="number" min="0" step="0.01" value="0"></label>
-                                <label><span>增长服务费率（%）</span><input id="tkGrowthRate" type="number" min="0" step="0.01" value="0"></label>
-                                <label><span>交易手续费率（%）</span><input id="tkTransactionRate" type="number" min="0" step="0.01" value="0"></label>
-                                <label><span>基础设施费（<span class="tk-cur">THB</span>/单）</span><input id="tkInfraFee" type="number" min="0" step="0.01" value="0"></label>
-                                <label><span>达人佣金率（%）</span><input id="tkAffiliateRate" type="number" min="0" step="0.01" value="0"></label>
+                                <label><span><a class="fee-rule-link" href="https://www.tiktokshopglobalselling.com/zh-cn/newsroom/detail/4f7805df-4129-40fd-930a-43339fdb9d5d" target="_blank" rel="noopener">平台佣金率 ↗</a>（%）</span><input id="tkCommissionRate" type="number" min="0" step="0.01" value="0"></label>
+                                <label><span><a class="fee-rule-link" href="https://seller.tiktokglobalshop.com/university/essay?knowledge_id=6044226542520081&default_language=zh-CN" target="_blank" rel="noopener">增长服务费率 ↗</a>（%）</span><input id="tkGrowthRate" type="number" min="0" step="0.01" value="0"></label>
+                                <label><span><a class="fee-rule-link" href="https://www.tiktokshopglobalselling.com/zh-cn/newsroom/detail/92f2b1c3-a379-430d-90b9-8088f69324e4" target="_blank" rel="noopener">交易手续费率 ↗</a>（%）</span><input id="tkTransactionRate" type="number" min="0" step="0.01" value="0"></label>
+                                <label><span><a class="fee-rule-link" href="https://seller.tiktokshopglobalselling.com/university/essay?knowledge_id=6045531168704272&role=1&course_type=1&from=search&identity=1" target="_blank" rel="noopener">基础设施费 ↗</a>（<span class="tk-cur">THB</span>/单）</span><input id="tkInfraFee" type="number" min="0" step="0.01" value="0"></label>
+                                <label><span><a class="fee-rule-link" href="https://seller.tiktokglobalshop.com/university/essay?identity=1&role=1&knowledge_id=2842065356932880&from=feature_guide&shop_region=sea" target="_blank" rel="noopener">达人佣金率 ↗</a>（%）</span><input id="tkAffiliateRate" type="number" min="0" step="0.01" value="0"></label>
                                 <label><span class="term-tip" tabindex="0" data-tip="达人带货订单占全部订单的比例；达人佣金与达人广告佣金都按该比例折算。">达人带货占比（%）</span><input id="tkAffiliateShare" type="number" min="0" max="100" step="0.01" value="0"></label>
-                                <label><span class="term-tip" tabindex="0" data-tip="达人广告佣金 = 结算收入 × 达人广告佣金率 × 达人带货占比。">达人广告佣金率（%）</span><input id="tkCreatorAdsRate" type="number" min="0" step="0.01" value="5"></label>
-                                <label><span class="term-tip" tabindex="0" data-tip="广告费 = 结算收入 × 广告占比；与下方单均固定广告费叠加。">广告占比（%）</span><input id="tkAdRate" type="number" min="0" max="100" step="0.01" value="0"></label>
-                                <label><span>单均固定广告费（<span class="tk-cur">THB</span>/单）</span><input id="tkAdsPerOrder" type="number" min="0" step="0.01" value="0"></label>
-                                <label><span class="term-tip" tabindex="0" data-tip="退货费用 = 结算收入 × 退货率；下方可再填每单固定退货预留。">退货率（%）</span><input id="tkReturnRate" type="number" min="0" max="100" step="0.01" value="2"></label>
+                                <label><span><a class="fee-rule-link" href="https://seller.tiktokglobalshop.com/university/essay?identity=1&role=1&knowledge_id=2842065356932880&from=feature_guide&shop_region=sea" target="_blank" rel="noopener">达人广告佣金率 ↗</a>（%）</span><input id="tkCreatorAdsRate" type="number" min="0" step="0.01" value="5"></label>
+                                <label><span><a class="fee-rule-link" href="https://www.tiktokshopglobalselling.com/zh-cn/newsroom/detail/88bd8cc3-75b9-47bb-9c8b-a7cfd3942e4c" target="_blank" rel="noopener">广告占比 ↗</a>（%）</span><input id="tkAdRate" type="number" min="0" max="100" step="0.01" value="0"></label>
+                                <label><span><a class="fee-rule-link" href="https://www.tiktokshopglobalselling.com/zh-cn/newsroom/detail/88bd8cc3-75b9-47bb-9c8b-a7cfd3942e4c" target="_blank" rel="noopener">单均固定广告费 ↗</a>（<span class="tk-cur">THB</span>/单）</span><input id="tkAdsPerOrder" type="number" min="0" step="0.01" value="0"></label>
+                                <label><span><a class="fee-rule-link" href="https://seller.tiktokglobalshop.com/university/essay?knowledge_id=6837844781876993&default_language=zh-CN" target="_blank" rel="noopener">退货率 ↗</a>（%）</span><input id="tkReturnRate" type="number" min="0" max="100" step="0.01" value="2"></label>
                                 <label><span>退货固定预留（<span class="tk-cur">THB</span>/单）</span><input id="tkReturnReserve" type="number" min="0" step="0.01" value="0"></label>
                                 <label><span>税费/清关预留（<span class="tk-cur">THB</span>/单）</span><input id="tkTaxReserve" type="number" min="0" step="0.01" value="0"></label>
                                 <label><span>其他订单成本（<span class="tk-cur">THB</span>/单）</span><input id="tkOtherOrderCost" type="number" min="0" step="0.01" value="0"></label>
@@ -5904,11 +5906,11 @@
     /* ===== TikTok Shop 东南亚跨境利润测算 ===== */
     const TK_STATE_KEY = 'LT_TK_PROFIT_STATE_V1';
     const TK_MARKETS = Object.freeze({
-        TH: { name: '泰国', currency: 'THB', symbol: '฿', fx: 5.0817, fxDate: '2026-11-30', channel: '官方直邮', effective: '2026-10-12', maxWeight: 20000, baseWeight: 10, baseFreight: 0.4, stepWeight: 10, stepFreight: 0.4, sst: 0, source: 'TikTok 20261012 官方价卡', regions: [['Zone A', 23], ['Zone B', 36], ['Zone C', 79]] },
-        VN: { name: '越南', currency: 'VND', symbol: '₫', fx: 3883, fxDate: '2026-11-30', channel: '官方直邮', effective: '2026-10-12', maxWeight: 30000, baseWeight: 10, baseFreight: 500, stepWeight: 10, stepFreight: 500, sst: 0, source: 'TikTok 20261012 官方价卡；汇率为市场中间价', regions: [['Zone A', 15000], ['Zone B', 17000], ['Zone C', 17000], ['Zone D', 30000]] },
-        MY: { name: '马来西亚', currency: 'MYR', symbol: 'RM', fx: 1.623667, fxDate: '2026-11-30', channel: '官方直邮', effective: '2026-10-12', maxWeight: 30000, baseWeight: 30, baseFreight: 0.18, stepWeight: 10, stepFreight: 0.12, sst: 6, source: 'TikTok 20261012 官方价卡', regions: [['西马', 4.9], ['东马', 10]] },
-        PH: { name: '菲律宾', currency: 'PHP', symbol: '₱', fx: 9.560229, fxDate: '2026-11-30', channel: '官方直邮', effective: '2026-10-12', maxWeight: 30000, baseWeight: 10, baseFreight: 8, stepWeight: 10, stepFreight: 4.5, sst: 0, source: 'TikTok 20261012 官方价卡', regions: [['马尼拉', 40], ['其他区', 60]] },
-        SG: { name: '新加坡', currency: 'SGD', symbol: 'S$', fx: 0.193076, fxDate: '2026-11-30', channel: '官方直邮', effective: '2025-03-12', maxWeight: 30000, baseWeight: 40, baseFreight: 0.98, stepWeight: 10, stepFreight: 0.15, sst: 0, source: '用户提供价卡表，未获官方后台核验', regions: [['全境', 0]] }
+        TH: { name: '泰国', currency: 'THB', symbol: '฿', fx: 5.0817, fxDate: '2026-11-30', channel: '官方直邮', effective: '2026-10-12', maxWeight: 20000, baseWeight: 10, baseFreight: 0.4, stepWeight: 10, stepFreight: 0.4, sst: 0, divisor: 6000, weightMode: 'actual', infraFee: 1.07, growthRate: 8.03, source: 'TikTok 20261012 官方价卡；泰国按实重计费', regions: [['Zone A', 23], ['Zone B', 36], ['Zone C', 79]] },
+        VN: { name: '越南', currency: 'VND', symbol: '₫', fx: 3883, fxDate: '2026-11-30', channel: '官方直邮', effective: '2026-10-12', maxWeight: 30000, baseWeight: 10, baseFreight: 500, stepWeight: 10, stepFreight: 500, sst: 0, divisor: 6000, weightMode: 'max', infraFee: 3000, growthRate: 0, source: 'TikTok 20261012 官方价卡；汇率为市场中间价', regions: [['Zone A', 15000], ['Zone B', 17000], ['Zone C', 17000], ['Zone D', 30000]] },
+        MY: { name: '马来西亚', currency: 'MYR', symbol: 'RM', fx: 1.623667, fxDate: '2026-11-30', channel: '官方直邮', effective: '2026-10-12', maxWeight: 30000, baseWeight: 30, baseFreight: 0.18, stepWeight: 10, stepFreight: 0.12, sst: 6, divisor: 5000, weightMode: 'max', infraFee: 0.54, growthRate: 0, source: 'TikTok 20261012 官方价卡；计泡系数 5000', regions: [['西马', 4.9], ['东马', 10]] },
+        PH: { name: '菲律宾', currency: 'PHP', symbol: '₱', fx: 9.560229, fxDate: '2026-11-30', channel: '官方直邮', effective: '2026-10-12', maxWeight: 30000, baseWeight: 10, baseFreight: 8, stepWeight: 10, stepFreight: 4.5, sst: 0, divisor: 3500, weightMode: 'max', infraFee: 5, growthRate: 0, source: 'TikTok 20261012 官方价卡；计泡系数 3500', regions: [['马尼拉', 40], ['其他区', 60]] },
+        SG: { name: '新加坡', currency: 'SGD', symbol: 'S$', fx: 0.193076, fxDate: '2026-11-30', channel: '官方直邮', effective: '2025-03-12', maxWeight: 30000, baseWeight: 40, baseFreight: 0.98, stepWeight: 10, stepFreight: 0.15, sst: 0, divisor: 6000, weightMode: 'actual', infraFee: 0, growthRate: 0, source: '用户提供价卡表；新加坡按实重计费', regions: [['全境', 0]] }
     });
     const TK_PRODUCTS = Object.freeze({
         TH_LUCKGO: { market: 'TH', name: 'LUCKGO 蜜罐唇彩', price: 118, weight: 60, affiliate: 0, source: 'NicheLens · 2026-11-27' },
@@ -5937,6 +5939,7 @@
         'tkCommissionRate', 'tkGrowthRate', 'tkTransactionRate',
         'tkInfraFee', 'tkAffiliateRate', 'tkAffiliateShare', 'tkCreatorAdsRate', 'tkAdRate', 'tkAdsPerOrder', 'tkReturnRate', 'tkReturnReserve', 'tkTaxReserve', 'tkOtherOrderCost'
     ]);
+    const TK_STATE_VERSION = 2;
     let tkLoading = false;
     let currentTkCode = 'TH';
     let currentProfitPlatform = 'amz';
@@ -5955,7 +5958,7 @@
         const price = { TH: 118, VN: 155130, MY: 14.49, PH: 128.29, SG: 8.84 };
         return {
             tkRegion: '0', tkSample: '', tkDimensions: '200×100×100', tkActualWeightG: '100',
-            tkDivisor: '6000', tkWeightMode: 'max', tkWeight: '100', tkWeightManual: '0',
+            tkDivisor: String(m.divisor || 6000), tkWeightMode: m.weightMode || 'max', tkWeight: '100', tkWeightManual: '0',
             tkSalePrice: String(price[code]), tkPurchaseCny: '4.5', tkCategory: 'beauty', tkPackDomestic: '1.5',
             tkSellerDiscount: '0', tkOtherProductCost: '0', tkTargetProfit: String(target[code]),
             tkFreightSubsidy: '0',
@@ -5963,8 +5966,8 @@
             tkStepWeight: String(m.stepWeight), tkStepFreight: String(m.stepFreight),
             tkLocalDeliveryCost: String(m.regions[0][1]), tkLocalSstRate: String(m.sst),
             tkStorageFee: '0', tkStorageMonths: '1',
-            tkCommissionRate: String(TK_CATEGORY_RATES.beauty[code]), tkGrowthRate: '0',
-            tkTransactionRate: String(TK_TRANSACTION_RATES[code]), tkInfraFee: '0',
+            tkCommissionRate: String(TK_CATEGORY_RATES.beauty[code]), tkGrowthRate: String(m.growthRate || 0),
+            tkTransactionRate: String(TK_TRANSACTION_RATES[code]), tkInfraFee: String(m.infraFee || 0),
             tkAffiliateRate: '0', tkAffiliateShare: '0', tkCreatorAdsRate: '5', tkAdRate: '0', tkAdsPerOrder: '0',
             tkReturnRate: '2', tkReturnReserve: '0', tkTaxReserve: '0', tkOtherOrderCost: '0',
             tkFreeShipping: true
@@ -6033,7 +6036,7 @@
     }
     function tkSaveState() {
         if (tkLoading) return;
-        tkState[currentTkCode] = tkReadForm();
+        tkState[currentTkCode] = { ...tkReadForm(), _version: TK_STATE_VERSION };
         try { localStorage.setItem(TK_STATE_KEY, JSON.stringify(tkState)); } catch (error) { /* 隐私模式忽略 */ }
     }
     function renderCountryOptions(platform, selected) {
@@ -6054,7 +6057,14 @@
         tkLoading = true;
         currentTkCode = code;
         const m = TK_MARKETS[code];
-        const values = { ...tkDefaults(code), ...(tkState[code] || {}) };
+        const saved = tkState[code] || {};
+        const values = { ...tkDefaults(code), ...saved };
+        if (saved._version !== TK_STATE_VERSION) {
+            values.tkDivisor = String(m.divisor || 6000);
+            values.tkWeightMode = m.weightMode || 'max';
+            values.tkInfraFee = String(m.infraFee || 0);
+            values.tkGrowthRate = String(m.growthRate || 0);
+        }
         const countryEl = document.getElementById('marketCountry');
         if (countryEl) countryEl.value = code;
         tkSetText('tkMarketLabel', m.name + ' · ' + m.currency);
@@ -6064,6 +6074,7 @@
         tkSetValue('tkRegion', values.region ?? '0');
         tkSetValue('tkSample', values.sample || '');
         applyTkCategoryRate();
+        if (values.tkGrowthRate != null) tkSetValue('tkGrowthRate', values.tkGrowthRate);
         const weightEl = document.getElementById('tkWeight');
         if (weightEl) weightEl.dataset.manual = values.tkWeightManual === '1' ? '1' : '0';
         document.querySelectorAll('#profitTkWorkspace .tk-cur').forEach(el => { el.textContent = m.currency; });
@@ -6095,6 +6106,7 @@
         const category = tkValue('tkCategory') || 'beauty';
         const rates = TK_CATEGORY_RATES[category] || TK_CATEGORY_RATES.beauty;
         tkSetValue('tkCommissionRate', rates[currentTkCode]);
+        if (currentTkCode === 'TH') tkSetValue('tkGrowthRate', category === 'electronics' ? '6.96' : '8.03');
         updateTkCalculator();
     }
     function updateTkExchangeRate() {
@@ -6163,8 +6175,10 @@
         const purchase = get('tkPurchaseCny') * fx;
         const domestic = get('tkPackDomestic') * fx + get('tkOtherProductCost');
         const commission = settlement * get('tkCommissionRate') / 100;
-        const growth = settlement * get('tkGrowthRate') / 100;
-        const transaction = (settlement + buyerShip) * get('tkTransactionRate') / 100;
+        const growthRaw = settlement * get('tkGrowthRate') / 100;
+        const growth = code === 'TH' ? Math.min(growthRaw, 199) : growthRaw;
+        const transactionBase = code === 'TH' ? settlement : settlement + buyerShip;
+        const transaction = transactionBase * get('tkTransactionRate') / 100;
         const affiliateShare = Math.min(100, get('tkAffiliateShare')) / 100;
         const affiliate = settlement * get('tkAffiliateRate') / 100 * affiliateShare;
         const creatorAds = settlement * get('tkCreatorAdsRate') / 100 * affiliateShare;
@@ -6192,7 +6206,9 @@
         const effectiveAffiliateRate = (get('tkAffiliateRate') + get('tkCreatorAdsRate')) * affiliateShare;
         const coef = 1 - (get('tkCommissionRate') + get('tkGrowthRate') + effectiveAffiliateRate + get('tkTransactionRate') + returnRate + adRate) / 100;
         const fixed = purchase + domestic + cross + localTotal + storage + infra + fixedAds + fixedOther;
-        const adjusted = fixed - buyerShip * (1 - get('tkTransactionRate') / 100) - freightSubsidy;
+        const adjusted = code === 'TH'
+            ? fixed - buyerShip - freightSubsidy
+            : fixed - buyerShip * (1 - get('tkTransactionRate') / 100) - freightSubsidy;
         let breakEven = null, targetPrice = null;
         if (coef > 0) {
             breakEven = sellerDiscount + Math.max(0, adjusted) / coef;
@@ -6202,7 +6218,7 @@
         const feeCount = coreFees.filter(id => get(id) > 0).length;
         return {
             market: m, billWeight, cross, localTax, localTotal, grossFreight, buyerShip, buyerShipSetting, freeShipping, freightSubsidy, netFreight,
-            settlement, purchase, domestic, storage, commission, growth, transaction, affiliate, creatorAds, infra, adRateCost, fixedAds, ads, other, returnRateCost,
+            settlement, purchase, domestic, storage, commission, growth, transaction, transactionBase, affiliate, creatorAds, infra, adRateCost, fixedAds, ads, other, returnRateCost,
             goodsCosts, platform, marketing, costs, revenue, profit, margin, orderMargin, acos, acoas, roi, breakEven, targetPrice,
             feeCount, fx, overWeight: billWeight > m.maxWeight
         };
