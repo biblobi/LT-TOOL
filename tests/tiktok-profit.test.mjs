@@ -33,6 +33,8 @@ test('TikTok profit workspace is available behind the platform switch', () => {
     assert.match(html, /id="tkAffiliateShare"/);
     assert.match(html, /id="tkCreatorAdsRate"[^>]*value="5"/);
     assert.match(html, /id="tkReturnRate"[^>]*value="2"/);
+    assert.match(html, /id="tkResultCurrency"/);
+    assert.match(html, /采购\/件[\s\S]{0,300}会从利润中扣除/);
     assert.match(html, /id="tkAcosValue"/);
     assert.match(html, /id="tkAcoasValue"/);
     assert.match(html, /id="tkRoiValue"/);
@@ -114,10 +116,14 @@ test('TikTok calculation applies SST, shipping offsets and price targets', () =>
     assert.equal(calculate('TH', withStorage).storage, 6);
     assert.ok(Math.abs(calculate('TH', withStorage).profit - (result.profit - 6)) < 1e-9);
 
-    const freeShipping = {...values, tkFreeShipping: true};
+    const freeShipping = {...values, tkFreeShipping: true, tkBuyerShipping: '23'};
     const free = calculate('TH', freeShipping);
     assert.equal(free.buyerShip, 0);
-    assert.ok(Math.abs(free.netFreight - (free.cross + free.localTotal)) < 1e-9);
+    assert.ok(Math.abs(free.grossFreight - (free.cross + free.localTotal + 23)) < 1e-9);
+    assert.ok(Math.abs(free.netFreight - free.grossFreight) < 1e-9);
+    const noFree = calculate('TH', {...values, tkFreeShipping: false, tkBuyerShipping: '23'});
+    assert.ok(Math.abs(noFree.grossFreight - (noFree.cross + noFree.localTotal)) < 1e-9);
+    assert.equal(noFree.buyerShip, 23);
 
     const affiliate = {...values, tkAffiliateRate: '10', tkAffiliateShare: '30', tkCreatorAdsRate: '5'};
     const affiliateResult = calculate('TH', affiliate);
@@ -128,6 +134,9 @@ test('TikTok calculation applies SST, shipping offsets and price targets', () =>
     const returnResult = calculate('TH', returns);
     assert.ok(Math.abs(returnResult.returnRateCost - 2.36) < 1e-9);
     assert.ok(Math.abs(returnResult.breakEven - 31.976575 / 0.98) < 1e-6);
+
+    const expensive = {...values, tkPurchaseCny: '5.5'};
+    assert.ok(Math.abs(calculate('TH', expensive).profit - (result.profit - 5.08665)) < 1e-9);
 
     const ads = {...values, tkAdsPerOrder: '5.9'};
     const adResult = calculate('TH', ads);

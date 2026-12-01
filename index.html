@@ -1292,9 +1292,10 @@
                                 <div class="cargo-fields">
                                     <label><span class="term-tip" tabindex="0" data-tip="填写包装长×宽×高，默认单位毫米；用 x、* 或 × 分隔，例如 200×100×100。">尺寸（mm）</span><input id="tkDimensions" type="text" inputmode="text" placeholder="200×100×100" value="200×100×100"></label>
                                     <label><span class="term-tip" tabindex="0" data-tip="TikTok 跨境运费按实际重量与体积重量取大者；这里填写含包装的实重。">实重（g）</span><input id="tkActualWeightG" type="number" min="0" step="1" value="100"></label>
+                                    <label class="storage-switch"><input id="tkFreeShipping" type="checkbox" checked onchange="updateTkCalculator()"><span class="term-tip" tabindex="0" data-tip="开启后买家不另付运费，买家运费计入总运费；关闭后买家运费不加入合计。">卖家包邮</span></label>
                                 </div>
                                 <div class="cargo-fee-hero">
-                                    <div class="cargo-fee-label">跨境物流 + 当地派送含税</div>
+                                    <div class="cargo-fee-label">合计运费（跨境 + 当地派送含税 + 包邮买家运费）</div>
                                     <div class="cargo-fee-amount"><strong id="tkFreightCrossHero">-</strong><span class="cargo-fee-rmb" id="tkFreightLocalHero">-</span></div>
                                     <div class="cargo-fee-meta" id="tkFreightHeroMeta">填写尺寸、实重并选择区域后显示</div>
                                 </div>
@@ -1307,8 +1308,9 @@
                                         <div>④ 计费重：<span id="tkProcessBillWeight">-</span></div>
                                         <div>⑤ 跨境运费：<span id="tkProcessCross">-</span></div>
                                         <div>⑥ 当地派送含税：<span id="tkProcessLocal">-</span></div>
-                                        <div>⑦ 扣除买家运费/补贴：<span id="tkProcessNet">-</span></div>
-                                        <div>⑧ 本地仓储/件：<span id="tkProcessStorage">-</span></div>
+                                        <div>⑦ 合计运费：<span id="tkProcessTotal">-</span></div>
+                                        <div>⑧ 扣除实付运费/补贴：<span id="tkProcessNet">-</span></div>
+                                        <div>⑨ 本地仓储/件：<span id="tkProcessStorage">-</span></div>
                                     </div>
                                 </details>
                             </div>
@@ -1318,8 +1320,8 @@
                 <section class="calculator-panel">
                     <div class="profit-section-title">TK 物流与仓储</div>
                     <div class="calculator-fields">
-                        <label class="storage-switch"><input id="tkFreeShipping" type="checkbox" checked onchange="updateTkCalculator()"><span class="term-tip" tabindex="0" data-tip="开启后买家不另付运费，当地派送费用计入卖家总运费，不再从卖家承担物流中抵扣。">卖家包邮</span></label>
                         <label><span>派送区域</span><select id="tkRegion" onchange="onTkRegionChange()"></select></label>
+                        <label><span class="term-tip" tabindex="0" data-tip="包邮时该金额计入合计运费；关闭包邮后由买家支付，不计入合计。">买家运费</span><input id="tkBuyerShipping" type="number" min="0" step="0.01" value="23"></label>
                         <label><span class="term-tip" tabindex="0" data-tip="TikTok 跨境直邮没有统一 FBA 式仓储费；海外仓/本地仓租金按合同填写，默认 0。">本地仓储（本币/件/月，可选）</span><input id="tkStorageFee" type="number" min="0" step="0.01" value="0"></label>
                         <label><span>库存月数</span><input id="tkStorageMonths" type="number" min="0" step="0.1" value="1"></label>
                     </div>
@@ -1334,7 +1336,6 @@
                             <label><span>每续重价格</span><input id="tkStepFreight" type="number" min="0" step="0.001" value="0.4"></label>
                             <label><span>当地派送成本</span><input id="tkLocalDeliveryCost" type="number" min="0" step="0.01" value="23"></label>
                             <label><span>派送税率（%）</span><input id="tkLocalSstRate" type="number" min="0" step="0.01" value="0"></label>
-                            <label><span>买家支付运费</span><input id="tkBuyerShipping" type="number" min="0" step="0.01" value="23"></label>
                             <label><span>平台运费补贴</span><input id="tkFreightSubsidy" type="number" min="0" step="0.01" value="0"></label>
                         </div>
                         <input id="tkWeight" type="hidden" value="100">
@@ -1476,12 +1477,13 @@
                     </div>
                     <aside class="tk-column">
                         <section class="tk-card">
-                            <div class="profit-section-title">实时测算结果</div>
+                            <div class="profit-section-title">实时测算结果（<span id="tkResultCurrency">THB</span>）</div>
                             <div class="profit-breakdown profit-result-bars">
                                 <div class="metric is-ratio-only"><span class="term-tip" tabindex="0" data-tip="利润率 = 利润/件 ÷ 商品结算收入。">利润率</span><button class="metric-action" type="button"><strong id="tkMarginValue">-</strong></button></div>
                                 <div id="tkProfitMetric" class="metric"><span class="term-tip" tabindex="0" data-tip="利润/件 = 商品结算收入 + 买家实际支付运费 + 平台运费补贴 − 全部成本。">利润/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkProfitValue">-</strong><span class="metric-rmb" id="tkProfitCny">-</span></span><span class="metric-total">按当前售价结算</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="总成本/件 = 采购 + 包装国内操作 + 跨境物流 + 当地派送含税 + 仓储 + 平台费用 + 达人与广告 + 其他损耗。">总成本/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkCostValue">-</strong><span class="metric-rmb" id="tkCostCny">-</span></span><span class="metric-total">售价对应全部成本</span></button></div>
-                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="采购/件 = 采购价(CNY) × 汇率 + 包装国内操作(CNY) × 汇率 + 其他商品成本。">采购/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkPurchaseValue">-</strong><span class="metric-rmb" id="tkPurchaseResultCny">-</span></span><span class="metric-total">含包装与国内操作</span></button></div>
+                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="采购/件 = 采购价(CNY) × 汇率；该项已计入总成本，会从利润中扣除。">采购/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkPurchaseValue">-</strong><span class="metric-rmb" id="tkPurchaseResultCny">-</span></span><span class="metric-total">从利润中扣除</span></button></div>
+                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="包装国内/件 = 包装+国内操作(CNY) × 汇率 + 其他商品成本。">包装国内/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkDomesticValue">-</strong><span class="metric-rmb" id="tkDomesticCny">-</span></span><span class="metric-total">采购之外的商品成本</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="物流/件 = 跨境运费 + 当地派送含税；包邮时买家运费已包含在这里，不再单独抵扣。">物流/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkLogisticsValue">-</strong><span class="metric-rmb" id="tkLogisticsCny">-</span></span><span class="metric-total">跨境 + 当地派送含税</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="仓储/件 = 本地仓储费（本币/件/月）× 库存月数；官方跨境直邮没有统一 FBA 式仓储费。">仓储/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkStorageValue">-</strong><span class="metric-rmb" id="tkStorageCny">-</span></span><span class="metric-total">本地仓租，按合同填写</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="平台费用/件 = 结算收入×佣金率 + 结算收入×增长服务费率 + (结算收入+买家实付运费)×交易手续费率 + 基础设施费。">平台费用/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkPlatformCostValue">-</strong><span class="metric-rmb" id="tkPlatformCostCny">-</span></span><span class="metric-total">佣金 + 交易手续费 + 固定费</span></button></div>
@@ -4390,6 +4392,7 @@
         ['tkProfitValue', 'tkProfitRatio', 'profit', 'share'],
         ['tkCostValue', 'tkCostRatio', 'totalCost', 'share'],
         ['tkPurchaseValue', 'tkPurchaseRatio', 'purchase', 'share'],
+        ['tkDomesticValue', 'tkDomesticRatio', 'domestic', 'share'],
         ['tkLogisticsValue', 'tkLogisticsRatio', 'freight', 'share'],
         ['tkStorageValue', 'tkStorageRatio', 'storage', 'share'],
         ['tkPlatformCostValue', 'tkPlatformRatio', 'referral', 'share'],
@@ -6132,10 +6135,11 @@
         const localBase = get('tkLocalDeliveryCost');
         const localTax = localBase * get('tkLocalSstRate') / 100;
         const localTotal = localBase + localTax;
-        const grossFreight = cross + localTotal;
         const buyerShipSetting = get('tkBuyerShipping');
         const freeShipping = Boolean(values?.tkFreeShipping);
         const buyerShip = freeShipping ? 0 : buyerShipSetting;
+        const freightBuyerIncluded = freeShipping ? buyerShipSetting : 0;
+        const grossFreight = cross + localTotal + freightBuyerIncluded;
         const freightSubsidy = get('tkFreightSubsidy');
         const netFreight = grossFreight - buyerShip - freightSubsidy;
         const fx = get('tkFx');
@@ -6196,6 +6200,7 @@
         if (fxInput) fxInput.step = currency === 'VND' ? '1' : '0.000001';
         const badge = document.getElementById('profitMarketBadge');
         if (badge) badge.textContent = currentTkCode + ' / ' + currency;
+        tkSetText('tkResultCurrency', currency);
         tkSetText('tkMarketLabel', m.name + ' · ' + currency);
         tkSetText('profitFxLabel', '（' + currency + '/CNY）');
         tkSetValue('tkFxMirror', tkValue('tkFx'));
@@ -6212,17 +6217,20 @@
         tkSetText('tkProcessBillWeight', 'max(' + tkNum('tkActualWeightG') + ', ' + volumeG.toFixed(1) + ') = ' + rawWeight.toFixed(1) + ' g → 10g 进位 = ' + d.billWeight + ' g');
         tkSetText('tkProcessCross', tkNum('tkBaseWeight') + 'g 起重 ' + tkFmt(tkNum('tkBaseFreight'), currency) + ' + (' + d.billWeight + '−' + tkNum('tkBaseWeight') + ')/' + tkNum('tkStepWeight') + '×' + tkFmt(tkNum('tkStepFreight'), currency) + ' = ' + tkFmt(d.cross, currency));
         tkSetText('tkProcessLocal', tkFmt(tkNum('tkLocalDeliveryCost'), currency) + ' × (1+' + tkNum('tkLocalSstRate') + '%) = ' + tkFmt(d.localTotal, currency));
-        tkSetText('tkProcessNet', tkFmt(d.grossFreight, currency) + ' − 买家 ' + tkFmt(d.buyerShip, currency)
-            + (d.freeShipping ? '（包邮，买家运费 ' + tkFmt(d.buyerShipSetting, currency) + ' 由卖家承担，不再抵扣）' : '')
+        tkSetText('tkProcessTotal', tkFmt(d.cross, currency) + ' + ' + tkFmt(d.localTotal, currency)
+            + (d.freeShipping ? ' + 买家运费 ' + tkFmt(d.buyerShipSetting, currency) + '（包邮计入）' : '（未包邮，买家运费不计入）')
+            + ' = ' + tkFmt(d.grossFreight, currency));
+        tkSetText('tkProcessNet', tkFmt(d.grossFreight, currency) + ' − 买家实付 ' + tkFmt(d.buyerShip, currency)
             + ' − 补贴 ' + tkFmt(d.freightSubsidy, currency) + ' = ' + tkFmt(d.netFreight, currency));
         tkSetText('tkProcessStorage', tkFmt(tkNum('tkStorageFee'), currency) + '/件/月 × ' + tkNum('tkStorageMonths') + ' 月 = ' + tkFmt(d.storage, currency));
         tkSetValue('tkCrossInline', tkFmt(d.cross, currency));
         tkSetValue('tkLocalInline', tkFmt(d.localTotal, currency));
         tkSetValue('tkStorageInline', tkFmt(d.storage, currency));
         tkSetValue('tkNetFreightInline', tkFmt(d.netFreight, currency));
-        tkSetText('tkFreightCrossHero', tkFmt(d.cross, currency));
-        tkSetText('tkFreightLocalHero', tkFmt(d.localTotal, currency));
-        tkSetText('tkFreightHeroMeta', '卖家净承担物流 ' + tkFmt(d.netFreight, currency) + '；买家运费 ' + tkFmt(d.buyerShip, currency));
+        tkSetText('tkFreightCrossHero', tkFmt(d.grossFreight, currency));
+        tkSetText('tkFreightLocalHero', '跨境 ' + tkFmt(d.cross, currency) + ' + 派送 ' + tkFmt(d.localTotal, currency)
+            + (d.freeShipping ? ' + 包邮买家运费 ' + tkFmt(d.buyerShipSetting, currency) : ''));
+        tkSetText('tkFreightHeroMeta', '卖家净承担物流 ' + tkFmt(d.netFreight, currency) + '；买家实付 ' + tkFmt(d.buyerShip, currency));
         tkSetText('tkCrossDetailValue', tkFmt(d.cross, currency));
         tkSetText('tkLocalDetailValue', tkFmt(d.localTotal, currency));
         tkSetText('tkNetFreightDetailValue', tkFmt(d.netFreight, currency));
@@ -6235,7 +6243,8 @@
         };
         setMoney('tkProfitValue', 'tkProfitCny', d.profit);
         setMoney('tkCostValue', 'tkCostCny', d.costs);
-        setMoney('tkPurchaseValue', 'tkPurchaseResultCny', d.purchase + d.domestic);
+        setMoney('tkPurchaseValue', 'tkPurchaseResultCny', d.purchase);
+        setMoney('tkDomesticValue', 'tkDomesticCny', d.domestic);
         setMoney('tkLogisticsValue', 'tkLogisticsCny', d.grossFreight);
         setMoney('tkStorageValue', 'tkStorageCny', d.storage);
         setMoney('tkPlatformCostValue', 'tkPlatformCostCny', d.platform);
@@ -6254,7 +6263,8 @@
         const barBase = d.settlement;
         setProfitBarMetric('tkProfitRatio', d.profit, barBase);
         setProfitBarMetric('tkCostRatio', d.costs, barBase);
-        setProfitBarMetric('tkPurchaseRatio', d.purchase + d.domestic, barBase);
+        setProfitBarMetric('tkPurchaseRatio', d.purchase, barBase);
+        setProfitBarMetric('tkDomesticRatio', d.domestic, barBase);
         setProfitBarMetric('tkLogisticsRatio', d.grossFreight, barBase);
         setProfitBarMetric('tkStorageRatio', d.storage, barBase);
         setProfitBarMetric('tkPlatformRatio', d.platform, barBase);
