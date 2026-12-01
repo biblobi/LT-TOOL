@@ -66,6 +66,8 @@ test('TikTok profit workspace is available behind the platform switch', () => {
     assert.match(html, /\['tkProfitValue', 'tkProfitRatio'/);
     assert.doesNotMatch(extract('syncTkWeightFromCargo'), /cargoDimensionInput|cargoWeightInput/);
     assert.match(extract('tkValue'), /id === 'tkFx'/);
+    assert.match(html, /@media \(max-width: 760px\)/);
+    assert.match(html, /\.profit-result-bars \.metric \{ grid-template-columns: minmax\(0, 1fr\) 52px;/);
 });
 
 test('TikTok billable weight rounds up to the next 10g with a 10g floor', () => {

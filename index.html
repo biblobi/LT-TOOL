@@ -997,6 +997,54 @@
             .profit-result-bars .metric-action { grid-column: 1 / -1; }
         }
         @media (max-width: 560px) { .quick-fields, .quick-results, .quick-detail-grid { grid-template-columns: 1fr; } .quick-form-card, .quick-result-card { padding: 14px; } }
+        /* 移动端：优先保证可读与可点，输入区两列，结果行改为纵向堆叠 */
+        @media (max-width: 760px) {
+            body { padding: 8px; font-size: 0.95rem; }
+            .nav-deck { gap: 4px; padding: 6px; margin-bottom: 10px; }
+            .nav-btn, .converter-jump { min-height: 34px; padding: 6px 3px; font-size: 0.72rem; }
+            .container, .converter-home, .calculator-home { padding: 8px; }
+            h1 { font-size: 1.15rem; margin-bottom: 12px; }
+            .calculator-module-title { padding: 8px; font-size: 0.92rem; }
+            .heading-controls { gap: 5px; }
+            .platform-switch button { padding: 4px 8px; }
+            .market-country, .market-fx { flex: 1 1 100%; }
+            .market-country select, .market-fx input { min-width: 0; }
+            .calculator-panel { padding: 6px; }
+            .cargo-layout, .freight-grid .cargo-layout { grid-template-columns: 1fr; }
+            .cargo-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .cargo-fields label.storage-switch { min-height: 0; align-self: end; }
+            .cargo-fee-amount { gap: 5px; }
+            .cargo-fee-amount strong { font-size: 1.25rem; }
+            .cargo-fee-rmb { font-size: 0.8rem; }
+            .cargo-fee-meta { font-size: 0.74rem; }
+            .tk-layout { grid-template-columns: 1fr; gap: 6px; }
+            .tk-card { padding: 7px; margin-bottom: 7px; }
+            .tk-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+            .tk-fields label > span:first-child { min-height: 0; }
+            .tk-table { font-size: 0.68rem; }
+            .tk-table th, .tk-table td { padding: 4px; }
+            .tk-line { font-size: 0.7rem; gap: 6px; }
+            .profit-result-bars .metric { grid-template-columns: minmax(0, 1fr) 52px; gap: 4px 6px; min-height: 0; padding: 5px 6px; }
+            .profit-result-bars .metric > span:first-child { grid-column: 1; }
+            .profit-result-bars .profit-bar-stack { grid-column: 1 / -1; grid-row: 2; }
+            .profit-result-bars .profit-bar-ratio { grid-column: 2; grid-row: 1; }
+            .profit-result-bars .metric-action { grid-column: 1 / -1; grid-row: 3; }
+            .profit-result-bars .metric.is-ratio-only .metric-action { grid-column: 2; grid-row: 1; }
+            .profit-result-bars .metric-money { flex-wrap: wrap; gap: 4px; }
+            .profit-result-bars .metric-total { font-size: 0.72rem; }
+            .term-tip::after { left: auto; right: 0; max-width: min(260px, 82vw); }
+            .source-note { overflow-wrap: anywhere; }
+        }
+        @media (max-width: 520px) {
+            .cargo-fields, .tk-fields { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 420px) {
+            .nav-deck { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .cargo-fields, .tk-fields { grid-template-columns: 1fr; }
+            .profit-result-bars .metric { grid-template-columns: minmax(0, 1fr) 46px; }
+            .cargo-fee-amount strong { font-size: 1.1rem; }
+            .calculator-module-title { font-size: 0.86rem; }
+        }
     </style>
 </head>
 <body>
