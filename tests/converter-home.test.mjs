@@ -1214,7 +1214,7 @@ test('profit sections share one spacing rhythm, keep basic row borders and the m
   assert.match(html, /\.metric-grid \{ display: grid;[^}]*gap: 4px; \}/);
   assert.match(html, /\.profit-breakdown \{ display: grid; gap: 4px; margin-top: 6px; \}/);
   assert.match(html, /\.metric \{ border: 1px solid #222; padding: 6px 8px;/);
-  assert.match(html, /\.profit-result-bars \.metric \{[^}]*padding: 6px 8px;/s);
+  assert.match(html, /\.profit-result-bars \.metric \{[^}]*padding: 4px 6px;/s);
   assert.match(html, /\.cargo-summary div \{[^}]*padding: 6px 8px;/s);
   assert.match(html, /\.fba-rule-row \{[^}]*padding: 6px 8px;/s);
   assert.match(html, /\.calculator-panel \{ border: 1px solid #292929; background: #0b0b0b; padding: 8px;/);
@@ -1271,7 +1271,7 @@ test('the margin row reuses the ratio column so it lines up with the rows below'
   assert.match(html, /\.profit-result-bars \.metric\.is-ratio-only \.metric-action strong \{\s*\n\s*font: 700 1\.25rem 'Share Tech Mono', monospace;\s*\n\s*font-variant-numeric: tabular-nums;\s*\n\s*line-height: 1\.2;/);
   assert.match(html, /\.profit-result-bars \.metric\.is-ratio-only \.metric-action strong\.is-low \{ color: var\(--danger\); \}/);
   // 行高统一，利润率那行不再矮一截
-  assert.match(html, /\.profit-result-bars \.metric \{[^}]*min-height: 46px;/s);
+  assert.match(html, /\.profit-result-bars \.metric \{[^}]*min-height: 40px;/s);
 });
 
 test('profit results show market currency plus CNY, and the bar rows never repeat the price', () => {
