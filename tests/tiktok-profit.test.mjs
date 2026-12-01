@@ -41,6 +41,11 @@ test('TikTok profit workspace is available behind the platform switch', () => {
     assert.doesNotMatch(html, /id="tkBuyerShipping"/);
     assert.match(html, /id="tkReturnRate"[^>]*value="2"/);
     assert.match(html, /id="tkResultCurrency"/);
+    assert.match(html, /id="tkCalcCheck"/);
+    assert.match(html, /onclick="applyTkTargetPrice\(\)"/);
+    assert.match(html, /onclick="applyTkBreakEvenPrice\(\)"/);
+    assert.match(html, /onclick="copyTkResult\(\)"/);
+    assert.match(html, /onclick="resetTkMarket\(\)"/);
     assert.match(html, /采购\/件[\s\S]{0,300}会从利润中扣除/);
     assert.match(html, /id="tkAcosValue"/);
     assert.match(html, /id="tkAcoasValue"/);

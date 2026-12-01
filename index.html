@@ -571,6 +571,9 @@
         .tk-actions { display: flex; gap: 6px; flex-wrap: wrap; }
         .tk-actions button, .tk-toolbar button { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-primary); padding: 6px 9px; font: 700 0.76rem Roboto, sans-serif; cursor: pointer; }
         .tk-actions button:hover, .tk-toolbar button:hover { border-color: var(--accent); color: var(--accent); }
+        .tk-result-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+        .tk-result-actions button { flex: 1 1 auto; min-height: 30px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-primary); padding: 5px 8px; font: 700 0.74rem Roboto, sans-serif; cursor: pointer; }
+        .tk-result-actions button:hover { border-color: var(--accent); color: var(--accent); }
         .tk-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(390px, 1fr); gap: 8px; align-items: start; margin-top: 8px; }
         .tk-column { min-width: 0; }
         .tk-card { min-width: 0; padding: 8px; margin-bottom: 8px; border: 1px solid var(--border-color); background: var(--surface); }
@@ -1555,6 +1558,13 @@
                                 <div class="tk-line"><span class="term-tip" tabindex="0" data-tip="盈亏平衡售价 = 卖家承担优惠 + (固定成本 − 买家实付运费×(1−交易手续费率) − 平台运费补贴) ÷ (1 − 佣金率 − 增长服务费率 − 有效达人佣金率 − 交易手续费率 − 退货率)。">盈亏平衡售价</span><strong id="tkBreakEvenValue">-</strong></div>
                                 <div class="tk-line"><span class="term-tip" tabindex="0" data-tip="目标利润售价 = 盈亏平衡售价 + 目标单件利润 ÷ (1 − 佣金率 − 增长服务费率 − 有效达人佣金率 − 交易手续费率 − 退货率)。">目标利润售价</span><strong id="tkTargetPriceValue">-</strong></div>
                             </div>
+                            <div class="tk-result-actions">
+                                <button type="button" onclick="applyTkTargetPrice()">按目标利润定价</button>
+                                <button type="button" onclick="applyTkBreakEvenPrice()">按保本价定价</button>
+                                <button type="button" onclick="copyTkResult()">复制结果</button>
+                                <button type="button" onclick="resetTkMarket()">重置当前市场</button>
+                            </div>
+                            <p id="tkCalcCheck" class="tk-note">-</p>
                         </section>
                         <section class="tk-card">
                             <div class="profit-section-title">五国物流成本对比</div>
@@ -6162,12 +6172,12 @@
         const rate = Number(liveRates?.CNY) > 0 && Number(liveRates?.[currency]) > 0
             ? Number(liveRates.CNY) / Number(liveRates[currency]) : null;
         if (rate === null) {
-            tkSetText('tkRateNote', '实时汇率暂不可用，请手动填写「' + currency + '/CNY」汇率。');
+            setTkCheck('实时汇率暂不可用，请手动填写「' + currency + '/CNY」汇率。', 'warn');
             return;
         }
         tkSetValue('tkFx', currency === 'VND' ? rate.toFixed(2) : rate.toFixed(6));
-        tkSetValue('tkFxMirror', tkValue('tkFx'));
         updateTkCalculator();
+        setTkCheck('汇率已更新：1 CNY = ' + tkValue('tkFx') + ' ' + currency, 'ok');
     }
     function syncTkWeightFromCargo(force) {
         const divisor = Math.max(1, tkNum('tkDivisor'));
@@ -6262,13 +6272,16 @@
             breakEven = sellerDiscount + Math.max(0, adjusted) / coef;
             targetPrice = sellerDiscount + Math.max(0, adjusted + get('tkTargetProfit')) / coef;
         }
-        const coreFees = ['tkCommissionRate', 'tkGrowthRate', 'tkTransactionRate', 'tkInfraFee'];
+        const coreFees = ['tkCommissionRate', 'tkTransactionRate'];
+        if (code === 'TH') coreFees.push('tkGrowthRate', 'tkInfraFee');
+        if (code === 'PH' || code === 'MY' || code === 'VN') coreFees.push('tkInfraFee');
         const feeCount = coreFees.filter(id => get(id) > 0).length;
+        const feeTotal = coreFees.length;
         return {
             market: m, billWeight, cross, localTax, localTotal, grossFreight, buyerShip, buyerShipSetting, freeShipping, freightSubsidy, netFreight,
             settlement, purchase, domestic, storage, commission, growth, transaction, transactionBase, affiliate, creatorAds, infra, adRateCost, fixedAds, ads, other, returnRateCost,
             goodsCosts, platform, marketing, costs, revenue, profit, margin, orderMargin, acos, acoas, roi, breakEven, targetPrice,
-            feeCount, fx, overWeight: billWeight > m.maxWeight
+            feeCount, feeTotal, fx, overWeight: billWeight > m.maxWeight
         };
     }
     function renderTkCalculator() {
@@ -6311,7 +6324,7 @@
         tkSetValue('tkNetFreightInline', tkFmt(d.netFreight, currency));
         tkSetText('tkFreightCrossHero', tkFmt(d.grossFreight, currency));
         tkSetText('tkFreightLocalHero', '跨境 ' + tkFmt(d.cross, currency) + ' + 买家运费/当地派送含税 ' + tkFmt(d.localTotal, currency));
-        tkSetText('tkFreightHeroMeta', '卖家净承担物流 ' + tkFmt(d.netFreight, currency) + '；买家实付 ' + tkFmt(d.buyerShip, currency));
+        tkSetText('tkFreightHeroMeta', '计费重 ' + d.billWeight + ' g；卖家净承担物流 ' + tkFmt(d.netFreight, currency) + '；买家实付 ' + tkFmt(d.buyerShip, currency));
         tkSetText('tkCrossDetailValue', tkFmt(d.cross, currency));
         tkSetText('tkLocalDetailValue', tkFmt(d.localTotal, currency));
         tkSetText('tkNetFreightDetailValue', tkFmt(d.netFreight, currency));
@@ -6358,8 +6371,8 @@
         document.getElementById('tkProfitMetric')?.classList.toggle('negative', d.profit < 0);
         const feeStatus = document.getElementById('tkFeeStatus');
         if (feeStatus) {
-            feeStatus.className = 'tk-note ' + (d.feeCount === 0 ? 'error' : d.feeCount < 4 ? 'warn' : 'ok');
-            feeStatus.textContent = '核心平台费用已填 ' + d.feeCount + '/4 项；未填项按 0 计算，当前利润可能高估。请按 ' + m.name + ' Seller Center 实际结算规则核对佣金、增长费、交易手续费与固定费。';
+            feeStatus.className = 'tk-note ' + (d.feeCount === 0 ? 'error' : d.feeCount < d.feeTotal ? 'warn' : 'ok');
+            feeStatus.textContent = '核心平台费用已填 ' + d.feeCount + '/' + d.feeTotal + ' 项；未填项按 0 计算，当前利润可能高估。请按 ' + m.name + ' Seller Center 实际结算规则核对佣金、增长费、交易手续费与固定费。';
         }
         const note = document.getElementById('tkFreightNote');
         if (note) {
@@ -6370,7 +6383,79 @@
                 + ' 后，卖家净承担 ' + tkFmt(d.netFreight, currency)
                 + (d.overWeight ? '。已超出价卡 ' + m.maxWeight + ' g 上限，当前按线性公式外推，请复核物流商报价。' : '。');
         }
+        renderTkValidation(d);
         renderTkFreightCompare();
+    }
+    function setTkCheck(text, type = 'ok') {
+        const el = document.getElementById('tkCalcCheck');
+        if (!el) return;
+        el.className = 'tk-note ' + type;
+        el.textContent = text;
+    }
+    function renderTkValidation(d) {
+        const issues = [];
+        if (tkNum('tkSalePrice') <= 0) issues.push('商品标价为 0');
+        if (tkNum('tkPurchaseCny') <= 0) issues.push('采购价为 0');
+        if (d.overWeight) issues.push('计费重超出价卡上限');
+        if (d.feeCount < d.feeTotal) issues.push('平台费率未填全');
+        if (d.profit < 0) issues.push('当前为亏损');
+        if (tkNum('tkAffiliateShare') > 0 && tkNum('tkAffiliateRate') <= 0) issues.push('达人占比已填，但达人佣金率为 0');
+        if (issues.length) {
+            setTkCheck('检查：' + issues.join('；'), d.profit < 0 ? 'error' : 'warn');
+            return;
+        }
+        setTkCheck('校验通过：收入 ' + tkFmt(d.revenue, d.market.currency) + ' − 成本 ' + tkFmt(d.costs, d.market.currency) + ' = 利润 ' + tkFmt(d.profit, d.market.currency) + '。', 'ok');
+    }
+    function applyTkPrice(kind) {
+        const d = tkCalculate(currentTkCode, tkReadForm());
+        const value = kind === 'target' ? d.targetPrice : d.breakEven;
+        if (!Number.isFinite(value) || value <= 0) {
+            setTkCheck('当前费率组合无法反推售价，请检查佣金、达人、广告与退货费率。', 'error');
+            return;
+        }
+        const digits = d.market.currency === 'VND' ? 0 : 2;
+        tkSetValue('tkSalePrice', String(Number(value.toFixed(digits))));
+        updateTkCalculator();
+        setTkCheck((kind === 'target' ? '已按目标利润定价：' : '已按保本价定价：') + tkFmt(value, d.market.currency), 'ok');
+    }
+    function applyTkTargetPrice() { applyTkPrice('target'); }
+    function applyTkBreakEvenPrice() { applyTkPrice('breakEven'); }
+    function copyTkResult() {
+        const d = tkCalculate(currentTkCode, tkReadForm());
+        const lines = [
+            'TK 利润测算 · ' + d.market.name + ' / ' + d.market.currency,
+            '商品标价：' + tkFmt(tkNum('tkSalePrice'), d.market.currency),
+            '单件利润：' + tkFmt(d.profit, d.market.currency),
+            '利润率：' + (Number.isFinite(d.margin) ? d.margin.toFixed(2) + '%' : '-'),
+            '订单利润率：' + (Number.isFinite(d.orderMargin) ? d.orderMargin.toFixed(2) + '%' : '-'),
+            'ACOS：' + (Number.isFinite(d.acos) ? d.acos.toFixed(2) + '%' : '-'),
+            'ACoAS：' + (Number.isFinite(d.acoas) ? d.acoas.toFixed(2) + '%' : '-'),
+            '广告 ROI：' + (Number.isFinite(d.roi) ? d.roi.toFixed(2) : '-'),
+            '保本售价：' + (d.breakEven === null ? '-' : tkFmt(d.breakEven, d.market.currency)),
+            '目标利润售价：' + (d.targetPrice === null ? '-' : tkFmt(d.targetPrice, d.market.currency))
+        ].join('\n');
+        const done = () => setTkCheck('结果已复制到剪贴板。', 'ok');
+        if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(lines).then(done).catch(() => fallbackCopyTkResult(lines));
+        } else fallbackCopyTkResult(lines);
+    }
+    function fallbackCopyTkResult(text) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand('copy'); setTkCheck('结果已复制到剪贴板。', 'ok'); }
+        catch (error) { setTkCheck('复制失败，请手动选择结果文本。', 'warn'); }
+        area.remove();
+    }
+    function resetTkMarket() {
+        if (!window.confirm('重置 ' + TK_MARKETS[currentTkCode].name + ' 当前市场的所有输入？')) return;
+        delete tkState[currentTkCode];
+        try { localStorage.setItem(TK_STATE_KEY, JSON.stringify(tkState)); } catch (error) { /* 忽略 */ }
+        loadTkMarket(currentTkCode);
+        setTkCheck('已重置当前市场。', 'ok');
     }
     function updateTkCalculator() {
         if (tkLoading) return;
@@ -6537,6 +6622,10 @@
     window.updateTkExchangeRate = updateTkExchangeRate;
     window.syncTkWeightFromCargo = syncTkWeightFromCargo;
     window.markTkWeightManual = markTkWeightManual;
+    window.applyTkTargetPrice = applyTkTargetPrice;
+    window.applyTkBreakEvenPrice = applyTkBreakEvenPrice;
+    window.copyTkResult = copyTkResult;
+    window.resetTkMarket = resetTkMarket;
     window.loadTkSample = loadTkSample;
     window.updateTkCalculator = updateTkCalculator;
     window.exportTkCurrent = exportTkCurrent;
