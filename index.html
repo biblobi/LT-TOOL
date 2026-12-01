@@ -558,6 +558,62 @@
         .compare-dropdown-toggle { display: inline-flex; align-items: center; gap: 5px; list-style: none; cursor: pointer; white-space: nowrap; }
         .compare-dropdown-toggle::-webkit-details-marker { display: none; }
         .compare-count-badge { display: inline-block; min-width: 15px; padding: 0 4px; border-radius: 8px; background: var(--accent); color: var(--accent-contrast); font: 700 0.7rem Roboto, sans-serif; text-align: center; }
+        /* TikTok Shop 利润测算：复用现有主题变量，避免平台切换时两套视觉口径 */
+        .profit-platform-switch, .platform-switch { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 10px; color: var(--text-muted); font: 700 0.8rem Roboto, sans-serif; }
+        .platform-switch { margin: 0; }
+        .profit-platform-switch button, .platform-switch button { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-muted); padding: 6px 12px; font: 700 0.8rem Roboto, sans-serif; cursor: pointer; }
+        .profit-platform-switch button.active, .platform-switch button.active { border-color: var(--accent); background: var(--accent); color: var(--accent-contrast); }
+        .tk-workspace { min-width: 0; }
+        .tk-toolbar { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; padding: 9px; border: 1px solid var(--border-color); background: var(--surface-raised); }
+        .tk-toolbar label { display: flex; flex-direction: column; gap: 4px; color: var(--text-muted); font: 700 0.76rem Roboto, sans-serif; }
+        .tk-toolbar select, .tk-toolbar input, .tk-fields input, .tk-fields select { min-width: 0; background: var(--input-bg); border: 1px solid var(--border-strong); color: var(--text-primary); padding: 6px; font: 500 0.84rem Roboto, sans-serif; }
+        .tk-toolbar select { min-width: 140px; }
+        .tk-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .tk-actions button, .tk-toolbar button { border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-primary); padding: 6px 9px; font: 700 0.76rem Roboto, sans-serif; cursor: pointer; }
+        .tk-actions button:hover, .tk-toolbar button:hover { border-color: var(--accent); color: var(--accent); }
+        .tk-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 10px; align-items: start; margin-top: 10px; }
+        .tk-column { min-width: 0; }
+        .tk-card { min-width: 0; padding: 10px; margin-bottom: 10px; border: 1px solid var(--border-color); background: var(--surface); }
+        .tk-card > .profit-section-title { margin-bottom: 8px; }
+        .tk-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+        .tk-fields label { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--text-muted); font: 700 0.76rem Roboto, sans-serif; }
+        .tk-fields label > span:first-child { min-height: 18px; }
+        .tk-fields .tk-span2 { grid-column: span 2; }
+        .tk-fields .tk-span4 { grid-column: 1 / -1; }
+        .tk-fields input[readonly] { background: var(--surface-muted); color: var(--text-muted); }
+        .tk-details { margin-top: 8px; border-top: 1px solid var(--border-color); padding-top: 8px; }
+        .tk-details > summary { color: var(--accent); cursor: pointer; font: 700 0.78rem Roboto, sans-serif; }
+        .tk-details > .tk-fields { margin-top: 8px; }
+        .tk-subtle { color: var(--text-subtle); font: 500 0.74rem/1.5 Roboto, sans-serif; }
+        .tk-note { margin: 8px 0 0; padding: 7px 9px; border: 1px solid var(--border-color); color: var(--text-muted); background: var(--surface-raised); font: 500 0.74rem/1.5 Roboto, sans-serif; }
+        .tk-note.ok { border-color: var(--success); color: var(--success); }
+        .tk-note.warn { border-color: var(--accent); color: var(--text-primary); }
+        .tk-note.error { border-color: var(--danger); color: var(--danger); }
+        .tk-metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+        .tk-metric { min-width: 0; padding: 7px 8px; border: 1px solid var(--border-color); color: var(--text-subtle); font: 700 0.72rem Roboto, sans-serif; }
+        .tk-metric.primary { grid-column: 1 / -1; border-color: var(--accent); background: var(--accent-soft); }
+        .tk-metric strong { display: block; margin-top: 4px; color: var(--text-primary); font: 700 0.92rem 'Share Tech Mono', monospace; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+        .tk-metric.primary strong { color: var(--accent); font-size: 1.12rem; }
+        .tk-metric.is-negative strong { color: var(--danger); }
+        .tk-metric small { display: block; margin-top: 3px; color: var(--text-subtle); font: 500 0.7rem Roboto, sans-serif; }
+        .tk-lines { margin-top: 8px; border-top: 1px solid var(--border-color); }
+        .tk-line { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border-color); color: var(--text-muted); font: 500 0.75rem Roboto, sans-serif; }
+        .tk-line strong { color: var(--text-primary); font-family: 'Share Tech Mono', monospace; font-variant-numeric: tabular-nums; text-align: right; }
+        .tk-table-wrap { overflow-x: auto; }
+        .tk-table { width: 100%; border-collapse: collapse; font: 500 0.73rem Roboto, sans-serif; }
+        .tk-table th, .tk-table td { padding: 5px 6px; border-bottom: 1px solid var(--border-color); text-align: right; white-space: nowrap; }
+        .tk-table th:first-child, .tk-table td:first-child { text-align: left; }
+        .tk-table th { color: var(--text-subtle); background: var(--surface-raised); font-weight: 700; }
+        .tk-table td { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+        @media (max-width: 1100px) {
+            .tk-layout { grid-template-columns: 1fr; }
+            .tk-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 560px) {
+            .tk-fields { grid-template-columns: 1fr; }
+            .tk-toolbar label { width: 100%; }
+            .tk-toolbar select { width: 100%; }
+        }
         .compare-dropdown-body { position: absolute; z-index: 30; right: 0; top: calc(100% + 5px); min-width: 232px; padding: 8px; background: var(--surface); border: 1px solid var(--border-strong); box-shadow: 0 6px 18px var(--tooltip-shadow); }
         .compare-dropdown-list { display: grid; gap: 4px; max-height: 210px; overflow-y: auto; }
         .compare-dropdown-list label { display: flex; align-items: center; gap: 6px; padding: 3px 4px; color: var(--text-primary); font-size: 0.84rem; font-weight: 500; cursor: pointer; }
@@ -1095,8 +1151,8 @@
         </section>
         <div id="professionalWorkspace" class="converter-workspace professional-workspace">
         <div id="module-freight" class="calculator-home embedded-calculator">
-            <h2 class="calculator-module-title"><span>运费与仓储计算</span><span class="heading-controls"><label class="market-country">国家/站点<select id="marketCountry" onchange="updateMarketCountry()"><option value="US" selected>美国 / US</option><option value="CA">加拿大 / CA</option><option value="MX">墨西哥 / MX</option><option value="EU">欧洲 / EU</option><option value="UK">英国 / UK</option><option value="JP">日本 / JP</option></select></label><label class="market-fx"><span class="term-tip" tabindex="0" data-tip="汇率：人民币与目标市场货币之间的换算比例。">汇率</span><span id="profitFxLabel" class="market-fx-unit">（人民币/USD）</span><input id="profitFx" data-market-default="1" type="number" min="0" step="0.01" value="7.20" oninput="this.dataset.marketDefault='0'; updateProfitCalculator()"></label><button id="profitRateUpdate" class="market-rate-update" type="button" onclick="updateProfitExchangeRate()">更新汇率</button><button id="feeConfigFallbackButton" class="market-rate-update" type="button" hidden onclick="toggleFeeConfigPanel(event)">费率设置</button><span id="profitMarketBadge" class="market-badge">US / USD</span></span></h2>
-            <div class="calculator-grid freight-grid">
+            <h2 class="calculator-module-title"><span>运费与仓储计算</span><span class="heading-controls"><label class="market-country">国家<select id="marketCountry" onchange="updateMarketCountry()"><option value="US" selected>美国 / US</option><option value="CA">加拿大 / CA</option><option value="MX">墨西哥 / MX</option><option value="EU">欧洲 / EU</option><option value="UK">英国 / UK</option><option value="JP">日本 / JP</option></select></label><span class="platform-switch" role="group" aria-label="计算平台"><button id="profitPlatformAmz" type="button" class="active" onclick="setProfitPlatform('amz')">AMZ</button><button id="profitPlatformTk" type="button" onclick="setProfitPlatform('tk')">TK</button></span><label class="market-fx" id="amzFxField"><span class="term-tip" tabindex="0" data-tip="汇率：人民币与目标市场货币之间的换算比例。">汇率</span><span id="profitFxLabel" class="market-fx-unit">（人民币/USD）</span><input id="profitFx" data-market-default="1" type="number" min="0" step="0.01" value="7.20" oninput="this.dataset.marketDefault='0'; updateProfitCalculator()"></label><button id="profitRateUpdate" class="market-rate-update" type="button" onclick="updateProfitExchangeRate()">更新汇率</button><button id="feeConfigFallbackButton" class="market-rate-update" type="button" hidden onclick="toggleFeeConfigPanel(event)">费率设置</button><span id="profitMarketBadge" class="market-badge">US / USD</span></span></h2>
+            <div id="freightAmzWorkspace" class="calculator-grid freight-grid">
                 <section class="calculator-panel">
                     <div id="cargo-check" class="cargo-check">
                         <div class="cargo-layout">
@@ -1228,10 +1284,69 @@
                     </details>
                 </section>
             </div>
+            <div id="freightTkWorkspace" class="calculator-grid freight-grid tk-freight-grid" hidden>
+                <section class="calculator-panel">
+                    <div class="cargo-check">
+                        <div class="cargo-layout">
+                            <div>
+                                <div class="cargo-fields">
+                                    <label><span class="term-tip" tabindex="0" data-tip="填写包装长×宽×高，默认单位毫米；用 x、* 或 × 分隔，例如 200×100×100。">尺寸（mm）</span><input id="tkDimensions" type="text" inputmode="text" placeholder="200×100×100" value="200×100×100"></label>
+                                    <label><span class="term-tip" tabindex="0" data-tip="TikTok 跨境运费按实际重量与体积重量取大者；这里填写含包装的实重。">实重（g）</span><input id="tkActualWeightG" type="number" min="0" step="1" value="100"></label>
+                                </div>
+                                <div class="cargo-fee-hero">
+                                    <div class="cargo-fee-label">跨境物流 + 当地派送含税</div>
+                                    <div class="cargo-fee-amount"><strong id="tkFreightCrossHero">-</strong><span class="cargo-fee-rmb" id="tkFreightLocalHero">-</span></div>
+                                    <div class="cargo-fee-meta" id="tkFreightHeroMeta">填写尺寸、实重并选择区域后显示</div>
+                                </div>
+                                <details class="cargo-notes" open>
+                                    <summary class="cargo-notes-toggle">展开查看运费计算过程</summary>
+                                    <div class="cargo-summary">
+                                        <div>① 尺寸与实重：<span id="tkProcessSize">-</span></div>
+                                        <div>② 体积：<span id="tkProcessVolume">-</span></div>
+                                        <div>③ 体积重：<span id="tkProcessVolumeWeight">-</span></div>
+                                        <div>④ 计费重：<span id="tkProcessBillWeight">-</span></div>
+                                        <div>⑤ 跨境运费：<span id="tkProcessCross">-</span></div>
+                                        <div>⑥ 当地派送含税：<span id="tkProcessLocal">-</span></div>
+                                        <div>⑦ 扣除买家运费/补贴：<span id="tkProcessNet">-</span></div>
+                                        <div>⑧ 本地仓储/件：<span id="tkProcessStorage">-</span></div>
+                                    </div>
+                                </details>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="calculator-panel">
+                    <div class="profit-section-title">TK 物流与仓储</div>
+                    <div class="calculator-fields">
+                        <label class="storage-switch"><input id="tkFreeShipping" type="checkbox" checked onchange="updateTkCalculator()"><span class="term-tip" tabindex="0" data-tip="开启后买家不另付运费，当地派送费用计入卖家总运费，不再从卖家承担物流中抵扣。">卖家包邮</span></label>
+                        <label><span>派送区域</span><select id="tkRegion" onchange="onTkRegionChange()"></select></label>
+                        <label><span class="term-tip" tabindex="0" data-tip="TikTok 跨境直邮没有统一 FBA 式仓储费；海外仓/本地仓租金按合同填写，默认 0。">本地仓储（本币/件/月，可选）</span><input id="tkStorageFee" type="number" min="0" step="0.01" value="0"></label>
+                        <label><span>库存月数</span><input id="tkStorageMonths" type="number" min="0" step="0.1" value="1"></label>
+                    </div>
+                    <details class="tk-details">
+                        <summary>高级：价卡参数与体积系数（默认自动，无需填写）</summary>
+                        <div class="calculator-fields">
+                            <label><span>体积系数</span><input id="tkDivisor" type="number" min="1" step="1" value="6000"></label>
+                            <label><span>计费重量口径</span><select id="tkWeightMode"><option value="max" selected>实重 / 体积重取大</option><option value="actual">仅实重</option><option value="volume">仅体积重</option></select></label>
+                            <label><span>起重重量（g）</span><input id="tkBaseWeight" type="number" min="0" step="1" value="10"></label>
+                            <label><span>起重价格</span><input id="tkBaseFreight" type="number" min="0" step="0.001" value="0.4"></label>
+                            <label><span>续重单位（g）</span><input id="tkStepWeight" type="number" min="1" step="1" value="10"></label>
+                            <label><span>每续重价格</span><input id="tkStepFreight" type="number" min="0" step="0.001" value="0.4"></label>
+                            <label><span>当地派送成本</span><input id="tkLocalDeliveryCost" type="number" min="0" step="0.01" value="23"></label>
+                            <label><span>派送税率（%）</span><input id="tkLocalSstRate" type="number" min="0" step="0.01" value="0"></label>
+                            <label><span>买家支付运费</span><input id="tkBuyerShipping" type="number" min="0" step="0.01" value="23"></label>
+                            <label><span>平台运费补贴</span><input id="tkFreightSubsidy" type="number" min="0" step="0.01" value="0"></label>
+                        </div>
+                        <input id="tkWeight" type="hidden" value="100">
+                    </details>
+                    <p id="tkFreightCalcNote" class="formula-note">只需填写尺寸、实重和区域；计费重与运费由内置价卡自动计算，过程可在上方展开。</p>
+                    <p class="source-note">价卡口径：TikTok Shop 官方 20261012 版物流价卡；官方页面确认按实重与体积重取大计费。规则参考：<a href="https://www.tiktokshopglobalselling.com/zh-cn/newsroom/detail/fa507371-3bb1-45f6-b873-37e30915a94c" target="_blank" rel="noopener">跨境物流与价卡说明 ↗</a> · <a href="https://seller.tiktokshopglobalselling.com/university/essay?knowledge_id=4025211243841281&default_language=zh-CN" target="_blank" rel="noopener">官方物流指引 ↗</a>。当地派送区域价格需登录卖家后台核对。</p>
+                </section>
+            </div>
         </div>
         <div id="profitDetail" class="calculator-home embedded-calculator">
             <h2 class="calculator-module-title"><span class="term-tip" tabindex="0" data-tip="利润 = 售价 − 采购 − 头程 − FBA 配送费 − FBA 入库配置费 − 仓储 − 广告 − 佣金 − 促销 − 退货。售价与广告成本统一取自广告费换算模块；仓储按体积、单价和库存月数估算。点击下方自动结果可定位仍需填写的输入。">利润测算</span><span id="projectStatus" class="project-status"></span><span class="project-toolbar"><input id="projectName" type="text" class="project-name-input" placeholder="输入产品名…" onkeydown="if(event.key==='Enter')saveProject()"><select id="projectSelect" class="project-select" onchange="loadProject(this.value)"><option value="">选择已保存产品…</option></select><details id="compareDropdown" class="compare-dropdown"><summary class="project-btn compare-dropdown-toggle" id="compareDropdownToggle">对比产品<span id="compareCountBadge" class="compare-count-badge" hidden>0</span></summary><div class="compare-dropdown-body"><div class="compare-dropdown-list" id="compareProjectChecks"></div><div class="compare-dropdown-tools"><label class="storage-switch"><input id="compareToCny" type="checkbox" onchange="renderCompare()"><span class="term-tip" tabindex="0" data-tip="勾选后对比条形按各自汇率折算成人民币；利润率等百分比不受影响。">折算人民币</span></label><button type="button" onclick="clearCompare()">清空</button><button type="button" onclick="exportCompareCsv()">导出 CSV</button></div><div class="profit-compare-warning" id="profitCompareWarning" hidden></div></div></details><button type="button" class="project-btn" onclick="saveProject()">保存产品</button><button type="button" class="project-btn project-btn-danger" onclick="deleteProject()">删除</button><button type="button" class="project-btn" onclick="exportProjects()">导出</button><button type="button" class="project-btn" onclick="document.getElementById('projectImportInput').click()">导入</button><input id="projectImportInput" type="file" accept="application/json,.json" hidden onchange="importProjects(this)"></span></h2>
-            <div class="calculator-grid profit-grid">
+            <div id="profitAmzWorkspace" class="calculator-grid profit-grid">
                 <section class="calculator-panel full">
                     <div id="module-adcalc" class="profit-embedded-block">
                     <div class="profit-section-title"><span class="term-tip" tabindex="0" data-tip="PPC 输入用于估算点击广告成本；POS、ACOS 与 ACoAS 由输入数据计算。">广告费换算</span></div>
@@ -1324,6 +1439,75 @@
                     </section>
                     </div>
                 </section>
+            </div>
+            <div id="profitTkWorkspace" class="tk-workspace" hidden>
+                <div class="tk-layout">
+                    <div class="tk-column">
+                        <section class="tk-card">
+                            <div class="profit-section-title">商品售价与采购成本</div>
+                            <div class="tk-fields">
+                                <label><span>商品标价（<span class="tk-cur">THB</span>）</span><input id="tkSalePrice" type="number" min="0" step="0.01" value="118"></label>
+                                <label><span>采购价（CNY）</span><input id="tkPurchaseCny" type="number" min="0" step="0.01" value="4.5"></label>
+                                <label><span class="term-tip" tabindex="0" data-tip="按类目自动填入默认佣金率；具体费率以 TikTok 商家后台类目公示为准。">商品类目</span><select id="tkCategory" onchange="applyTkCategoryRate()"><option value="beauty" selected>美妆 / 个护</option><option value="apparel">服饰鞋包</option><option value="home">家居厨房</option><option value="electronics">3C 电子</option><option value="grocery">食品饮料</option><option value="baby">母婴宠物</option><option value="other">其他类目</option></select></label>
+                                <label><span>包装+国内操作（CNY）</span><input id="tkPackDomestic" type="number" min="0" step="0.01" value="1.5"></label>
+                                <label><span>卖家承担优惠（<span class="tk-cur">THB</span>）</span><input id="tkSellerDiscount" type="number" min="0" step="0.01" value="0"></label>
+                                <label><span>其他商品成本（<span class="tk-cur">THB</span>）</span><input id="tkOtherProductCost" type="number" min="0" step="0.01" value="0"></label>
+                                <label><span>目标单件利润（<span class="tk-cur">THB</span>）</span><input id="tkTargetProfit" type="number" step="0.01" value="20"></label>
+                            </div>
+                        </section>
+                        <section class="tk-card">
+                            <div class="profit-section-title">平台费用、达人与损耗</div>
+                            <div class="tk-fields">
+                                <label><span>平台佣金率（%）<a href="https://seller.tiktokshopglobalselling.com/university/home?default_language=zh-CN" target="_blank" rel="noopener" class="tk-subtle">费率规则 ↗</a></span><input id="tkCommissionRate" type="number" min="0" step="0.01" value="0"></label>
+                                <label><span>增长服务费率（%）</span><input id="tkGrowthRate" type="number" min="0" step="0.01" value="0"></label>
+                                <label><span>交易手续费率（%）</span><input id="tkTransactionRate" type="number" min="0" step="0.01" value="0"></label>
+                                <label><span>基础设施费（<span class="tk-cur">THB</span>/单）</span><input id="tkInfraFee" type="number" min="0" step="0.01" value="0"></label>
+                                <label><span>达人佣金率（%）</span><input id="tkAffiliateRate" type="number" min="0" step="0.01" value="0"></label>
+                                <label><span class="term-tip" tabindex="0" data-tip="达人带货订单占全部订单的比例；达人佣金与达人广告佣金都按该比例折算。">达人带货占比（%）</span><input id="tkAffiliateShare" type="number" min="0" max="100" step="0.01" value="0"></label>
+                                <label><span class="term-tip" tabindex="0" data-tip="达人广告佣金 = 结算收入 × 达人广告佣金率 × 达人带货占比。">达人广告佣金率（%）</span><input id="tkCreatorAdsRate" type="number" min="0" step="0.01" value="5"></label>
+                                <label><span>单均广告费（<span class="tk-cur">THB</span>/单）</span><input id="tkAdsPerOrder" type="number" min="0" step="0.01" value="0"></label>
+                                <label><span class="term-tip" tabindex="0" data-tip="退货费用 = 结算收入 × 退货率；下方可再填每单固定退货预留。">退货率（%）</span><input id="tkReturnRate" type="number" min="0" max="100" step="0.01" value="2"></label>
+                                <label><span>退货固定预留（<span class="tk-cur">THB</span>/单）</span><input id="tkReturnReserve" type="number" min="0" step="0.01" value="0"></label>
+                                <label><span>税费/清关预留（<span class="tk-cur">THB</span>/单）</span><input id="tkTaxReserve" type="number" min="0" step="0.01" value="0"></label>
+                                <label><span>其他订单成本（<span class="tk-cur">THB</span>/单）</span><input id="tkOtherOrderCost" type="number" min="0" step="0.01" value="0"></label>
+                            </div>
+                            <p class="tk-subtle">平台费率因市场、类目、活动与店铺身份而异；未填的费率按 0 计算，结果会明确提示。</p>
+                        </section>
+                    </div>
+                    <aside class="tk-column">
+                        <section class="tk-card">
+                            <div class="profit-section-title">实时测算结果</div>
+                            <div class="profit-breakdown profit-result-bars">
+                                <div class="metric is-ratio-only"><span class="term-tip" tabindex="0" data-tip="利润率 = 利润/件 ÷ 商品结算收入。">利润率</span><button class="metric-action" type="button"><strong id="tkMarginValue">-</strong></button></div>
+                                <div id="tkProfitMetric" class="metric"><span class="term-tip" tabindex="0" data-tip="利润/件 = 商品结算收入 + 买家实际支付运费 + 平台运费补贴 − 全部成本。">利润/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkProfitValue">-</strong><span class="metric-rmb" id="tkProfitCny">-</span></span><span class="metric-total">按当前售价结算</span></button></div>
+                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="总成本/件 = 采购 + 包装国内操作 + 跨境物流 + 当地派送含税 + 仓储 + 平台费用 + 达人与广告 + 其他损耗。">总成本/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkCostValue">-</strong><span class="metric-rmb" id="tkCostCny">-</span></span><span class="metric-total">售价对应全部成本</span></button></div>
+                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="采购/件 = 采购价(CNY) × 汇率 + 包装国内操作(CNY) × 汇率 + 其他商品成本。">采购/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkPurchaseValue">-</strong><span class="metric-rmb" id="tkPurchaseResultCny">-</span></span><span class="metric-total">含包装与国内操作</span></button></div>
+                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="物流/件 = 跨境运费 + 当地派送含税；包邮时买家运费已包含在这里，不再单独抵扣。">物流/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkLogisticsValue">-</strong><span class="metric-rmb" id="tkLogisticsCny">-</span></span><span class="metric-total">跨境 + 当地派送含税</span></button></div>
+                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="仓储/件 = 本地仓储费（本币/件/月）× 库存月数；官方跨境直邮没有统一 FBA 式仓储费。">仓储/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkStorageValue">-</strong><span class="metric-rmb" id="tkStorageCny">-</span></span><span class="metric-total">本地仓租，按合同填写</span></button></div>
+                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="平台费用/件 = 结算收入×佣金率 + 结算收入×增长服务费率 + (结算收入+买家实付运费)×交易手续费率 + 基础设施费。">平台费用/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkPlatformCostValue">-</strong><span class="metric-rmb" id="tkPlatformCostCny">-</span></span><span class="metric-total">佣金 + 交易手续费 + 固定费</span></button></div>
+                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="达人+广告/件 = 结算收入 × (达人佣金率 + 达人广告佣金率) × 达人带货占比 + 单均广告费。">达人+广告/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkMarketingCostValue">-</strong><span class="metric-rmb" id="tkMarketingCostCny">-</span></span><span class="metric-total">达人佣金 + 单均广告</span></button></div>
+                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="其他成本/件 = 结算收入×退货率 + 退货固定预留 + 税费/清关预留 + 其他订单成本。">其他成本/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkOtherCostValue">-</strong><span class="metric-rmb" id="tkOtherCostCny">-</span></span><span class="metric-total">退款 + 税费 + 其他</span></button></div>
+                            </div>
+                            <p id="tkFeeStatus" class="tk-note">-</p>
+                            <div class="tk-lines">
+                                <div class="tk-line"><span class="term-tip" tabindex="0" data-tip="订单利润率 = 利润 ÷ 订单总收入（结算收入 + 买家实付运费 + 平台运费补贴）。">订单利润率</span><strong id="tkOrderMarginValue">-</strong></div>
+                                <div class="tk-line"><span class="term-tip" tabindex="0" data-tip="ACOS = 单均广告费 ÷ 商品结算收入 × 100%。">ACOS</span><strong id="tkAcosValue">-</strong></div>
+                                <div class="tk-line"><span class="term-tip" tabindex="0" data-tip="ACoAS = 单均广告费 ÷ 订单总收入 × 100%。">ACoAS</span><strong id="tkAcoasValue">-</strong></div>
+                                <div class="tk-line"><span class="term-tip" tabindex="0" data-tip="广告 ROI = 单件利润 ÷ 单均广告费；广告费为 0 时不显示。">广告 ROI</span><strong id="tkRoiValue">-</strong></div>
+                                <div class="tk-line"><span>商品结算收入</span><strong id="tkSettlementValue">-</strong></div>
+                                <div class="tk-line"><span class="term-tip" tabindex="0" data-tip="总运费 = 跨境运费 + 当地派送含税；包邮时已包含买家运费。">总运费（包邮含买家运费）</span><strong id="tkTotalFreightValue">-</strong></div>
+                                <div class="tk-line"><span class="term-tip" tabindex="0" data-tip="卖家净承担物流 = 总运费 − 买家实际支付运费 − 平台运费补贴。">卖家净承担物流</span><strong id="tkNetFreightValue">-</strong></div>
+                                <div class="tk-line"><span class="term-tip" tabindex="0" data-tip="盈亏平衡售价 = 卖家承担优惠 + (固定成本 − 买家实付运费×(1−交易手续费率) − 平台运费补贴) ÷ (1 − 佣金率 − 增长服务费率 − 有效达人佣金率 − 交易手续费率 − 退货率)。">盈亏平衡售价</span><strong id="tkBreakEvenValue">-</strong></div>
+                                <div class="tk-line"><span class="term-tip" tabindex="0" data-tip="目标利润售价 = 盈亏平衡售价 + 目标单件利润 ÷ (1 − 佣金率 − 增长服务费率 − 有效达人佣金率 − 交易手续费率 − 退货率)。">目标利润售价</span><strong id="tkTargetPriceValue">-</strong></div>
+                            </div>
+                        </section>
+                        <section class="tk-card">
+                            <div class="profit-section-title">五国物流成本对比</div>
+                            <div class="tk-table-wrap"><table class="tk-table"><thead><tr><th>市场</th><th>区域</th><th>跨境</th><th>派送含税</th><th>净承担</th></tr></thead><tbody id="tkFreightCompare"></tbody></table></div>
+                            <p class="tk-subtle">统一套用当前计价重量；各国使用已保存的区域与价卡参数。TikTok 官方口径为实重与体积重取大；马来西亚派送按价卡另计 6% SST。</p>
+                        </section>
+                    </aside>
+                </div>
             </div>
         </div>
         </div>
@@ -2766,7 +2950,11 @@
     function renderProjectSelect() {
         const sel = document.getElementById('projectSelect');
         if (!sel) return;
+        const sampleOptions = Object.entries(TK_PRODUCTS).map(([id, product]) =>
+            '<option value="' + projectEscapeHtml('样例：' + product.name) + '">' + projectEscapeHtml('样例：' + product.name) + '</option>'
+        ).join('');
         sel.innerHTML = '<option value="">选择已保存产品（' + PROJECTS.length + '）</option>' +
+            '<optgroup label="公开样例（TK）">' + sampleOptions + '</optgroup>' +
             PROJECTS.map(p => '<option value="' + projectEscapeHtml(p.name) + '">' + projectEscapeHtml(p.name) + '（' + projectEscapeHtml(p.savedAt) + '）</option>').join('');
     }
     function setProjectStatus(text, duration = 2500) {
@@ -2943,6 +3131,13 @@
     }
     function loadProject(name) {
         if (!name) return;
+        const sampleEntry = Object.entries(TK_PRODUCTS).find(([, product]) => '样例：' + product.name === name);
+        if (sampleEntry) {
+            setProfitPlatform('tk');
+            loadTkSample(sampleEntry[0]);
+            setProjectStatus('✅ 已加载「' + name + '」');
+            return;
+        }
         const project = PROJECTS.find(p => p.name === name);
         if (!project) { setProjectStatus('⚠️ 未找到该产品', 3000); return; }
         applyProjectFields(project.fields);
@@ -3445,6 +3640,7 @@
     }
 
     function exportProjects() {
+        if (currentProfitPlatform === 'tk') { exportTkCurrent(); return; }
         if (!PROJECTS.length) { setProjectStatus('⚠️ 还没有可导出的产品', 3000); return; }
         const payload = { app: 'LT-TOOL', kind: 'projects', version: 1, exportedAt: new Date().toISOString(), projects: PROJECTS };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
@@ -3558,7 +3754,10 @@
         applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
     }
 
-    function currentMarket() { return MARKET_CONFIG[document.getElementById('marketCountry')?.value || 'US']; }
+    function currentMarket() {
+        const code = document.getElementById('marketCountry')?.value || 'US';
+        return MARKET_CONFIG[code] || MARKET_CONFIG[activeMarketCode] || MARKET_CONFIG.US;
+    }
 
     function switchTab(name) {
         document.querySelectorAll('.container').forEach(el => el.classList.remove('active'));
@@ -4187,6 +4386,15 @@
         ['profitTotalCostValue', 'profitTotalCostRatio', 'totalCost', 'share'],
         ['profitValue', 'profitProfitRatio', 'profit', 'share'],
         ['profitMarginValue', 'profitMarginRatio', 'margin', 'none'],
+        ['tkMarginValue', 'tkMarginRatio', 'margin', 'none'],
+        ['tkProfitValue', 'tkProfitRatio', 'profit', 'share'],
+        ['tkCostValue', 'tkCostRatio', 'totalCost', 'share'],
+        ['tkPurchaseValue', 'tkPurchaseRatio', 'purchase', 'share'],
+        ['tkLogisticsValue', 'tkLogisticsRatio', 'freight', 'share'],
+        ['tkStorageValue', 'tkStorageRatio', 'storage', 'share'],
+        ['tkPlatformCostValue', 'tkPlatformRatio', 'referral', 'share'],
+        ['tkMarketingCostValue', 'tkMarketingRatio', 'ad', 'share'],
+        ['tkOtherCostValue', 'tkOtherRatio', 'returns', 'share'],
     ]);
 
     function initProfitResultBars() {
@@ -4986,7 +5194,7 @@
     }
 
     function updateProfitCalculator() {
-        if (!document.getElementById('adPrice')) return;
+        if (currentProfitPlatform === 'tk' || !document.getElementById('adPrice')) return;
         const market = currentMarket();
         const autoFeesSupported = market.autoFees !== false;
         const monthlyUnits = inputNumber('adMonthlyUnits');
@@ -5199,6 +5407,10 @@
     }
 
     function updateMarketCountry() {
+        if (currentProfitPlatform === 'tk') {
+            switchTkCountry(document.getElementById('marketCountry')?.value || currentTkCode);
+            return;
+        }
         const selectedCountry = document.getElementById('marketCountry')?.value || 'US';
         if (selectedCountry !== activeMarketCode) {
             saveMarketInputState(activeMarketCode);
@@ -5282,7 +5494,8 @@
         const market = currentMarket();
         if (!button || !fx) return;
         const originalText = button.textContent;
-        const requestedCurrency = market.currency;
+        const isTk = currentProfitPlatform === 'tk';
+        const requestedCurrency = isTk ? TK_MARKETS[currentTkCode].currency : market.currency;
         button.disabled = true;
         button.textContent = '正在更新...';
         try {
@@ -5291,10 +5504,16 @@
             const data = await response.json();
             const marketRate = Number(data?.rates?.[requestedCurrency]);
             if (data?.result !== 'success' || !Number.isFinite(marketRate) || marketRate <= 0) throw new Error('invalid rate');
-            if (currentMarket().currency !== requestedCurrency) return;
-            fx.value = (1 / marketRate).toFixed(marketFxDecimals(requestedCurrency));
-            fx.dataset.marketDefault = '1';
-            updateProfitCalculator();
+            if (isTk) {
+                if (TK_MARKETS[currentTkCode].currency !== requestedCurrency) return;
+                fx.value = (1 / marketRate).toFixed(requestedCurrency === 'VND' ? 2 : 6);
+                updateTkCalculator();
+            } else {
+                if (currentMarket().currency !== requestedCurrency) return;
+                fx.value = (1 / marketRate).toFixed(marketFxDecimals(requestedCurrency));
+                fx.dataset.marketDefault = '1';
+                updateProfitCalculator();
+            }
             button.textContent = '已更新';
         } catch (error) {
             console.error('利润汇率更新失败', error);
@@ -5663,6 +5882,570 @@
         window.requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     };
 
+    /* ===== TikTok Shop 东南亚跨境利润测算 ===== */
+    const TK_STATE_KEY = 'LT_TK_PROFIT_STATE_V1';
+    const TK_MARKETS = Object.freeze({
+        TH: { name: '泰国', currency: 'THB', symbol: '฿', fx: 5.0817, fxDate: '2026-11-30', channel: '官方直邮', effective: '2026-10-12', maxWeight: 20000, baseWeight: 10, baseFreight: 0.4, stepWeight: 10, stepFreight: 0.4, sst: 0, source: 'TikTok 20261012 官方价卡', regions: [['Zone A', 23], ['Zone B', 36], ['Zone C', 79]] },
+        VN: { name: '越南', currency: 'VND', symbol: '₫', fx: 3883, fxDate: '2026-11-30', channel: '官方直邮', effective: '2026-10-12', maxWeight: 30000, baseWeight: 10, baseFreight: 500, stepWeight: 10, stepFreight: 500, sst: 0, source: 'TikTok 20261012 官方价卡；汇率为市场中间价', regions: [['Zone A', 15000], ['Zone B', 17000], ['Zone C', 17000], ['Zone D', 30000]] },
+        MY: { name: '马来西亚', currency: 'MYR', symbol: 'RM', fx: 1.623667, fxDate: '2026-11-30', channel: '官方直邮', effective: '2026-10-12', maxWeight: 30000, baseWeight: 30, baseFreight: 0.18, stepWeight: 10, stepFreight: 0.12, sst: 6, source: 'TikTok 20261012 官方价卡', regions: [['西马', 4.9], ['东马', 10]] },
+        PH: { name: '菲律宾', currency: 'PHP', symbol: '₱', fx: 9.560229, fxDate: '2026-11-30', channel: '官方直邮', effective: '2026-10-12', maxWeight: 30000, baseWeight: 10, baseFreight: 8, stepWeight: 10, stepFreight: 4.5, sst: 0, source: 'TikTok 20261012 官方价卡', regions: [['马尼拉', 40], ['其他区', 60]] },
+        SG: { name: '新加坡', currency: 'SGD', symbol: 'S$', fx: 0.193076, fxDate: '2026-11-30', channel: '官方直邮', effective: '2025-03-12', maxWeight: 30000, baseWeight: 40, baseFreight: 0.98, stepWeight: 10, stepFreight: 0.15, sst: 0, source: '用户提供价卡表，未获官方后台核验', regions: [['全境', 0]] }
+    });
+    const TK_PRODUCTS = Object.freeze({
+        TH_LUCKGO: { market: 'TH', name: 'LUCKGO 蜜罐唇彩', price: 118, weight: 60, affiliate: 0, source: 'NicheLens · 2026-11-27' },
+        VN_COLORKEY: { market: 'VN', name: 'COLORKEY 丝绒唇釉', price: 155130, weight: 60, affiliate: 0, source: 'NicheLens · 2026-11-27' },
+        MY_GLAD2GLOW: { market: 'MY', name: 'Glad2Glow 身体精华', price: 14.49, weight: 250, affiliate: 3, source: 'TokConnect · 2026-11-21' },
+        PH_SHEGLAM: { market: 'PH', name: 'SHEGLAM 定型眉胶', price: 128.29, weight: 60, affiliate: 7, source: 'TokConnect · 2026-11-21' },
+        SG_SKINTIFIC: { market: 'SG', name: 'SKINTIFIC Skin Tint', price: 8.84, weight: 80, affiliate: 5, source: 'FastMoss · 2026-10-29' }
+    });
+    // 类目默认佣金为参考档位，仅用于预填；实际费率以 TikTok 商家后台类目公示为准。
+    const TK_CATEGORY_RATES = Object.freeze({
+        beauty: { TH: 8.6, VN: 10, MY: 5.0, PH: 7.5, SG: 6.5 },
+        apparel: { TH: 11.0, VN: 14, MY: 8.0, PH: 8.5, SG: 8.0 },
+        home: { TH: 9.5, VN: 12, MY: 6.0, PH: 8.0, SG: 7.0 },
+        electronics: { TH: 6.5, VN: 8, MY: 3.0, PH: 5.5, SG: 5.5 },
+        grocery: { TH: 8.0, VN: 10, MY: 4.5, PH: 7.0, SG: 6.0 },
+        baby: { TH: 9.0, VN: 12, MY: 5.5, PH: 7.5, SG: 6.5 },
+        other: { TH: 9.5, VN: 12, MY: 6.0, PH: 7.5, SG: 7.0 }
+    });
+    const TK_TRANSACTION_RATES = Object.freeze({ TH: 3.21, VN: 6.0, MY: 3.78, PH: 2.24, SG: 3.27 });
+    const TK_FIELDS = Object.freeze([
+        'tkDimensions', 'tkActualWeightG', 'tkDivisor', 'tkWeightMode', 'tkWeight', 'tkFreeShipping',
+        'tkSalePrice', 'tkPurchaseCny', 'tkCategory', 'tkPackDomestic',
+        'tkSellerDiscount', 'tkOtherProductCost', 'tkTargetProfit',
+        'tkBuyerShipping', 'tkFreightSubsidy', 'tkBaseWeight', 'tkBaseFreight', 'tkStepWeight', 'tkStepFreight',
+        'tkLocalDeliveryCost', 'tkLocalSstRate', 'tkStorageFee', 'tkStorageMonths',
+        'tkCommissionRate', 'tkGrowthRate', 'tkTransactionRate',
+        'tkInfraFee', 'tkAffiliateRate', 'tkAffiliateShare', 'tkCreatorAdsRate', 'tkAdsPerOrder', 'tkReturnRate', 'tkReturnReserve', 'tkTaxReserve', 'tkOtherOrderCost'
+    ]);
+    let tkLoading = false;
+    let currentTkCode = 'TH';
+    let currentProfitPlatform = 'amz';
+    let lastAmzCountry = 'US';
+    const AMZ_COUNTRY_OPTIONS = Object.freeze([
+        ['US', '美国 / US'], ['CA', '加拿大 / CA'], ['MX', '墨西哥 / MX'],
+        ['EU', '欧洲 / EU'], ['UK', '英国 / UK'], ['JP', '日本 / JP']
+    ]);
+    let tkSampleNote = '';
+    let tkState = {};
+    try { tkState = JSON.parse(localStorage.getItem(TK_STATE_KEY) || '{}') || {}; } catch (error) { tkState = {}; }
+
+    function tkDefaults(code) {
+        const m = TK_MARKETS[code];
+        const target = { TH: 20, VN: 20000, MY: 3, PH: 20, SG: 2 };
+        const price = { TH: 118, VN: 155130, MY: 14.49, PH: 128.29, SG: 8.84 };
+        return {
+            tkRegion: '0', tkSample: '', tkDimensions: '200×100×100', tkActualWeightG: '100',
+            tkDivisor: '6000', tkWeightMode: 'max', tkWeight: '100', tkWeightManual: '0',
+            tkSalePrice: String(price[code]), tkPurchaseCny: '4.5', tkCategory: 'beauty', tkPackDomestic: '1.5',
+            tkSellerDiscount: '0', tkOtherProductCost: '0', tkTargetProfit: String(target[code]),
+            tkBuyerShipping: String(m.regions[0][1]), tkFreightSubsidy: '0',
+            tkBaseWeight: String(m.baseWeight), tkBaseFreight: String(m.baseFreight),
+            tkStepWeight: String(m.stepWeight), tkStepFreight: String(m.stepFreight),
+            tkLocalDeliveryCost: String(m.regions[0][1]), tkLocalSstRate: String(m.sst),
+            tkStorageFee: '0', tkStorageMonths: '1',
+            tkCommissionRate: String(TK_CATEGORY_RATES.beauty[code]), tkGrowthRate: '0',
+            tkTransactionRate: String(TK_TRANSACTION_RATES[code]), tkInfraFee: '0',
+            tkAffiliateRate: '0', tkAffiliateShare: '0', tkCreatorAdsRate: '5', tkAdsPerOrder: '0',
+            tkReturnRate: '2', tkReturnReserve: '0', tkTaxReserve: '0', tkOtherOrderCost: '0',
+            tkFreeShipping: true
+        };
+    }
+    function tkValue(id) {
+        if (id === 'tkFx') return document.getElementById('profitFx')?.value ?? '';
+        const el = document.getElementById(id);
+        if (!el) return '';
+        return el.type === 'checkbox' ? el.checked : el.value;
+    }
+    function tkParseDimensionsMm() {
+        const parts = String(tkValue('tkDimensions') || '').trim().split(/\s*[xX×*]\s*/);
+        if (parts.length !== 3 || parts.some(part => !part.trim())) return null;
+        const values = parts.map(part => Number(part));
+        return values.every(value => Number.isFinite(value) && value > 0) ? values : null;
+    }
+    function tkNumber(value) {
+        const number = Number(value);
+        return Number.isFinite(number) ? number : 0;
+    }
+    function tkNum(id) { return tkNumber(tkValue(id)); }
+    function tkPositive(id) { return Math.max(0, tkNum(id)); }
+    function tkFmt(value, currency) {
+        const digits = currency === 'VND' ? 0 : 2;
+        const number = Number.isFinite(value) ? value : 0;
+        return new Intl.NumberFormat('zh-CN', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(number) + ' ' + currency;
+    }
+    function tkSetText(id, value) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+    }
+    function tkSetValue(id, value) {
+        if (id === 'tkFx') {
+            const fx = document.getElementById('profitFx');
+            if (fx) fx.value = value;
+            return;
+        }
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.type === 'checkbox') el.checked = value === true || value === 1 || value === '1';
+        else el.value = value;
+    }
+    function tkBillWeight(raw) {
+        const weight = Number(raw);
+        if (!Number.isFinite(weight) || weight <= 0) return 0;
+        return Math.max(10, Math.ceil((weight - 1e-9) / 10) * 10);
+    }
+    function tkCrossCost(billWeight, baseWeight, baseFreight, stepWeight, stepFreight) {
+        const bill = Math.max(0, Number(billWeight) || 0);
+        if (!bill) return 0;
+        const baseW = Math.max(0, Number(baseWeight) || 0);
+        const step = Math.max(1, Number(stepWeight) || 10);
+        const first = Math.max(0, Number(baseFreight) || 0);
+        const increment = Math.max(0, Number(stepFreight) || 0);
+        if (bill <= baseW) return first;
+        return first + ((bill - baseW) / step) * increment;
+    }
+    function tkReadForm() {
+        const values = {};
+        TK_FIELDS.forEach(id => { values[id] = tkValue(id); });
+        values.region = tkValue('tkRegion');
+        values.sample = tkValue('tkSample');
+        values.tkWeightManual = document.getElementById('tkWeight')?.dataset.manual === '1' ? '1' : '0';
+        return values;
+    }
+    function tkSaveState() {
+        if (tkLoading) return;
+        tkState[currentTkCode] = tkReadForm();
+        try { localStorage.setItem(TK_STATE_KEY, JSON.stringify(tkState)); } catch (error) { /* 隐私模式忽略 */ }
+    }
+    function renderCountryOptions(platform, selected) {
+        const select = document.getElementById('marketCountry');
+        if (!select) return;
+        const options = platform === 'tk'
+            ? Object.entries(TK_MARKETS).map(([code, m]) => [code, m.name + ' / ' + m.currency])
+            : AMZ_COUNTRY_OPTIONS;
+        select.innerHTML = options.map(([code, label]) => '<option value="' + code + '">' + label + '</option>').join('');
+        select.value = selected || options[0][0];
+    }
+    function tkRateNote(m, extra) {
+        const base = '1 CNY = ' + m.fx + ' ' + m.currency + '（' + m.fxDate + ' 参考）；价卡生效日 ' + m.effective + '。';
+        tkSetText('tkRateNote', extra ? base + ' ' + extra : base);
+    }
+    function loadTkMarket(code) {
+        if (!TK_MARKETS[code]) return;
+        tkLoading = true;
+        currentTkCode = code;
+        const m = TK_MARKETS[code];
+        const values = { ...tkDefaults(code), ...(tkState[code] || {}) };
+        const countryEl = document.getElementById('marketCountry');
+        if (countryEl) countryEl.value = code;
+        tkSetText('tkMarketLabel', m.name + ' · ' + m.currency);
+        const regionEl = document.getElementById('tkRegion');
+        if (regionEl) regionEl.innerHTML = m.regions.map((region, index) => '<option value="' + index + '">' + region[0] + '</option>').join('');
+        TK_FIELDS.forEach(id => { if (id in values) tkSetValue(id, values[id]); });
+        tkSetValue('tkRegion', values.region ?? '0');
+        tkSetValue('tkSample', values.sample || '');
+        applyTkCategoryRate();
+        const weightEl = document.getElementById('tkWeight');
+        if (weightEl) weightEl.dataset.manual = values.tkWeightManual === '1' ? '1' : '0';
+        document.querySelectorAll('#profitTkWorkspace .tk-cur').forEach(el => { el.textContent = m.currency; });
+        tkSetText('profitFxLabel', '（' + m.currency + '/CNY）');
+        tkSetValue('tkFxMirror', values.tkFx ?? String(m.fx));
+        const sample = TK_PRODUCTS[values.sample];
+        tkSampleNote = sample ? '样例：' + sample.name + '（' + sample.source + '；重量为测试假设）。' : '';
+        tkRateNote(m, tkSampleNote);
+        tkLoading = false;
+        syncTkWeightFromCargo(false);
+        renderTkCalculator();
+    }
+    function switchTkCountry(code) {
+        if (!TK_MARKETS[code]) return;
+        tkSaveState();
+        loadTkMarket(code);
+    }
+    function switchTkMarket(code) { switchTkCountry(code); }
+    function onTkRegionChange() {
+        const m = TK_MARKETS[currentTkCode];
+        const index = Number(tkValue('tkRegion'));
+        const fee = (m.regions[index] || m.regions[0])[1];
+        tkSetValue('tkLocalDeliveryCost', fee);
+        tkSetValue('tkBuyerShipping', fee);
+        tkSampleNote = '';
+        tkRateNote(m, '区域已切换，派送成本与买家运费按价卡重填。');
+        updateTkCalculator();
+    }
+    function applyTkCategoryRate() {
+        const category = tkValue('tkCategory') || 'beauty';
+        const rates = TK_CATEGORY_RATES[category] || TK_CATEGORY_RATES.beauty;
+        tkSetValue('tkCommissionRate', rates[currentTkCode]);
+        updateTkCalculator();
+    }
+    function updateTkExchangeRate() {
+        const currency = TK_MARKETS[currentTkCode].currency;
+        const rate = Number(liveRates?.CNY) > 0 && Number(liveRates?.[currency]) > 0
+            ? Number(liveRates.CNY) / Number(liveRates[currency]) : null;
+        if (rate === null) {
+            tkSetText('tkRateNote', '实时汇率暂不可用，请手动填写「' + currency + '/CNY」汇率。');
+            return;
+        }
+        tkSetValue('tkFx', currency === 'VND' ? rate.toFixed(2) : rate.toFixed(6));
+        tkSetValue('tkFxMirror', tkValue('tkFx'));
+        updateTkCalculator();
+    }
+    function syncTkWeightFromCargo(force) {
+        const divisor = Math.max(1, tkNum('tkDivisor'));
+        const dimensionsMm = tkParseDimensionsMm();
+        const volumeCm3 = dimensionsMm ? dimensionsMm.reduce((total, value) => total * value, 1) / 1000 : 0;
+        const actualG = Math.max(0, tkNum('tkActualWeightG'));
+        const volumeG = volumeCm3 > 0 ? volumeCm3 / divisor * 1000 : 0;
+        tkSetText('tkVolumeValue', volumeCm3 > 0 ? volumeCm3.toFixed(1) : '-');
+        tkSetText('tkVolumeWeightValue', volumeG > 0 ? volumeG.toFixed(1) + ' g' : '-');
+        const mode = tkValue('tkWeightMode') || 'max';
+        let next = 0;
+        if (mode === 'volume') next = volumeG || actualG;
+        else if (mode === 'actual') next = actualG;
+        else next = Math.max(actualG, volumeG);
+        const manual = document.getElementById('tkWeight')?.dataset.manual === '1';
+        if (!force && manual) {
+            tkSetText('tkFreightCalcNote', '当前为手动计价重量 ' + tkNum('tkWeight').toFixed(1) + ' g；修改尺寸/实重后如需恢复自动计算，请重新填写计价重量。');
+            tkSetText('tkBillWeightValue', tkBillWeight(tkNum('tkWeight')) + ' g');
+            return;
+        }
+        if (next > 0) tkSetValue('tkWeight', String(Number(next.toFixed(1))));
+        if (document.getElementById('tkWeight')) document.getElementById('tkWeight').dataset.manual = '0';
+        const billed = tkBillWeight(next);
+        tkSetText('tkBillWeightValue', billed > 0 ? billed + ' g' : '-');
+        tkSetText('tkFreightCalcNote', '体积重 = 长×宽×高 ÷ ' + divisor.toFixed(0) + '；计费重取'
+            + (mode === 'actual' ? '实重' : mode === 'volume' ? '体积重' : '实重与体积重较大值')
+            + '，并按 10g 向上进位。官方体积系数以卖家后台价卡为准。');
+    }
+    function markTkWeightManual() {
+        const el = document.getElementById('tkWeight');
+        if (el) el.dataset.manual = '1';
+        tkSaveState();
+        renderTkCalculator();
+    }
+    function tkCalculate(code, values) {
+        const m = TK_MARKETS[code];
+        const get = id => Math.max(0, tkNumber(values?.[id]));
+        const billWeight = tkBillWeight(get('tkWeight'));
+        const cross = tkCrossCost(billWeight, get('tkBaseWeight'), get('tkBaseFreight'), get('tkStepWeight'), get('tkStepFreight'));
+        const localBase = get('tkLocalDeliveryCost');
+        const localTax = localBase * get('tkLocalSstRate') / 100;
+        const localTotal = localBase + localTax;
+        const grossFreight = cross + localTotal;
+        const buyerShipSetting = get('tkBuyerShipping');
+        const freeShipping = Boolean(values?.tkFreeShipping);
+        const buyerShip = freeShipping ? 0 : buyerShipSetting;
+        const freightSubsidy = get('tkFreightSubsidy');
+        const netFreight = grossFreight - buyerShip - freightSubsidy;
+        const fx = get('tkFx');
+        const salePrice = get('tkSalePrice');
+        const sellerDiscount = get('tkSellerDiscount');
+        const settlement = Math.max(0, salePrice - sellerDiscount);
+        const purchase = get('tkPurchaseCny') * fx;
+        const domestic = get('tkPackDomestic') * fx + get('tkOtherProductCost');
+        const commission = settlement * get('tkCommissionRate') / 100;
+        const growth = settlement * get('tkGrowthRate') / 100;
+        const transaction = (settlement + buyerShip) * get('tkTransactionRate') / 100;
+        const affiliateShare = Math.min(100, get('tkAffiliateShare')) / 100;
+        const affiliate = settlement * get('tkAffiliateRate') / 100 * affiliateShare;
+        const creatorAds = settlement * get('tkCreatorAdsRate') / 100 * affiliateShare;
+        const infra = get('tkInfraFee');
+        const ads = get('tkAdsPerOrder');
+        const storage = get('tkStorageFee') * get('tkStorageMonths');
+        const returnRate = get('tkReturnRate');
+        const returnRateCost = settlement * returnRate / 100;
+        const fixedOther = get('tkReturnReserve') + get('tkTaxReserve') + get('tkOtherOrderCost');
+        const other = returnRateCost + fixedOther;
+        const goodsCosts = purchase + domestic + cross + localTotal + storage;
+        const platform = commission + growth + transaction + infra;
+        const marketing = affiliate + creatorAds + ads;
+        const costs = goodsCosts + platform + marketing + other;
+        const revenue = settlement + buyerShip + freightSubsidy;
+        const profit = revenue - costs;
+        const margin = settlement > 0 ? profit / settlement * 100 : null;
+        const orderMargin = revenue > 0 ? profit / revenue * 100 : null;
+        const acos = settlement > 0 ? ads / settlement * 100 : null;
+        const acoas = revenue > 0 ? ads / revenue * 100 : null;
+        const roi = ads > 0 ? profit / ads : null;
+        const effectiveAffiliateRate = (get('tkAffiliateRate') + get('tkCreatorAdsRate')) * affiliateShare;
+        const coef = 1 - (get('tkCommissionRate') + get('tkGrowthRate') + effectiveAffiliateRate + get('tkTransactionRate') + returnRate) / 100;
+        const fixed = purchase + domestic + cross + localTotal + storage + infra + ads + fixedOther;
+        const adjusted = fixed - buyerShip * (1 - get('tkTransactionRate') / 100) - freightSubsidy;
+        let breakEven = null, targetPrice = null;
+        if (coef > 0) {
+            breakEven = sellerDiscount + Math.max(0, adjusted) / coef;
+            targetPrice = sellerDiscount + Math.max(0, adjusted + get('tkTargetProfit')) / coef;
+        }
+        const coreFees = ['tkCommissionRate', 'tkGrowthRate', 'tkTransactionRate', 'tkInfraFee'];
+        const feeCount = coreFees.filter(id => get(id) > 0).length;
+        return {
+            market: m, billWeight, cross, localTax, localTotal, grossFreight, buyerShip, buyerShipSetting, freeShipping, freightSubsidy, netFreight,
+            settlement, purchase, domestic, storage, commission, growth, transaction, affiliate, creatorAds, infra, ads, other, returnRateCost,
+            goodsCosts, platform, marketing, costs, revenue, profit, margin, orderMargin, acos, acoas, roi, breakEven, targetPrice,
+            feeCount, fx, overWeight: billWeight > m.maxWeight
+        };
+    }
+    function renderTkCalculator() {
+        const values = tkReadForm();
+        const d = tkCalculate(currentTkCode, values);
+        const m = d.market;
+        const currency = m.currency;
+        document.querySelectorAll('#profitTkWorkspace .tk-cur').forEach(el => { el.textContent = currency; });
+        const fxInput = document.getElementById('profitFx');
+        if (fxInput) fxInput.step = currency === 'VND' ? '1' : '0.000001';
+        const badge = document.getElementById('profitMarketBadge');
+        if (badge) badge.textContent = currentTkCode + ' / ' + currency;
+        tkSetText('tkMarketLabel', m.name + ' · ' + currency);
+        tkSetText('profitFxLabel', '（' + currency + '/CNY）');
+        tkSetValue('tkFxMirror', tkValue('tkFx'));
+        const regionIndex = Number(tkValue('tkRegion'));
+        const regionName = (m.regions[regionIndex] || m.regions[0])[0];
+        const dimensionsMm = tkParseDimensionsMm();
+        const volumeCm3 = dimensionsMm ? dimensionsMm.reduce((total, value) => total * value, 1) / 1000 : 0;
+        const divisor = Math.max(1, tkNum('tkDivisor'));
+        const volumeG = volumeCm3 > 0 ? volumeCm3 / divisor * 1000 : 0;
+        const rawWeight = tkValue('tkWeightMode') === 'volume' ? volumeG : tkValue('tkWeightMode') === 'actual' ? tkNum('tkActualWeightG') : Math.max(tkNum('tkActualWeightG'), volumeG);
+        tkSetText('tkProcessSize', (dimensionsMm ? dimensionsMm.join(' × ') + ' mm' : tkValue('tkDimensions')) + '；实重 ' + tkNum('tkActualWeightG') + ' g；区域 ' + regionName);
+        tkSetText('tkProcessVolume', volumeCm3.toFixed(1) + ' cm³');
+        tkSetText('tkProcessVolumeWeight', volumeCm3.toFixed(1) + ' ÷ ' + divisor.toFixed(0) + ' × 1000 = ' + volumeG.toFixed(1) + ' g');
+        tkSetText('tkProcessBillWeight', 'max(' + tkNum('tkActualWeightG') + ', ' + volumeG.toFixed(1) + ') = ' + rawWeight.toFixed(1) + ' g → 10g 进位 = ' + d.billWeight + ' g');
+        tkSetText('tkProcessCross', tkNum('tkBaseWeight') + 'g 起重 ' + tkFmt(tkNum('tkBaseFreight'), currency) + ' + (' + d.billWeight + '−' + tkNum('tkBaseWeight') + ')/' + tkNum('tkStepWeight') + '×' + tkFmt(tkNum('tkStepFreight'), currency) + ' = ' + tkFmt(d.cross, currency));
+        tkSetText('tkProcessLocal', tkFmt(tkNum('tkLocalDeliveryCost'), currency) + ' × (1+' + tkNum('tkLocalSstRate') + '%) = ' + tkFmt(d.localTotal, currency));
+        tkSetText('tkProcessNet', tkFmt(d.grossFreight, currency) + ' − 买家 ' + tkFmt(d.buyerShip, currency)
+            + (d.freeShipping ? '（包邮，买家运费 ' + tkFmt(d.buyerShipSetting, currency) + ' 由卖家承担，不再抵扣）' : '')
+            + ' − 补贴 ' + tkFmt(d.freightSubsidy, currency) + ' = ' + tkFmt(d.netFreight, currency));
+        tkSetText('tkProcessStorage', tkFmt(tkNum('tkStorageFee'), currency) + '/件/月 × ' + tkNum('tkStorageMonths') + ' 月 = ' + tkFmt(d.storage, currency));
+        tkSetValue('tkCrossInline', tkFmt(d.cross, currency));
+        tkSetValue('tkLocalInline', tkFmt(d.localTotal, currency));
+        tkSetValue('tkStorageInline', tkFmt(d.storage, currency));
+        tkSetValue('tkNetFreightInline', tkFmt(d.netFreight, currency));
+        tkSetText('tkFreightCrossHero', tkFmt(d.cross, currency));
+        tkSetText('tkFreightLocalHero', tkFmt(d.localTotal, currency));
+        tkSetText('tkFreightHeroMeta', '卖家净承担物流 ' + tkFmt(d.netFreight, currency) + '；买家运费 ' + tkFmt(d.buyerShip, currency));
+        tkSetText('tkCrossDetailValue', tkFmt(d.cross, currency));
+        tkSetText('tkLocalDetailValue', tkFmt(d.localTotal, currency));
+        tkSetText('tkNetFreightDetailValue', tkFmt(d.netFreight, currency));
+        tkSetText('tkStorageDetailValue', tkFmt(d.storage, currency));
+        tkSetText('tkBillWeightValue', d.billWeight + ' g');
+        const cny = value => d.fx > 0 ? '≈ ' + tkFmt(value / d.fx, 'CNY') : '-';
+        const setMoney = (valueId, cnyId, value) => {
+            tkSetText(valueId, tkFmt(value, currency));
+            tkSetText(cnyId, cny(value));
+        };
+        setMoney('tkProfitValue', 'tkProfitCny', d.profit);
+        setMoney('tkCostValue', 'tkCostCny', d.costs);
+        setMoney('tkPurchaseValue', 'tkPurchaseResultCny', d.purchase + d.domestic);
+        setMoney('tkLogisticsValue', 'tkLogisticsCny', d.grossFreight);
+        setMoney('tkStorageValue', 'tkStorageCny', d.storage);
+        setMoney('tkPlatformCostValue', 'tkPlatformCostCny', d.platform);
+        setMoney('tkMarketingCostValue', 'tkMarketingCostCny', d.marketing);
+        setMoney('tkOtherCostValue', 'tkOtherCostCny', d.other);
+        setProfitMarginMetric('tkMarginValue', Number.isFinite(d.margin) ? d.margin / 100 : null);
+        tkSetText('tkOrderMarginValue', Number.isFinite(d.orderMargin) ? d.orderMargin.toFixed(2) + '%' : '-');
+        tkSetText('tkAcosValue', Number.isFinite(d.acos) ? d.acos.toFixed(2) + '%' : '-');
+        tkSetText('tkAcoasValue', Number.isFinite(d.acoas) ? d.acoas.toFixed(2) + '%' : '-');
+        tkSetText('tkRoiValue', Number.isFinite(d.roi) ? d.roi.toFixed(2) : '-');
+        tkSetText('tkSettlementValue', tkFmt(d.settlement, currency));
+        tkSetText('tkTotalFreightValue', tkFmt(d.grossFreight, currency));
+        tkSetText('tkNetFreightValue', tkFmt(d.netFreight, currency));
+        tkSetText('tkBreakEvenValue', d.breakEven === null ? '费率过高' : tkFmt(d.breakEven, currency));
+        tkSetText('tkTargetPriceValue', d.targetPrice === null ? '费率过高' : tkFmt(d.targetPrice, currency));
+        const barBase = d.settlement;
+        setProfitBarMetric('tkProfitRatio', d.profit, barBase);
+        setProfitBarMetric('tkCostRatio', d.costs, barBase);
+        setProfitBarMetric('tkPurchaseRatio', d.purchase + d.domestic, barBase);
+        setProfitBarMetric('tkLogisticsRatio', d.grossFreight, barBase);
+        setProfitBarMetric('tkStorageRatio', d.storage, barBase);
+        setProfitBarMetric('tkPlatformRatio', d.platform, barBase);
+        setProfitBarMetric('tkMarketingRatio', d.marketing, barBase);
+        setProfitBarMetric('tkOtherRatio', d.other, barBase);
+        document.getElementById('tkProfitMetric')?.classList.toggle('negative', d.profit < 0);
+        const feeStatus = document.getElementById('tkFeeStatus');
+        if (feeStatus) {
+            feeStatus.className = 'tk-note ' + (d.feeCount === 0 ? 'error' : d.feeCount < 4 ? 'warn' : 'ok');
+            feeStatus.textContent = '核心平台费用已填 ' + d.feeCount + '/4 项；未填项按 0 计算，当前利润可能高估。请按 ' + m.name + ' Seller Center 实际结算规则核对佣金、增长费、交易手续费与固定费。';
+        }
+        const note = document.getElementById('tkFreightNote');
+        if (note) {
+            note.className = 'tk-note ' + (d.overWeight ? 'error' : 'warn');
+            note.textContent = '计价重量 ' + d.billWeight + ' g（10g 进位）；跨境 ' + tkFmt(d.cross, currency)
+                + ' + 当地派送含税 ' + tkFmt(d.localTotal, currency) + ' = 总物流 ' + tkFmt(d.grossFreight, currency)
+                + '；扣除买家运费 ' + tkFmt(d.buyerShip, currency) + ' 及平台补贴 ' + tkFmt(d.freightSubsidy, currency)
+                + ' 后，卖家净承担 ' + tkFmt(d.netFreight, currency)
+                + (d.overWeight ? '。已超出价卡 ' + m.maxWeight + ' g 上限，当前按线性公式外推，请复核物流商报价。' : '。');
+        }
+        renderTkFreightCompare();
+    }
+    function updateTkCalculator() {
+        if (tkLoading) return;
+        tkSaveState();
+        renderTkCalculator();
+    }
+    function renderTkFreightCompare() {
+        const billWeight = tkBillWeight(tkNum('tkWeight'));
+        const rows = Object.entries(TK_MARKETS).map(([code, m]) => {
+            const state = tkState[code] || {};
+            const regionIndex = Number(state.region ?? 0);
+            const region = m.regions[regionIndex] || m.regions[0];
+            const cross = tkCrossCost(
+                billWeight,
+                Number(state.tkBaseWeight ?? m.baseWeight),
+                Number(state.tkBaseFreight ?? m.baseFreight),
+                Number(state.tkStepWeight ?? m.stepWeight),
+                Number(state.tkStepFreight ?? m.stepFreight)
+            );
+            const local = Number(state.tkLocalDeliveryCost ?? region[1]) * (1 + Number(state.tkLocalSstRate ?? m.sst) / 100);
+            const buyer = Number(state.tkBuyerShipping ?? region[1]);
+            const subsidy = Number(state.tkFreightSubsidy ?? 0);
+            return { code, name: m.name, region: region[0], currency: m.currency, cross, local, net: cross + local - buyer - subsidy };
+        });
+        const tbody = document.getElementById('tkFreightCompare');
+        if (tbody) tbody.innerHTML = rows.map(row => '<tr><td>' + row.name + '</td><td>' + row.region + '</td><td>' + tkFmt(row.cross, row.currency) + '</td><td>' + tkFmt(row.local, row.currency) + '</td><td><strong>' + tkFmt(row.net, row.currency) + '</strong></td></tr>').join('');
+        window.tkFreightRows = rows;
+    }
+    function loadTkSample(id) {
+        if (!id) {
+            tkSampleNote = '';
+            tkSetValue('tkSample', '');
+            tkRateNote(TK_MARKETS[currentTkCode]);
+            updateTkCalculator();
+            return;
+        }
+        const product = TK_PRODUCTS[id];
+        if (!product) return;
+        tkSaveState();
+        if (currentTkCode !== product.market) loadTkMarket(product.market);
+        tkLoading = true;
+        tkSetValue('tkSample', id);
+        tkSetValue('tkSalePrice', product.price);
+        tkSetValue('tkAffiliateRate', product.affiliate);
+        tkSetValue('tkWeight', product.weight);
+        const weightEl = document.getElementById('tkWeight');
+        if (weightEl) weightEl.dataset.manual = '1';
+        tkSampleNote = '样例：' + product.name + '（' + product.source + '；售价与达人佣金为采集参考，重量为测试假设）。';
+        tkRateNote(TK_MARKETS[currentTkCode], tkSampleNote);
+        tkLoading = false;
+        updateTkCalculator();
+    }
+    function setProfitPlatform(platform, options) {
+        const isTk = platform === 'tk';
+        const previous = currentProfitPlatform;
+        currentProfitPlatform = isTk ? 'tk' : 'amz';
+        const pairs = [
+            ['freightAmzWorkspace', 'freightTkWorkspace'],
+            ['profitAmzWorkspace', 'profitTkWorkspace']
+        ];
+        pairs.forEach(([amzId, tkId]) => {
+            const amz = document.getElementById(amzId);
+            const tk = document.getElementById(tkId);
+            if (amz) amz.hidden = isTk;
+            if (tk) tk.hidden = !isTk;
+        });
+        document.getElementById('profitPlatformAmz')?.classList.toggle('active', !isTk);
+        document.getElementById('profitPlatformTk')?.classList.toggle('active', isTk);
+        if (isTk) {
+            if (previous !== 'tk') lastAmzCountry = document.getElementById('marketCountry')?.value || 'US';
+            renderCountryOptions('tk', currentTkCode);
+            tkSetValue('tkFx', TK_MARKETS[currentTkCode].fx);
+            loadTkMarket(currentTkCode);
+        } else if (previous === 'tk') {
+            renderCountryOptions('amz', lastAmzCountry);
+            updateMarketCountry();
+        }
+        const badge = document.getElementById('profitMarketBadge');
+        if (badge) badge.textContent = isTk
+            ? currentTkCode + ' / ' + TK_MARKETS[currentTkCode].currency
+            : (document.getElementById('marketCountry')?.value || 'US') + ' / ' + currentMarket().currency;
+        if (isTk && !options?.syncWeightDisabled) {
+            syncTkWeightFromCargo(false);
+            renderTkCalculator();
+        }
+    }
+    function tkCsv(rows) {
+        return '\uFEFF' + rows.map(row => row.map(value => '"' + String(value ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    }
+    function exportTkCurrent() {
+        const d = tkCalculate(currentTkCode, tkReadForm());
+        const m = d.market;
+        const rows = [
+            ['模块', '项目', '数值', '币种/单位'],
+            ['基本信息', '市场', m.name, ''],
+            ['基本信息', '计价重量', d.billWeight, 'g'],
+            ['收入', '商品标价', tkNum('tkSalePrice'), m.currency],
+            ['收入', '商品结算收入', d.settlement, m.currency],
+            ['收入', '买家支付运费', d.buyerShip, m.currency],
+            ['收入', '平台运费补贴', d.freightSubsidy, m.currency],
+            ['成本', '采购成本', d.purchase, m.currency],
+            ['成本', '包装+国内操作', d.domestic, m.currency],
+            ['物流', '跨境物流', d.cross, m.currency],
+            ['物流', '当地派送含税', d.localTotal, m.currency],
+            ['物流', '总运费（含买家运费）', d.grossFreight, m.currency],
+            ['物流', '卖家包邮', d.freeShipping ? '是' : '否', ''],
+            ['物流', '卖家净承担物流', d.netFreight, m.currency],
+            ['仓储', '本地仓储/件', d.storage, m.currency],
+            ['平台', '佣金+增长+交易+固定费', d.platform, m.currency],
+            ['营销', '达人佣金', d.affiliate, m.currency],
+            ['营销', '达人广告佣金', d.creatorAds, m.currency],
+            ['营销', '达人佣金+广告', d.marketing, m.currency],
+            ['其他', '退货费用（按退货率）', d.returnRateCost, m.currency],
+            ['其他', '退款+税费+其他', d.other, m.currency],
+            ['结果', '全部成本', d.costs, m.currency],
+            ['结果', '单件利润', d.profit, m.currency],
+            ['结果', '商品净利率', d.margin, '%'],
+            ['结果', '订单利润率', d.orderMargin, '%'],
+            ['结果', 'ACOS', d.acos, '%'],
+            ['结果', 'ACoAS', d.acoas, '%'],
+            ['结果', '广告 ROI', d.roi, ''],
+            ['结果', '盈亏平衡售价', d.breakEven, m.currency],
+            ['结果', '目标利润售价', d.targetPrice, m.currency]
+        ];
+        download(tkCsv(rows), 'TK利润测算_' + currentTkCode + '_' + new Date().toISOString().slice(0, 10) + '.csv', 'text/csv;charset=utf-8');
+    }
+    function exportTkFreight() {
+        const rows = [['市场', '区域', '币种', '计价重量g', '跨境物流', '当地派送含税', '卖家净承担']];
+        (window.tkFreightRows || []).forEach(row => rows.push([row.name, row.region, row.currency, tkBillWeight(tkNum('tkWeight')), row.cross, row.local, row.net]));
+        download(tkCsv(rows), 'TikTok东南亚五国物流对比.csv', 'text/csv;charset=utf-8');
+    }
+    function exportTkSettings() {
+        tkSaveState();
+        const payload = { version: 1, exportedAt: new Date().toISOString(), activeMarket: currentTkCode, marketState: tkState, marketRates: TK_MARKETS };
+        download(JSON.stringify(payload, null, 2), 'TikTok东南亚利润参数备份.json', 'application/json');
+    }
+    function initTk() {
+        document.addEventListener('input', event => {
+            const target = event.target;
+            const inTk = target?.closest?.('#profitTkWorkspace, #freightTkWorkspace') || ['profitFx'].includes(target?.id);
+            if (tkLoading || !inTk) return;
+            if (target.id === 'profitFx' && currentProfitPlatform === 'tk') { updateTkCalculator(); return; }
+            if (target.id === 'tkWeight') target.dataset.manual = '1';
+            if (['tkDimensions', 'tkActualWeightG', 'tkDivisor', 'tkWeightMode'].includes(target.id)) syncTkWeightFromCargo(false);
+            updateTkCalculator();
+        }, true);
+        document.addEventListener('change', event => {
+            const target = event.target;
+            const inTk = target?.closest?.('#profitTkWorkspace, #freightTkWorkspace') || ['tkFx', 'tkCountry'].includes(target?.id);
+            if (tkLoading || !inTk) return;
+            if (target.id === 'tkFx') tkSetValue('tkFxMirror', target.value);
+            if (['tkDimensions', 'tkActualWeightG', 'tkDivisor', 'tkWeightMode'].includes(target.id)) syncTkWeightFromCargo(false);
+            updateTkCalculator();
+        }, true);
+        loadTkMarket(currentTkCode);
+        setProfitPlatform('amz', { syncWeightDisabled: true });
+    }
+    window.setProfitPlatform = setProfitPlatform;
+    window.switchTkCountry = switchTkCountry;
+    window.switchTkMarket = switchTkMarket;
+    window.onTkRegionChange = onTkRegionChange;
+    window.updateTkExchangeRate = updateTkExchangeRate;
+    window.syncTkWeightFromCargo = syncTkWeightFromCargo;
+    window.markTkWeightManual = markTkWeightManual;
+    window.loadTkSample = loadTkSample;
+    window.updateTkCalculator = updateTkCalculator;
+    window.exportTkCurrent = exportTkCurrent;
+    window.exportTkFreight = exportTkFreight;
+    window.exportTkSettings = exportTkSettings;
+
     /* --- 工具 --- */
     function download(data, filename, type) {
         const blob = data instanceof Blob ? data : new Blob([data], {type});
@@ -5690,6 +6473,7 @@
     initDraft();
     installDraftAutosave();
     initCompare();
+    initTk();
     fetchRates();
 </script>
 

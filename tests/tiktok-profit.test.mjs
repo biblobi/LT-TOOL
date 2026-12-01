@@ -1,0 +1,136 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+
+function extract(name) {
+    const start = html.indexOf(`    function ${name}(`);
+    assert.notEqual(start, -1, `missing function ${name}`);
+    const end = html.indexOf('\n    function ', start + 1);
+    return html.slice(start, end === -1 ? undefined : end);
+}
+
+const marketsSource = html.match(/const TK_MARKETS = Object\.freeze\(([\s\S]*?\r?\n    \})\);/)?.[1];
+assert.ok(marketsSource, 'missing TikTok market rate card');
+const TK_MARKETS = vm.runInNewContext(`(${marketsSource})`);
+const src = [extract('tkBillWeight'), extract('tkCrossCost'), extract('tkCalculate'), 'tkCalculate'].join('\n');
+const calculate = vm.runInNewContext(src, {
+    TK_MARKETS,
+    tkNumber: value => {
+        const number = Number(value);
+        return Number.isFinite(number) ? number : 0;
+    }
+});
+
+test('TikTok profit workspace is available behind the platform switch', () => {
+    assert.match(html, /id="profitPlatformTk"[^>]*onclick="setProfitPlatform\('tk'\)"/);
+    assert.match(html, /id="profitTkWorkspace"[^>]*hidden/);
+    assert.match(html, /id="freightTkWorkspace"[^>]*hidden/);
+    assert.match(html, /id="tkDimensions"[^>]*value="200×100×100"/);
+    assert.match(html, /id="tkFreeShipping"[^>]*checked/);
+    assert.match(html, /id="tkAffiliateShare"/);
+    assert.match(html, /id="tkCreatorAdsRate"[^>]*value="5"/);
+    assert.match(html, /id="tkReturnRate"[^>]*value="2"/);
+    assert.match(html, /id="tkAcosValue"/);
+    assert.match(html, /id="tkAcoasValue"/);
+    assert.match(html, /id="tkRoiValue"/);
+    assert.match(html, /id="tkPackDomestic"[^>]*value="1\.5"/);
+    assert.doesNotMatch(html, /id="tkPlatformProductSubsidy"/);
+    assert.doesNotMatch(html, /id="tkSample"/);
+    assert.match(html, /公开样例（TK）/);
+    assert.match(html, /id="tkActualWeightG"/);
+    assert.match(html, /id="tkStorageFee"/);
+    assert.match(html, /href="https:\/\/www\.tiktokshopglobalselling\.com/);
+    assert.match(html, /id="tkCategory"/);
+    assert.match(html, /id="tkProcessCross"/);
+    assert.match(html, /id="tkFreightCompare"/);
+    assert.match(html, /initTk\(\);/);
+    assert.doesNotMatch(html, /id="tkCountry"/);
+    assert.doesNotMatch(html, /id="tkFxField"/);
+    assert.doesNotMatch(html, /运费与仓储输入（来自上方 TK 模块）/);
+    assert.doesNotMatch(html, /onclick="exportTkCurrent\(\)"/);
+    assert.match(html, /onclick="exportProjects\(\)"/);
+    assert.match(extract('exportProjects'), /currentProfitPlatform === 'tk'/);
+    assert.match(html, /\['tkProfitValue', 'tkProfitRatio'/);
+    assert.doesNotMatch(extract('syncTkWeightFromCargo'), /cargoDimensionInput|cargoWeightInput/);
+    assert.match(extract('tkValue'), /id === 'tkFx'/);
+});
+
+test('TikTok billable weight rounds up to the next 10g with a 10g floor', () => {
+    const bill = vm.runInNewContext(extract('tkBillWeight') + ';tkBillWeight', {});
+    assert.equal(bill(0), 0);
+    assert.equal(bill(5), 10);
+    assert.equal(bill(10), 10);
+    assert.equal(bill(35), 40);
+    assert.equal(bill(1121), 1130);
+});
+
+test('embedded Southeast Asia rate card matches the freight workbook', () => {
+    const cross = vm.runInNewContext(extract('tkCrossCost') + ';tkCrossCost', {});
+    const samples = [
+        ['TH', 300, 12],
+        ['VN', 300, 15000],
+        ['MY', 1121, 13.38],
+        ['PH', 300, 138.5],
+        ['SG', 1121, 17.33]
+    ];
+    for (const [code, rawWeight, expected] of samples) {
+        const m = TK_MARKETS[code];
+        const billed = Math.max(10, Math.ceil(rawWeight / 10) * 10);
+        const value = cross(billed, m.baseWeight, m.baseFreight, m.stepWeight, m.stepFreight);
+        assert.ok(Math.abs(value - expected) < 1e-9, `${code} ${rawWeight}g expected ${expected}, got ${value}`);
+    }
+    assert.equal(TK_MARKETS.MY.sst, 6);
+    assert.equal(TK_MARKETS.MY.fxDate, '2026-11-30');
+    assert.equal(TK_MARKETS.MY.fx, 1.623667);
+    assert.equal(TK_MARKETS.TH.fx, 5.0817);
+    assert.deepEqual(Array.from(TK_MARKETS.PH.regions, region => region[1]), [40, 60]);
+});
+
+test('TikTok calculation applies SST, shipping offsets and price targets', () => {
+    const values = {
+        tkWeight: '100', tkBaseWeight: '10', tkBaseFreight: '0.4', tkStepWeight: '10', tkStepFreight: '0.4',
+        tkLocalDeliveryCost: '23', tkLocalSstRate: '0', tkBuyerShipping: '23', tkFreightSubsidy: '0',
+        tkSalePrice: '118', tkSellerDiscount: '0', tkPlatformProductSubsidy: '0', tkOtherProductCost: '0',
+        tkPurchaseCny: '4.5', tkFx: '5.08665', tkPackDomestic: '1', tkTargetProfit: '20',
+        tkCommissionRate: '0', tkGrowthRate: '0', tkTransactionRate: '0', tkInfraFee: '0',
+        tkAffiliateRate: '0', tkAdsPerOrder: '0', tkReturnReserve: '0', tkTaxReserve: '0', tkOtherOrderCost: '0'
+    };
+    const result = calculate('TH', values);
+    assert.equal(result.cross, 4);
+    assert.equal(result.localTotal, 23);
+    assert.equal(result.netFreight, 4);
+    assert.equal(result.revenue, 141);
+    assert.ok(Math.abs(result.profit - 86.023425) < 1e-6);
+    assert.ok(Math.abs(result.breakEven - 31.976575) < 1e-6);
+    assert.ok(Math.abs(result.targetPrice - 51.976575) < 1e-6);
+
+    const malaysia = {...values, tkLocalDeliveryCost: '4.9', tkLocalSstRate: '6'};
+    assert.ok(Math.abs(calculate('MY', malaysia).localTotal - 5.194) < 1e-9);
+
+    const withStorage = {...values, tkStorageFee: '2', tkStorageMonths: '3'};
+    assert.equal(calculate('TH', withStorage).storage, 6);
+    assert.ok(Math.abs(calculate('TH', withStorage).profit - (result.profit - 6)) < 1e-9);
+
+    const freeShipping = {...values, tkFreeShipping: true};
+    const free = calculate('TH', freeShipping);
+    assert.equal(free.buyerShip, 0);
+    assert.ok(Math.abs(free.netFreight - (free.cross + free.localTotal)) < 1e-9);
+
+    const affiliate = {...values, tkAffiliateRate: '10', tkAffiliateShare: '30', tkCreatorAdsRate: '5'};
+    const affiliateResult = calculate('TH', affiliate);
+    assert.ok(Math.abs(affiliateResult.affiliate - 3.54) < 1e-9);
+    assert.ok(Math.abs(affiliateResult.creatorAds - 1.77) < 1e-9);
+
+    const returns = {...values, tkReturnRate: '2'};
+    const returnResult = calculate('TH', returns);
+    assert.ok(Math.abs(returnResult.returnRateCost - 2.36) < 1e-9);
+    assert.ok(Math.abs(returnResult.breakEven - 31.976575 / 0.98) < 1e-6);
+
+    const ads = {...values, tkAdsPerOrder: '5.9'};
+    const adResult = calculate('TH', ads);
+    assert.ok(Math.abs(adResult.acos - 5) < 1e-9);
+    assert.ok(Math.abs(adResult.acoas - (5.9 / adResult.revenue * 100)) < 1e-9);
+});
