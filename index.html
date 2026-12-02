@@ -579,9 +579,14 @@
         .tk-column { min-width: 0; }
         .tk-card { min-width: 0; padding: 8px; margin-bottom: 8px; border: 1px solid var(--border-color); background: var(--surface); }
         .tk-card > .profit-section-title { margin-bottom: 6px; }
-        .tk-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-        .tk-fields label { display: flex; flex-direction: column; gap: 4px; min-width: 0; color: var(--text-muted); font: 700 0.76rem Roboto, sans-serif; }
-        .tk-fields label > span:first-child { min-height: 18px; }
+        .tk-fields { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+        .tk-fields label { display: flex; flex-direction: column; gap: 3px; min-width: 0; color: var(--text-muted); font: 700 0.72rem Roboto, sans-serif; }
+        .tk-fields label > span:first-child { min-height: 0; }
+        .tk-freight-grid .cargo-layout { grid-template-columns: 1fr; }
+        .tk-freight-grid .cargo-notes-toggle { display: block; width: 100%; }
+        .tk-freight-grid .cargo-notes .cargo-summary { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tk-freight-grid .cargo-notes .cargo-summary > div { flex: 1 1 210px; }
+        .tk-fields label > span:first-child { min-height: 0; }
         .tk-fields .tk-span2 { grid-column: span 2; }
         .tk-fields .tk-span4 { grid-column: 1 / -1; }
         .tk-fields input[readonly] { background: var(--surface-muted); color: var(--text-muted); }
@@ -1003,6 +1008,7 @@
             .profit-result-bars .metric-action { grid-column: 1 / -1; }
         }
         @media (max-width: 560px) { .quick-fields, .quick-results, .quick-detail-grid { grid-template-columns: 1fr; } .quick-form-card, .quick-result-card { padding: 14px; } }
+        @media (max-width: 1100px) { .tk-fields { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
         /* 移动端：优先保证可读与可点，输入区两列，结果行改为纵向堆叠 */
         @media (max-width: 760px) {
             body { padding: 8px; font-size: 0.95rem; }
@@ -1355,7 +1361,7 @@
                                     <div class="cargo-fee-amount"><strong id="tkFreightCrossHero">-</strong><span class="cargo-fee-rmb" id="tkFreightLocalHero">-</span></div>
                                     <div class="cargo-fee-meta" id="tkFreightHeroMeta">填写尺寸、实重并选择区域后显示</div>
                                 </div>
-                                <details class="cargo-notes" open>
+                                <details class="cargo-notes">
                                     <summary class="cargo-notes-toggle">展开查看运费计算过程</summary>
                                     <div class="cargo-summary">
                                         <div>① 尺寸与实重：<span id="tkProcessSize">-</span></div>
@@ -1374,7 +1380,6 @@
                     </div>
                 </section>
                 <section class="calculator-panel">
-                    <div class="profit-section-title">TK 物流与仓储</div>
                     <div class="calculator-fields">
                         <label><span>派送区域</span><select id="tkRegion" onchange="onTkRegionChange()"></select></label>
                         <label><span class="term-tip" tabindex="0" data-tip="买家运费就是当地派送含税，自动取自派送区域价卡；包邮时由卖家承担并计入合计。"><a class="fee-rule-link" href="https://seller.tiktokglobalshop.com/university/essay?knowledge_id=6837850331186946&default_language=zh-CN" target="_blank" rel="noopener">买家运费 ↗</a>（当地派送含税）</span><input id="tkBuyerShippingDisplay" type="text" readonly></label>
