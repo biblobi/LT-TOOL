@@ -6115,6 +6115,7 @@
     function tkReadForm() {
         const values = {};
         TK_FIELDS.forEach(id => { values[id] = tkValue(id); });
+        values.tkFx = tkValue('tkFx');
         values.region = tkValue('tkRegion');
         values.sample = tkValue('tkSample');
         values.tkWeightManual = document.getElementById('tkWeight')?.dataset.manual === '1' ? '1' : '0';
@@ -6157,6 +6158,7 @@
         const regionEl = document.getElementById('tkRegion');
         if (regionEl) regionEl.innerHTML = m.regions.map((region, index) => '<option value="' + index + '">' + region[0] + '</option>').join('');
         TK_FIELDS.forEach(id => { if (id in values) tkSetValue(id, values[id]); });
+        tkSetValue('tkFx', values.tkFx ?? m.fx);
         tkSetValue('tkRegion', values.region ?? '0');
         tkSetValue('tkSample', values.sample || '');
         applyTkCategoryRate();

@@ -77,6 +77,8 @@ test('TikTok profit workspace is available behind the platform switch', () => {
     assert.match(html, /\['tkProfitValue', 'tkProfitRatio'/);
     assert.doesNotMatch(extract('syncTkWeightFromCargo'), /cargoDimensionInput|cargoWeightInput/);
     assert.match(extract('tkValue'), /id === 'tkFx'/);
+    assert.match(extract('tkReadForm'), /values\.tkFx = tkValue\('tkFx'\)/);
+    assert.match(extract('loadTkMarket'), /tkSetValue\('tkFx', values\.tkFx \?\? m\.fx\)/);
     assert.doesNotMatch(html, /TK 物流与仓储/);
     assert.match(html, /<details class="cargo-notes">[\s\S]{0,120}展开查看运费计算过程/);
     assert.match(html, /\.tk-fields \{ display: grid; grid-template-columns: repeat\(6, minmax\(0, 1fr\)\);/);
