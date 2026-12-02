@@ -42,6 +42,12 @@ test('TikTok profit workspace is available behind the platform switch', () => {
     assert.match(html, /id="tkReturnRate"[^>]*value="2"/);
     assert.match(html, /id="tkResultCurrency"/);
     assert.match(html, /id="tkCalcCheck"/);
+    assert.match(html, /国内操作成本\/件/);
+    const tkWorkspaceStart = html.indexOf('id="profitTkWorkspace"');
+    const tkResultStart = html.indexOf('profit-result-bars', tkWorkspaceStart);
+    const tkResultBlock = html.slice(tkResultStart, html.indexOf('tkFeeStatus', tkResultStart));
+    assert.ok(tkResultBlock.indexOf('退货/税费/其他') < tkResultBlock.indexOf('仓储/件'));
+    assert.match(html, /profit-bar-stack\.is-tk-bar \.profit-bar-stack-row \{[^}]*background: var\(--series-track\)/s);
     assert.match(html, /onclick="applyTkTargetPrice\(\)"/);
     assert.match(html, /onclick="applyTkBreakEvenPrice\(\)"/);
     assert.match(html, /onclick="copyTkResult\(\)"/);

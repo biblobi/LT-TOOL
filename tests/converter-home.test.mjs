@@ -1266,7 +1266,7 @@ test('each comparison row shows its own price share and amount with no pp delta 
 test('the margin row reuses the ratio column so it lines up with the rows below', () => {
   assert.match(html, /<div class="metric is-ratio-only">[\s\S]{0,700}id="profitMarginValue"/);
   assert.match(html, /\.profit-result-bars \.metric\.is-ratio-only \.profit-bar-stack,\s*\n\s*\.profit-result-bars \.metric\.is-ratio-only \.profit-bar-ratio \{ display: none; \}/);
-  assert.match(html, /\.profit-result-bars \.metric\.is-ratio-only \.metric-action \{ grid-column: 3 \/ 5; \}/);
+  assert.match(html, /\.profit-result-bars \.metric\.is-ratio-only \.metric-action \{ grid-column: 2 \/ -1; \}/);
   // 字号与行高与下方占比一致（1.25rem / line-height 1.2）
   assert.match(html, /\.profit-result-bars \.metric\.is-ratio-only \.metric-action strong \{\s*\n\s*font: 700 1\.25rem 'Share Tech Mono', monospace;\s*\n\s*font-variant-numeric: tabular-nums;\s*\n\s*line-height: 1\.2;/);
   assert.match(html, /\.profit-result-bars \.metric\.is-ratio-only \.metric-action strong\.is-low \{ color: var\(--danger\); \}/);

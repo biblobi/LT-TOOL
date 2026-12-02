@@ -949,7 +949,7 @@
            所以给小字留出足够宽度，否则条轨会被挤到看不见。 */
         .profit-result-bars .metric {
             display: grid;
-            grid-template-columns: minmax(58px, 0.3fr) minmax(150px, 2.1fr) 50px minmax(118px, 0.8fr);
+            grid-template-columns: minmax(64px, 0.34fr) minmax(0, 1fr) 48px;
             gap: 5px 8px;
             align-items: center;
             min-height: 40px;
@@ -959,11 +959,12 @@
             color: var(--text-muted);
             font-size: 0.9rem;
         }
+        .profit-result-bars .metric-action { grid-column: 1 / -1; }
         .profit-result-bars .metric > * { min-width: 0; }
         /* 利润率不是费用构成，没有数据条；数值直接落在占比列，与下方占比同位置、同字号行高 */
         .profit-result-bars .metric.is-ratio-only .profit-bar-stack,
         .profit-result-bars .metric.is-ratio-only .profit-bar-ratio { display: none; }
-        .profit-result-bars .metric.is-ratio-only .metric-action { grid-column: 3 / 5; }
+        .profit-result-bars .metric.is-ratio-only .metric-action { grid-column: 2 / -1; }
         .profit-result-bars .metric.is-ratio-only .metric-action strong {
             font: 700 1.25rem 'Share Tech Mono', monospace;
             font-variant-numeric: tabular-nums;
@@ -973,7 +974,7 @@
         .profit-result-bars .metric.is-ratio-only .metric-action strong.is-low { color: var(--danger); }
         .profit-result-bars .metric > .term-tip { font-size: 1rem; }
         .profit-result-bars .profit-bar-stack { width: 100%; }
-        .profit-result-bars .profit-bar-stack.is-tk-bar .profit-bar-stack-row { grid-template-columns: 1fr; gap: 0; }
+        .profit-result-bars .profit-bar-stack.is-tk-bar .profit-bar-stack-row { grid-template-columns: 1fr; gap: 0; height: 8px; border-radius: 4px; background: var(--series-track); overflow: hidden; }
         .profit-result-bars .profit-bar-stack-row > i { height: 8px; transition: width 0.2s ease; }
         /* 占比左对齐，字号放大，与数据条之间留出更明显的间距 */
         .profit-result-bars .profit-bar-ratio { color: var(--accent); font: 700 1.25rem 'Share Tech Mono', monospace; font-variant-numeric: tabular-nums; text-align: left; white-space: nowrap; }
@@ -1539,14 +1540,14 @@
                                 <div id="tkProfitMetric" class="metric"><span class="term-tip" tabindex="0" data-tip="利润/件 = 商品结算收入 + 买家实际支付运费 + 平台运费补贴 − 全部成本。">利润/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkProfitValue">-</strong><span class="metric-rmb" id="tkProfitCny">-</span></span><span class="metric-total">结算收入 + 实付运费 − 总成本</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="总成本/件 = 采购 + 包装国内操作 + 跨境物流 + 当地派送含税 + 仓储 + 平台费用 + 达人与广告 + 其他损耗。">总成本/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkCostValue">-</strong><span class="metric-rmb" id="tkCostCny">-</span></span><span class="metric-total">售价对应全部成本</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="采购/件 = 采购价(CNY) × 汇率；该项已计入总成本，会从利润中扣除。">采购/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkPurchaseValue">-</strong><span class="metric-rmb" id="tkPurchaseResultCny">-</span></span><span class="metric-total">从利润中扣除</span></button></div>
-                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="包装国内/件 = 包装+国内操作(CNY) × 汇率 + 其他商品成本。">包装国内/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkDomesticValue">-</strong><span class="metric-rmb" id="tkDomesticCny">-</span></span><span class="metric-total">采购之外的商品成本</span></button></div>
+                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="国内操作成本/件 = 包装+国内操作(CNY) × 汇率 + 其他商品成本。">国内操作成本/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkDomesticValue">-</strong><span class="metric-rmb" id="tkDomesticCny">-</span></span><span class="metric-total">包装 + 国内操作 + 其他商品</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="物流/件 = 跨境运费 + 当地派送含税；包邮时买家运费已包含在这里，不再单独抵扣。">物流/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkLogisticsValue">-</strong><span class="metric-rmb" id="tkLogisticsCny">-</span></span><span class="metric-total">跨境 + 当地派送含税</span></button></div>
-                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="仓储/件 = 本地仓储费（本币/件/月）× 库存月数；官方跨境直邮没有统一 FBA 式仓储费。">仓储/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkStorageValue">-</strong><span class="metric-rmb" id="tkStorageCny">-</span></span><span class="metric-total">本地仓租，按合同填写</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="平台费用/件 = 结算收入×佣金率 + 结算收入×增长服务费率 + (结算收入+买家实付运费)×交易手续费率 + 基础设施费。">平台费用/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkPlatformCostValue">-</strong><span class="metric-rmb" id="tkPlatformCostCny">-</span></span><span class="metric-total">佣金 + 交易手续费 + 固定费</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="达人佣金/件 = 结算收入 × 达人佣金率 × 达人带货占比。">达人佣金/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkAffiliateValue">-</strong><span class="metric-rmb" id="tkAffiliateCny">-</span></span><span class="metric-total">按带货占比折算</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="达人广告/件 = 结算收入 × 达人广告佣金率 × 达人带货占比。">达人广告/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkCreatorAdsValue">-</strong><span class="metric-rmb" id="tkCreatorAdsCny">-</span></span><span class="metric-total">达人额外广告佣金</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="广告费/件 = 结算收入 × 广告占比 + 单均固定广告费。">广告费/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkAdsValue">-</strong><span class="metric-rmb" id="tkAdsCny">-</span></span><span class="metric-total">广告占比 + 固定广告费</span></button></div>
-                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="其他成本/件 = 结算收入×退货率 + 退货固定预留 + 税费/清关预留 + 其他订单成本。">其他成本/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkOtherCostValue">-</strong><span class="metric-rmb" id="tkOtherCostCny">-</span></span><span class="metric-total">退款 + 税费 + 其他</span></button></div>
+                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="退货/税费/其他 = 结算收入×退货率 + 退货固定预留 + 税费/清关预留 + 其他订单成本。">退货/税费/其他</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkOtherCostValue">-</strong><span class="metric-rmb" id="tkOtherCostCny">-</span></span><span class="metric-total">退款 + 税费 + 其他</span></button></div>
+                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="仓储/件 = 本地仓储费（本币/件/月）× 库存月数；官方跨境直邮没有统一 FBA 式仓储费。">仓储/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkStorageValue">-</strong><span class="metric-rmb" id="tkStorageCny">-</span></span><span class="metric-total">本地仓租，按合同填写</span></button></div>
                             </div>
                             <p id="tkFeeStatus" class="tk-note">-</p>
                             <div class="tk-lines">
@@ -4460,12 +4461,12 @@
         ['tkPurchaseValue', 'tkPurchaseRatio', 'purchase', 'share'],
         ['tkDomesticValue', 'tkDomesticRatio', 'domestic', 'share'],
         ['tkLogisticsValue', 'tkLogisticsRatio', 'freight', 'share'],
-        ['tkStorageValue', 'tkStorageRatio', 'storage', 'share'],
         ['tkPlatformCostValue', 'tkPlatformRatio', 'referral', 'share'],
         ['tkAffiliateValue', 'tkAffiliateRatio', 'affiliate', 'share'],
         ['tkCreatorAdsValue', 'tkCreatorAdsRatio', 'creatorAds', 'share'],
         ['tkAdsValue', 'tkAdsRatio', 'ad', 'share'],
         ['tkOtherCostValue', 'tkOtherRatio', 'returns', 'share'],
+        ['tkStorageValue', 'tkStorageRatio', 'storage', 'share'],
     ]);
 
     function initProfitResultBars() {
