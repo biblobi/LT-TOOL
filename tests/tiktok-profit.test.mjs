@@ -54,7 +54,10 @@ test('TikTok profit workspace is available behind the platform switch', () => {
     assert.match(html, /onclick="resetTkMarket\(\)"/);
     assert.match(html, /采购\/件[\s\S]{0,300}会从利润中扣除/);
     assert.match(html, /id="tkAcosValue"/);
-    assert.match(html, /id="tkAcoasValue"/);
+    assert.match(html, /id="tkSettlementResultValue"/);
+    assert.doesNotMatch(html, /id="tkOrderMarginValue"/);
+    assert.doesNotMatch(html, /id="tkAcoasValue"/);
+    assert.match(html, />ACoAS ↗<\/a>/);
     assert.match(html, /id="tkRoiValue"/);
     assert.match(html, /id="tkPackDomestic"[^>]*value="1\.5"/);
     assert.doesNotMatch(html, /id="tkPlatformProductSubsidy"/);
@@ -77,6 +80,9 @@ test('TikTok profit workspace is available behind the platform switch', () => {
     assert.match(html, /\['tkProfitValue', 'tkProfitRatio'/);
     assert.doesNotMatch(extract('syncTkWeightFromCargo'), /cargoDimensionInput|cargoWeightInput/);
     assert.match(extract('tkValue'), /id === 'tkFx'/);
+    assert.match(extract('tkCalculate'), /const adRateCost = revenue \* adRate \/ 100/);
+    assert.match(html, /metric\.is-highlighted/);
+    assert.match(extract('installTermTips'), /classList\.add\('is-highlighted'\)/);
     assert.match(extract('tkReadForm'), /values\.tkFx = tkValue\('tkFx'\)/);
     assert.match(extract('loadTkMarket'), /tkSetValue\('tkFx', values\.tkFx \?\? m\.fx\)/);
     assert.doesNotMatch(html, /TK 物流与仓储/);
@@ -131,6 +137,9 @@ test('embedded Southeast Asia rate card matches the freight workbook', () => {
     assert.equal(TK_MARKETS.PH.divisor, 3500);
     assert.equal(TK_MARKETS.VN.divisor, 6000);
     assert.equal(TK_MARKETS.TH.infraFee, 1.07);
+    const transactionRatesSource = html.match(/const TK_TRANSACTION_RATES = Object\.freeze\((\{[^}]*\})\);/)?.[1];
+    const transactionRates = vm.runInNewContext(`(${transactionRatesSource})`);
+    assert.equal(transactionRates.TH, 0);
     assert.equal(TK_MARKETS.PH.infraFee, 5);
     assert.deepEqual(Array.from(TK_MARKETS.PH.regions, region => region[1]), [40, 60]);
 });
@@ -191,7 +200,7 @@ test('TikTok calculation applies SST, shipping offsets and price targets', () =>
     assert.equal(cappedGrowth.growth, 199);
 
     const adRate = {...values, tkAdRate: '10'};
-    assert.ok(Math.abs(calculate('TH', adRate).ads - 11.8) < 1e-9);
+    assert.ok(Math.abs(calculate('TH', adRate).ads - 14.1) < 1e-9);
 
     const ads = {...values, tkAdsPerOrder: '5.9'};
     const adResult = calculate('TH', ads);

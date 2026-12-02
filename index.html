@@ -988,6 +988,10 @@
         .profit-result-bars .metric-money strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
         /* 整行可点（定位输入），悬停给出明确反馈 */
         .profit-result-bars .metric:hover { border-color: var(--accent); }
+        .profit-result-bars .metric.is-highlighted { border-color: var(--accent); background: var(--accent-soft); animation: metric-highlight 1.1s ease-out; }
+        .profit-result-bars .metric.is-highlighted .metric-money strong,
+        .profit-result-bars .metric.is-highlighted .profit-bar-ratio { color: var(--accent); }
+        @keyframes metric-highlight { 0% { background: var(--accent); color: var(--accent-contrast); } 100% { background: var(--surface-raised); } }
         /* 利润率低于 10% 标红 */
         .metric strong.is-low { color: var(--danger); }
         .profit-result-bars .metric-rmb { font-size: 0.9rem; }
@@ -1527,7 +1531,7 @@
                                 <label><span><a class="fee-rule-link" href="https://seller.tiktokglobalshop.com/university/essay?identity=1&role=1&knowledge_id=2842065356932880&from=feature_guide&shop_region=sea" target="_blank" rel="noopener">达人佣金率 ↗</a>（%）</span><input id="tkAffiliateRate" type="number" min="0" step="0.01" value="0"></label>
                                 <label><span class="term-tip" tabindex="0" data-tip="达人带货订单占全部订单的比例；达人佣金与达人广告佣金都按该比例折算。">达人带货占比（%）</span><input id="tkAffiliateShare" type="number" min="0" max="100" step="0.01" value="0"></label>
                                 <label><span><a class="fee-rule-link" href="https://seller.tiktokglobalshop.com/university/essay?identity=1&role=1&knowledge_id=2842065356932880&from=feature_guide&shop_region=sea" target="_blank" rel="noopener">达人广告佣金率 ↗</a>（%）</span><input id="tkCreatorAdsRate" type="number" min="0" step="0.01" value="5"></label>
-                                <label><span><a class="fee-rule-link" href="https://www.tiktokshopglobalselling.com/zh-cn/newsroom/detail/88bd8cc3-75b9-47bb-9c8b-a7cfd3942e4c" target="_blank" rel="noopener">广告占比 ↗</a>（%）</span><input id="tkAdRate" type="number" min="0" max="100" step="0.01" value="0"></label>
+                                <label><span><a class="fee-rule-link" href="https://www.tiktokshopglobalselling.com/zh-cn/newsroom/detail/88bd8cc3-75b9-47bb-9c8b-a7cfd3942e4c" target="_blank" rel="noopener">ACoAS ↗</a>（%）</span><input id="tkAdRate" type="number" min="0" max="100" step="0.01" value="0"></label>
                                 <label><span><a class="fee-rule-link" href="https://www.tiktokshopglobalselling.com/zh-cn/newsroom/detail/88bd8cc3-75b9-47bb-9c8b-a7cfd3942e4c" target="_blank" rel="noopener">单均固定广告费 ↗</a>（<span class="tk-cur">THB</span>/单）</span><input id="tkAdsPerOrder" type="number" min="0" step="0.01" value="0"></label>
                                 <label><span><a class="fee-rule-link" href="https://seller.tiktokglobalshop.com/university/essay?knowledge_id=6837844781876993&default_language=zh-CN" target="_blank" rel="noopener">退货率 ↗</a>（%）</span><input id="tkReturnRate" type="number" min="0" max="100" step="0.01" value="2"></label>
                                 <label><span>退货固定预留（<span class="tk-cur">THB</span>/单）</span><input id="tkReturnReserve" type="number" min="0" step="0.01" value="0"></label>
@@ -1542,27 +1546,25 @@
                             <div class="profit-section-title">实时测算结果（<span id="tkResultCurrency">THB</span>）</div>
                             <div class="profit-breakdown profit-result-bars">
                                 <div id="tkProfitMetric" class="metric"><span class="term-tip" tabindex="0" data-tip="利润/件 = 商品结算收入 + 买家实际支付运费 + 平台运费补贴 − 全部成本。">利润/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkProfitValue">-</strong><span class="metric-rmb" id="tkProfitCny">-</span></span><span class="metric-total" id="tkProfitDetail">利润率 -</span></button></div>
+                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="结算收入 = 商品标价 − 卖家承担优惠；平台佣金、增长服务费与达人佣金按该金额计提，运费不计入。">结算收入/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkSettlementResultValue">-</strong><span class="metric-rmb" id="tkSettlementResultCny">-</span></span><span class="metric-total">标价 − 卖家优惠</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="总成本/件 = 采购 + 包装国内操作 + 跨境物流 + 当地派送含税 + 仓储 + 平台费用 + 达人与广告 + 其他损耗。">总成本/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkCostValue">-</strong><span class="metric-rmb" id="tkCostCny">-</span></span><span class="metric-total">售价对应全部成本</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="采购/件 = 采购价(CNY) × 汇率；该项已计入总成本，会从利润中扣除。">采购/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkPurchaseValue">-</strong><span class="metric-rmb" id="tkPurchaseResultCny">-</span></span><span class="metric-total">从利润中扣除</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="国内操作成本/件 = 包装+国内操作(CNY) × 汇率 + 其他商品成本。">国内操作成本/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkDomesticValue">-</strong><span class="metric-rmb" id="tkDomesticCny">-</span></span><span class="metric-total">包装 + 国内操作 + 其他商品</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="物流/件 = 跨境运费 + 当地派送含税；包邮时买家运费已包含在这里，不再单独抵扣。">物流/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkLogisticsValue">-</strong><span class="metric-rmb" id="tkLogisticsCny">-</span></span><span class="metric-total">跨境 + 当地派送含税</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="平台佣金 = 商品结算收入 × 平台佣金率；买家运费与平台折扣不计入佣金基数。">平台佣金/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkCommissionValue">-</strong><span class="metric-rmb" id="tkCommissionCny">-</span></span><span class="metric-total">按结算收入计提</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="增长服务费 = 商品结算收入 × 增长服务费率；官方口径按商品价格扣除商家折扣计算，运费不计入基数，泰国封顶 199 THB/件。">增长服务费/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkGrowthValue">-</strong><span class="metric-rmb" id="tkGrowthCny">-</span></span><span class="metric-total">运费不计入基数</span></button></div>
-                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="交易手续费：泰国按结算收入计提；其他市场按结算收入 + 买家实付运费计提。">交易手续费/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkTransactionValue">-</strong><span class="metric-rmb" id="tkTransactionCny">-</span></span><span class="metric-total">按市场计费基数</span></button></div>
+                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="泰国订单费用为固定平台基础设施费 1.07 THB，交易手续费率默认 0；其他市场按结算收入 + 买家实付运费计提。">交易手续费/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkTransactionValue">-</strong><span class="metric-rmb" id="tkTransactionCny">-</span></span><span class="metric-total">按市场计费基数</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="固定订单费按市场预填：TH 1.07 THB、PH 5 PHP、MY 0.54 MYR、VN 3,000 VND、SG 0。">固定订单费/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkInfraValue">-</strong><span class="metric-rmb" id="tkInfraCny">-</span></span><span class="metric-total">基础设施 / 订单处理</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="达人佣金/件 = 结算收入 × 达人佣金率 × 达人带货占比。">达人佣金/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkAffiliateValue">-</strong><span class="metric-rmb" id="tkAffiliateCny">-</span></span><span class="metric-total">按带货占比折算</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="达人广告/件 = 结算收入 × 达人广告佣金率 × 达人带货占比。">达人广告/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkCreatorAdsValue">-</strong><span class="metric-rmb" id="tkCreatorAdsCny">-</span></span><span class="metric-total">达人额外广告佣金</span></button></div>
-                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="广告费/件 = 结算收入 × 广告占比 + 单均固定广告费。">广告费/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkAdsValue">-</strong><span class="metric-rmb" id="tkAdsCny">-</span></span><span class="metric-total">广告占比 + 固定广告费</span></button></div>
+                                <div class="metric"><span class="term-tip" tabindex="0" data-tip="广告费/件 = 订单总收入 × ACoAS + 单均固定广告费；订单总收入 = 结算收入 + 买家实付运费 + 平台运费补贴。">广告费/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkAdsValue">-</strong><span class="metric-rmb" id="tkAdsCny">-</span></span><span class="metric-total">ACoAS + 固定广告费</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="退货/税费/其他 = 结算收入×退货率 + 退货固定预留 + 税费/清关预留 + 其他订单成本。">退货/税费/其他</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkOtherCostValue">-</strong><span class="metric-rmb" id="tkOtherCostCny">-</span></span><span class="metric-total">退款 + 税费 + 其他</span></button></div>
                                 <div class="metric"><span class="term-tip" tabindex="0" data-tip="仓储/件 = 本地仓储费（本币/件/月）× 库存月数；官方跨境直邮没有统一 FBA 式仓储费。">仓储/件</span><button class="metric-action" type="button"><span class="metric-money"><strong id="tkStorageValue">-</strong><span class="metric-rmb" id="tkStorageCny">-</span></span><span class="metric-total">本地仓租，按合同填写</span></button></div>
                             </div>
                             <p id="tkFeeStatus" class="tk-note">-</p>
                             <div class="tk-lines">
-                                <div class="tk-line"><span class="term-tip" tabindex="0" data-tip="订单利润率 = 利润 ÷ 订单总收入（结算收入 + 买家实付运费 + 平台运费补贴）。">订单利润率</span><strong id="tkOrderMarginValue">-</strong></div>
                                 <div class="tk-line"><span class="term-tip" tabindex="0" data-tip="ACOS = 单均广告费 ÷ 商品结算收入 × 100%。">ACOS</span><strong id="tkAcosValue">-</strong></div>
-                                <div class="tk-line"><span class="term-tip" tabindex="0" data-tip="ACoAS = 单均广告费 ÷ 订单总收入 × 100%。">ACoAS</span><strong id="tkAcoasValue">-</strong></div>
                                 <div class="tk-line"><span class="term-tip" tabindex="0" data-tip="广告 ROI = 单件利润 ÷ 单均广告费；广告费为 0 时不显示。">广告 ROI</span><strong id="tkRoiValue">-</strong></div>
-                                <div class="tk-line"><span>商品结算收入</span><strong id="tkSettlementValue">-</strong></div>
                                 <div class="tk-line"><span class="term-tip" tabindex="0" data-tip="总运费 = 跨境运费 + 当地派送含税；包邮时已包含买家运费。">总运费（包邮含买家运费）</span><strong id="tkTotalFreightValue">-</strong></div>
                                 <div class="tk-line"><span class="term-tip" tabindex="0" data-tip="卖家净承担物流 = 总运费 − 买家实际支付运费 − 平台运费补贴。">卖家净承担物流</span><strong id="tkNetFreightValue">-</strong></div>
                                 <div class="tk-line"><span class="term-tip" tabindex="0" data-tip="盈亏平衡售价 = 卖家承担优惠 + (固定成本 − 买家实付运费×(1−交易手续费率) − 平台运费补贴) ÷ (1 − 佣金率 − 增长服务费率 − 有效达人佣金率 − 交易手续费率 − 退货率)。">盈亏平衡售价</span><strong id="tkBreakEvenValue">-</strong></div>
@@ -4463,6 +4465,7 @@
         ['profitValue', 'profitProfitRatio', 'profit', 'share'],
         ['profitMarginValue', 'profitMarginRatio', 'margin', 'none'],
         ['tkProfitValue', 'tkProfitRatio', 'profit', 'share'],
+        ['tkSettlementResultValue', 'tkSettlementRatio', 'settlement', 'share'],
         ['tkCostValue', 'tkCostRatio', 'totalCost', 'share'],
         ['tkPurchaseValue', 'tkPurchaseRatio', 'purchase', 'share'],
         ['tkDomesticValue', 'tkDomesticRatio', 'domestic', 'share'],
@@ -5284,6 +5287,15 @@
                 const open = !node.classList.contains('is-open');
                 document.querySelectorAll('.term-tip.is-open').forEach(item => item.classList.remove('is-open'));
                 node.classList.toggle('is-open', open);
+                if (open) {
+                    const metric = node.closest('.profit-result-bars .metric');
+                    if (metric) {
+                        metric.classList.remove('is-highlighted');
+                        void metric.offsetWidth;
+                        metric.classList.add('is-highlighted');
+                        setTimeout(() => metric.classList.remove('is-highlighted'), 1200);
+                    }
+                }
             });
             node.addEventListener('keydown', event => {
                 if (event.key === 'Enter' || event.key === ' ') {
@@ -6016,7 +6028,7 @@
         baby: { TH: 9.0, VN: 12, MY: 5.5, PH: 7.5, SG: 6.5 },
         other: { TH: 9.5, VN: 12, MY: 6.0, PH: 7.5, SG: 7.0 }
     });
-    const TK_TRANSACTION_RATES = Object.freeze({ TH: 3.21, VN: 6.0, MY: 3.78, PH: 2.24, SG: 3.27 });
+    const TK_TRANSACTION_RATES = Object.freeze({ TH: 0, VN: 6.0, MY: 3.78, PH: 2.24, SG: 3.27 });
     const TK_FIELDS = Object.freeze([
         'tkDimensions', 'tkActualWeightG', 'tkDivisor', 'tkWeightMode', 'tkWeight', 'tkFreeShipping',
         'tkSalePrice', 'tkPurchaseCny', 'tkCategory', 'tkPackDomestic',
@@ -6261,6 +6273,7 @@
         const salePrice = get('tkSalePrice');
         const sellerDiscount = get('tkSellerDiscount');
         const settlement = Math.max(0, salePrice - sellerDiscount);
+        const revenue = settlement + buyerShip + freightSubsidy;
         const purchase = get('tkPurchaseCny') * fx;
         const domestic = get('tkPackDomestic') * fx + get('tkOtherProductCost');
         const commission = settlement * get('tkCommissionRate') / 100;
@@ -6273,7 +6286,7 @@
         const creatorAds = settlement * get('tkCreatorAdsRate') / 100 * affiliateShare;
         const infra = get('tkInfraFee');
         const adRate = get('tkAdRate');
-        const adRateCost = settlement * adRate / 100;
+        const adRateCost = revenue * adRate / 100;
         const fixedAds = get('tkAdsPerOrder');
         const ads = adRateCost + fixedAds;
         const storage = get('tkStorageFee') * get('tkStorageMonths');
@@ -6285,7 +6298,6 @@
         const platform = commission + growth + transaction + infra;
         const marketing = affiliate + creatorAds + ads;
         const costs = goodsCosts + platform + marketing + other;
-        const revenue = settlement + buyerShip + freightSubsidy;
         const profit = revenue - costs;
         const margin = settlement > 0 ? profit / settlement * 100 : null;
         const orderMargin = revenue > 0 ? profit / revenue * 100 : null;
@@ -6295,16 +6307,18 @@
         const effectiveAffiliateRate = (get('tkAffiliateRate') + get('tkCreatorAdsRate')) * affiliateShare;
         const coef = 1 - (get('tkCommissionRate') + get('tkGrowthRate') + effectiveAffiliateRate + get('tkTransactionRate') + returnRate + adRate) / 100;
         const fixed = purchase + domestic + cross + localTotal + storage + infra + fixedAds + fixedOther;
+        const adShare = adRate / 100;
         const adjusted = code === 'TH'
-            ? fixed - buyerShip - freightSubsidy
-            : fixed - buyerShip * (1 - get('tkTransactionRate') / 100) - freightSubsidy;
+            ? fixed - (buyerShip + freightSubsidy) * (1 - adShare)
+            : fixed - buyerShip * (1 - get('tkTransactionRate') / 100 - adShare) - freightSubsidy * (1 - adShare);
         let breakEven = null, targetPrice = null;
         if (coef > 0) {
             breakEven = sellerDiscount + Math.max(0, adjusted) / coef;
             targetPrice = sellerDiscount + Math.max(0, adjusted + get('tkTargetProfit')) / coef;
         }
-        const coreFees = ['tkCommissionRate', 'tkTransactionRate'];
-        if (code === 'TH') coreFees.push('tkGrowthRate', 'tkInfraFee');
+        const coreFees = code === 'TH'
+            ? ['tkCommissionRate', 'tkGrowthRate', 'tkInfraFee']
+            : ['tkCommissionRate', 'tkTransactionRate'];
         if (code === 'PH' || code === 'MY' || code === 'VN') coreFees.push('tkInfraFee');
         const feeCount = coreFees.filter(id => get(id) > 0).length;
         const feeTotal = coreFees.length;
@@ -6367,6 +6381,7 @@
             tkSetText(cnyId, cny(value));
         };
         setMoney('tkProfitValue', 'tkProfitCny', d.profit);
+        setMoney('tkSettlementResultValue', 'tkSettlementResultCny', d.settlement);
         setMoney('tkCostValue', 'tkCostCny', d.costs);
         setMoney('tkPurchaseValue', 'tkPurchaseResultCny', d.purchase);
         setMoney('tkDomesticValue', 'tkDomesticCny', d.domestic);
@@ -6381,17 +6396,15 @@
         setMoney('tkAdsValue', 'tkAdsCny', d.ads);
         setMoney('tkOtherCostValue', 'tkOtherCostCny', d.other);
         tkSetText('tkProfitDetail', '利润率 ' + (Number.isFinite(d.margin) ? d.margin.toFixed(2) + '%' : '-'));
-        tkSetText('tkOrderMarginValue', Number.isFinite(d.orderMargin) ? d.orderMargin.toFixed(2) + '%' : '-');
         tkSetText('tkAcosValue', Number.isFinite(d.acos) ? d.acos.toFixed(2) + '%' : '-');
-        tkSetText('tkAcoasValue', Number.isFinite(d.acoas) ? d.acoas.toFixed(2) + '%' : '-');
         tkSetText('tkRoiValue', Number.isFinite(d.roi) ? d.roi.toFixed(2) : '-');
-        tkSetText('tkSettlementValue', tkFmt(d.settlement, currency));
         tkSetText('tkTotalFreightValue', tkFmt(d.grossFreight, currency));
         tkSetText('tkNetFreightValue', tkFmt(d.netFreight, currency));
         tkSetText('tkBreakEvenValue', d.breakEven === null ? '费率过高' : tkFmt(d.breakEven, currency));
         tkSetText('tkTargetPriceValue', d.targetPrice === null ? '费率过高' : tkFmt(d.targetPrice, currency));
         const barBase = d.settlement;
         setProfitBarMetric('tkProfitRatio', d.profit, barBase, tkFmt(d.profit, currency));
+        setProfitBarMetric('tkSettlementRatio', d.settlement, barBase, tkFmt(d.settlement, currency));
         setProfitBarMetric('tkCostRatio', d.costs, barBase, tkFmt(d.costs, currency));
         setProfitBarMetric('tkPurchaseRatio', d.purchase, barBase, tkFmt(d.purchase, currency));
         setProfitBarMetric('tkDomesticRatio', d.domestic, barBase, tkFmt(d.domestic, currency));
@@ -6604,7 +6617,7 @@
             ['平台', '佣金+增长+交易+固定费', d.platform, m.currency],
             ['营销', '达人佣金', d.affiliate, m.currency],
             ['营销', '达人广告佣金', d.creatorAds, m.currency],
-            ['营销', '广告占比', tkNum('tkAdRate'), '%'],
+            ['营销', 'ACoAS', tkNum('tkAdRate'), '%'],
             ['营销', '广告费', d.ads, m.currency],
             ['营销', '营销费用合计', d.marketing, m.currency],
             ['其他', '退货费用（按退货率）', d.returnRateCost, m.currency],
