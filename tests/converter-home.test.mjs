@@ -1206,7 +1206,7 @@ test('profit sections share one spacing rhythm, keep basic row borders and the m
   assert.match(html, /\.profit-embedded-block \{ margin: 0 0 12px; \}/);
   assert.match(html, /\.profit-grid > \.calculator-panel > \.calculator-fields \{ margin: 0 0 12px; \}/);
   assert.match(html, /\.profit-results \.profit-breakdown\.profit-result-bars \{[^}]*gap: 4px;/);
-  assert.match(html, /\.profit-result-bars \.profit-bar-ratio \{[^}]*1\.25rem[^}]*text-align: left;/);
+  assert.match(html, /\.profit-result-bars \.profit-bar-ratio \{[^}]*1\.05rem[^}]*text-align: right;/);
   // 结果行保留基础边框
   assert.match(html, /\.profit-result-bars \.metric \{[^}]*border: 1px solid var\(--border-color\);/s);
   assert.match(html, /\.profit-result-bars \.metric \{[^}]*background: var\(--surface-raised\);/s);

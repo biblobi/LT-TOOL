@@ -85,9 +85,16 @@ test('TikTok profit workspace is available behind the platform switch', () => {
     assert.match(html, /is-tk-bar/);
     assert.match(extract('setProfitBarMetric'), /stack\.innerHTML = .*<i/);
     assert.doesNotMatch(extract('setProfitBarMetric'), /<b>/);
-    assert.match(extract('installTermTips'), /node\.title = node\.dataset\.tip/);
+    assert.doesNotMatch(extract('installTermTips'), /node\.title =/);
+    assert.match(extract('installTermTips'), /node\.setAttribute\('aria-label', node\.dataset\.tip\)/);
+    assert.doesNotMatch(html, /id="tkMarginValue"/);
+    assert.match(html, /id="tkProfitDetail"/);
+    assert.match(html, /id="tkCommissionValue"/);
+    assert.match(html, /id="tkGrowthValue"/);
+    assert.match(html, /id="tkTransactionValue"/);
+    assert.match(html, /id="tkInfraValue"/);
     assert.match(html, /@media \(max-width: 760px\)/);
-    assert.match(html, /\.profit-result-bars \.metric \{ grid-template-columns: minmax\(0, 1fr\) 52px;/);
+    assert.match(html, /\.profit-result-bars \.metric \{ grid-template-columns: minmax\(0, 1fr\) 60px;/);
 });
 
 test('TikTok billable weight rounds up to the next 10g with a 10g floor', () => {
