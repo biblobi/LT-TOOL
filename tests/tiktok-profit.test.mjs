@@ -140,6 +140,15 @@ test('embedded Southeast Asia rate card matches the freight workbook', () => {
     const transactionRatesSource = html.match(/const TK_TRANSACTION_RATES = Object\.freeze\((\{[^}]*\})\);/)?.[1];
     const transactionRates = vm.runInNewContext(`(${transactionRatesSource})`);
     assert.equal(transactionRates.TH, 0);
+    assert.equal(transactionRates.PH, 2.24);
+    assert.equal(transactionRates.MY, 3.78);
+    assert.equal(transactionRates.VN, 6.0);
+    assert.equal(transactionRates.SG, 3.27);
+    assert.equal(TK_MARKETS.PH.infraFee, 5);
+    assert.equal(TK_MARKETS.MY.infraFee, 0.54);
+    assert.equal(TK_MARKETS.VN.infraFee, 3000);
+    assert.equal(TK_MARKETS.SG.infraFee, 0);
+    assert.equal(TK_MARKETS.MY.sst, 6);
     assert.equal(TK_MARKETS.PH.infraFee, 5);
     assert.deepEqual(Array.from(TK_MARKETS.PH.regions, region => region[1]), [40, 60]);
 });
