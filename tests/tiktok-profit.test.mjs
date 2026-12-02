@@ -71,6 +71,10 @@ test('TikTok profit workspace is available behind the platform switch', () => {
     assert.match(html, /\['tkProfitValue', 'tkProfitRatio'/);
     assert.doesNotMatch(extract('syncTkWeightFromCargo'), /cargoDimensionInput|cargoWeightInput/);
     assert.match(extract('tkValue'), /id === 'tkFx'/);
+    assert.match(html, /is-tk-bar/);
+    assert.match(extract('setProfitBarMetric'), /stack\.innerHTML = .*<i/);
+    assert.doesNotMatch(extract('setProfitBarMetric'), /<b>/);
+    assert.match(extract('installTermTips'), /node\.title = node\.dataset\.tip/);
     assert.match(html, /@media \(max-width: 760px\)/);
     assert.match(html, /\.profit-result-bars \.metric \{ grid-template-columns: minmax\(0, 1fr\) 52px;/);
 });

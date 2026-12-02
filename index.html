@@ -498,7 +498,8 @@
         .field-hint { color: #666; font-size: 0.76rem; font-weight: 500; }
         .term-tip { position: relative; display: inline-block; color: var(--neon-cyan); text-decoration: none; cursor: pointer; }
         .term-tip::after { content: attr(data-tip); position: absolute; z-index: 20; display: none; left: 0; top: calc(100% + 7px); width: max-content; max-width: 280px; padding: 8px 10px; background: #050505; border: 1px solid var(--neon-cyan); color: #ddd; font: 12px/1.45 Roboto, sans-serif; text-decoration: none; white-space: normal; box-shadow: 0 5px 16px #000; }
-        .term-tip:hover::after, .term-tip:focus::after, .term-tip.is-open::after { display: block; }
+        .term-tip:hover, .term-tip:focus, .term-tip.is-open { z-index: 30; }
+        .term-tip:hover::after, .term-tip:focus::after, .term-tip.is-open::after { display: block; z-index: 50; }
         .link-control { display: flex; align-items: center; gap: 8px; color: #bbb; font-size: 0.82rem; padding: 7px 0; }
         .link-control input { width: auto; accent-color: var(--neon-cyan); }
         .metric-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
@@ -972,6 +973,7 @@
         .profit-result-bars .metric.is-ratio-only .metric-action strong.is-low { color: var(--danger); }
         .profit-result-bars .metric > .term-tip { font-size: 1rem; }
         .profit-result-bars .profit-bar-stack { width: 100%; }
+        .profit-result-bars .profit-bar-stack.is-tk-bar .profit-bar-stack-row { grid-template-columns: 1fr; gap: 0; }
         .profit-result-bars .profit-bar-stack-row > i { height: 8px; transition: width 0.2s ease; }
         /* 占比左对齐，字号放大，与数据条之间留出更明显的间距 */
         .profit-result-bars .profit-bar-ratio { color: var(--accent); font: 700 1.25rem 'Share Tech Mono', monospace; font-variant-numeric: tabular-nums; text-align: left; white-space: nowrap; }
@@ -3601,6 +3603,7 @@
             const metric = document.getElementById(valueId)?.closest('.metric');
             if (!metric) continue;
             const stack = metric.querySelector('.profit-bar-stack');
+            if (stack) stack.classList.remove('is-tk-bar');
             const ratioEl = document.getElementById(ratioId);
             // 「当前」以标记为准：当前表单没算出来时，不能把第一个对比产品当成当前值显示
             const currentSeries = series.find(item => item.isCurrent) || null;
@@ -4504,7 +4507,8 @@
         const shareText = (share * 100).toFixed(1) + '%';
         const valueText = text ?? '';
         stack.classList.remove('is-stacked');
-        stack.innerHTML = '<span class="profit-bar-stack-row cmp-series-0 is-current" title="占结算收入 ' + shareText + '"><i style="width:' + barWidth.toFixed(1) + '%"' + (share < 0 ? ' data-negative="1"' : '') + '></i><b>' + shareText + '</b><span>' + projectEscapeHtml(valueText) + '</span></span>';
+        stack.classList.add('is-tk-bar');
+        stack.innerHTML = '<span class="profit-bar-stack-row cmp-series-0 is-current" title="占结算收入 ' + shareText + '：' + projectEscapeHtml(valueText) + '"><i style="width:' + barWidth.toFixed(1) + '%"' + (share < 0 ? ' data-negative="1"' : '') + '></i></span>';
     }
 
     // 某项金额占售价的比例；售价缺失/为 0 时无法度量，返回 null
@@ -5264,11 +5268,29 @@
 
     function installTermTips() {
         document.querySelectorAll('.term-tip').forEach(node => {
+            if (node.dataset.tip) {
+                node.title = node.dataset.tip;
+                node.setAttribute('aria-label', node.dataset.tip);
+            }
             node.addEventListener('click', event => {
                 event.stopPropagation();
-                node.classList.toggle('is-open');
+                const open = !node.classList.contains('is-open');
+                document.querySelectorAll('.term-tip.is-open').forEach(item => item.classList.remove('is-open'));
+                node.classList.toggle('is-open', open);
+            });
+            node.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    node.classList.toggle('is-open');
+                }
+                if (event.key === 'Escape') node.classList.remove('is-open');
             });
             node.addEventListener('blur', () => node.classList.remove('is-open'));
+        });
+        document.addEventListener('click', event => {
+            if (!event.target.closest('.term-tip')) {
+                document.querySelectorAll('.term-tip.is-open').forEach(item => item.classList.remove('is-open'));
+            }
         });
     }
 
