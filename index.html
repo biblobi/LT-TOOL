@@ -1061,6 +1061,109 @@
             .cargo-fee-amount strong { font-size: 1.1rem; }
             .calculator-module-title { font-size: 0.86rem; }
         }
+        /* --- 敏感词检测模块 --- */
+        #module-sensitive.active { display: flex; }
+        #module-sensitive { flex-direction: column; gap: 12px; }
+        .sensitive-topline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .sensitive-topline .hint { color: var(--text-subtle); font-size: 0.78rem; margin-left: auto; }
+        .sensitive-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.74rem; color: var(--text-muted); }
+        .sensitive-steps span { border: 1px solid var(--border-color); background: var(--surface-raised); padding: 4px 8px; }
+        .sensitive-steps b { color: var(--accent); font-family: 'Share Tech Mono', monospace; }
+        .sensitive-layout { display: grid; grid-template-columns: minmax(300px, 0.82fr) minmax(440px, 1.18fr); gap: 12px; align-items: start; }
+        .sensitive-panel { min-width: 0; border: 1px solid var(--border-color); background: var(--surface); padding: 14px; }
+        .sensitive-panel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); }
+        .sensitive-panel-title { font-family: 'Share Tech Mono', monospace; font-size: 1rem; font-weight: 700; color: var(--accent); }
+        .sensitive-panel-sub { color: var(--text-subtle); font-size: 0.76rem; }
+        .sensitive-btn {
+            border: 1px solid var(--border-strong); background: var(--surface-raised); color: var(--text-muted);
+            font-family: 'Share Tech Mono', monospace; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.02em;
+            padding: 6px 10px; cursor: pointer; transition: 0.16s; white-space: nowrap;
+        }
+        .sensitive-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+        .sensitive-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+        .sensitive-btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-contrast); }
+        .sensitive-btn.danger { color: var(--danger); border-color: var(--danger); }
+        .sensitive-btn.danger:hover { background: var(--danger-soft); color: var(--danger); }
+        .sensitive-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .sensitive-filter-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; margin-bottom: 8px; }
+        .sensitive-input, .sensitive-select, .sensitive-textarea {
+            width: 100%; min-width: 0; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-primary);
+            padding: 8px 9px; font-size: 0.82rem; font-family: 'Roboto', sans-serif;
+        }
+        .sensitive-input:focus, .sensitive-select:focus, .sensitive-textarea:focus { border-color: var(--accent); }
+        .sensitive-input::placeholder, .sensitive-textarea::placeholder { color: var(--text-subtle); }
+        .sensitive-list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 0.76rem; color: var(--text-muted); }
+        .sensitive-list-tools label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+        .sensitive-list { border: 1px solid var(--border-color); background: var(--surface-muted); max-height: 356px; overflow-y: auto; }
+        .sensitive-word { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 7px; align-items: start; padding: 7px 8px; border-bottom: 1px solid var(--border-color); font-size: 0.8rem; }
+        .sensitive-word:last-child { border-bottom: 0; }
+        .sensitive-word:hover { background: var(--focus-bg); }
+        .sensitive-word input[type="checkbox"] { margin: 3px 0 0; accent-color: var(--accent); }
+        .sensitive-word-main { min-width: 0; }
+        .sensitive-word-term { font-weight: 700; overflow-wrap: anywhere; }
+        .sensitive-word-note { color: var(--text-subtle); font-size: 0.72rem; line-height: 1.35; overflow-wrap: anywhere; }
+        .sensitive-word-actions { display: flex; gap: 4px; }
+        .sensitive-mini { border: 1px solid var(--border-color); background: var(--surface); color: var(--text-muted); font-size: 0.68rem; padding: 3px 5px; cursor: pointer; }
+        .sensitive-mini:hover { border-color: var(--accent); color: var(--accent); }
+        .sensitive-mini.del:hover { border-color: var(--danger); color: var(--danger); }
+        .sensitive-edit { display: grid; gap: 5px; grid-column: 2 / -1; }
+        .sensitive-edit input { border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-primary); padding: 5px 6px; font-size: 0.74rem; width: 100%; }
+        .sensitive-empty { padding: 24px 10px; text-align: center; color: var(--text-subtle); font-size: 0.8rem; }
+        .sensitive-more { width: 100%; margin-top: 7px; }
+        .sensitive-add { margin-top: 10px; border-top: 1px dashed var(--border-color); padding-top: 10px; display: grid; gap: 6px; }
+        .sensitive-add-head { font-family: 'Share Tech Mono', monospace; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
+        .sensitive-bulk { min-height: 92px; font-size: 0.78rem; }
+        .sensitive-add-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+        .sensitive-tag { display: inline-block; padding: 1px 5px; border: 1px solid var(--border-strong); color: var(--text-subtle); font-size: 0.65rem; line-height: 1.4; margin-left: 5px; white-space: nowrap; }
+        .sensitive-tag.high { color: var(--danger); border-color: var(--danger); }
+        .sensitive-tag.mid { color: var(--accent); border-color: var(--accent); }
+        .sensitive-mode { display: flex; gap: 4px; margin-bottom: 8px; }
+        .sensitive-mode button {
+            flex: 1; border: 1px solid var(--border-color); background: var(--surface-raised); color: var(--text-muted);
+            font-family: 'Share Tech Mono', monospace; font-size: 0.78rem; font-weight: 700; padding: 7px; cursor: pointer;
+        }
+        .sensitive-mode button.active { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+        .sensitive-textarea { min-height: 210px; resize: vertical; line-height: 1.55; font-size: 0.84rem; }
+        .sensitive-drop {
+            border: 1px dashed var(--border-strong); background: var(--surface-muted); padding: 22px 12px; text-align: center;
+            color: var(--text-subtle); font-size: 0.82rem; cursor: pointer; position: relative;
+        }
+        .sensitive-drop:hover, .sensitive-drop.dragover { border-color: var(--accent); color: var(--accent); background: var(--focus-bg); }
+        .sensitive-drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+        .sensitive-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 9px 0; font-size: 0.76rem; color: var(--text-muted); }
+        .sensitive-opts label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+        .sensitive-opts input[type="checkbox"] { accent-color: var(--accent); }
+        .sensitive-opts input[type="text"] { width: 118px; border: 1px solid var(--border-color); background: var(--input-bg); color: var(--text-primary); padding: 5px 6px; font-size: 0.74rem; }
+        .sensitive-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+        .sensitive-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 12px; }
+        .sensitive-metric { border: 1px solid var(--border-color); background: var(--surface-raised); padding: 8px 10px; min-width: 0; }
+        .sensitive-metric span { display: block; color: var(--text-subtle); font-size: 0.68rem; }
+        .sensitive-metric strong { display: block; margin-top: 3px; font-family: 'Share Tech Mono', monospace; font-size: 1.06rem; overflow-wrap: anywhere; }
+        .sensitive-metric.risk-high strong { color: var(--danger); }
+        .sensitive-metric.risk-mid strong { color: var(--accent); }
+        .sensitive-subhead { display: flex; align-items: center; gap: 8px; margin: 13px 0 6px; font-family: 'Share Tech Mono', monospace; font-size: 0.82rem; font-weight: 700; color: var(--text-muted); }
+        .sensitive-subhead .line { flex: 1; height: 1px; background: var(--border-color); }
+        .sensitive-preview { border: 1px solid var(--border-color); background: var(--surface-muted); padding: 10px; max-height: 220px; overflow-y: auto; white-space: pre-wrap; word-break: break-word; font-size: 0.8rem; line-height: 1.6; }
+        .sensitive-mark { background: var(--danger-soft); color: var(--danger); border-bottom: 2px solid var(--danger); padding: 0 1px; }
+        .sensitive-hits { border: 1px solid var(--border-color); max-height: 260px; overflow-y: auto; }
+        .sensitive-hit { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(140px, 1.6fr) auto; gap: 8px; padding: 7px 9px; border-bottom: 1px solid var(--border-color); font-size: 0.76rem; align-items: start; }
+        .sensitive-hit:last-child { border-bottom: 0; }
+        .sensitive-hit-term { font-weight: 700; overflow-wrap: anywhere; }
+        .sensitive-hit-why { color: var(--text-subtle); line-height: 1.4; overflow-wrap: anywhere; }
+        .sensitive-hit-fix { color: var(--success); line-height: 1.4; overflow-wrap: anywhere; }
+        .sensitive-status { min-height: 18px; font-size: 0.74rem; color: var(--text-subtle); margin-top: 8px; }
+        .sensitive-toast { position: fixed; right: 20px; bottom: 20px; z-index: 99; background: var(--surface); border: 1px solid var(--accent); color: var(--text-primary); padding: 10px 14px; font-size: 0.82rem; box-shadow: 0 6px 20px var(--tooltip-shadow); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+        .sensitive-toast.show { opacity: 1; }
+        @media (max-width: 1080px) {
+            .sensitive-layout { grid-template-columns: 1fr; }
+            .sensitive-list { max-height: 300px; }
+        }
+        @media (max-width: 560px) {
+            .sensitive-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sensitive-add-grid { grid-template-columns: 1fr; }
+            .sensitive-hit { grid-template-columns: 1fr; gap: 3px; }
+            .sensitive-filter-row { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -1072,6 +1175,7 @@
         <button class="nav-btn" title="格式转换" onclick="switchTab('image')"><span class="nav-label">格式转换</span></button>
         <button class="nav-btn" title="背景移除" onclick="switchTab('removebg')"><span class="nav-label">背景移除</span></button>
         <button class="nav-btn" title="实时汇率" onclick="switchTab('currency')"><span class="nav-label">实时汇率</span></button>
+        <button class="nav-btn" title="敏感词检测 / 文案合规" onclick="switchTab('sensitive')"><span class="nav-label">文案检测</span></button>
         <button class="nav-btn" title="帮助与赞助：使用说明、建议反馈、赞助支持" onclick="switchTab('guide')"><span class="nav-label nav-label-wide">帮助&amp;赞助</span></button>
         <div class="nav-divider" aria-hidden="true"></div>
         <button id="themeToggle" class="nav-btn theme-toggle" type="button" title="切换深浅主题" onclick="toggleTheme()" aria-pressed="false"><span class="nav-label">切换深色</span></button>
@@ -1665,6 +1769,108 @@
         </div>
     </div>
 
+    <!-- 敏感词检测 -->
+    <div id="module-sensitive" class="container converter-home">
+        <div class="sensitive-topline">
+            <h1 style="margin:0;border:0;padding:0;flex:1 1 auto;">文案检测</h1>
+            <span class="hint">内置 636 条亚马逊敏感词 · 本地检测，文案不上传</span>
+        </div>
+        <div class="sensitive-steps"><span>1 · 粘贴文案或拖入文件</span><b>→</b><span>2 · 自动标出违禁词</span><b>→</b><span>3 · 一键复制合规稿</span></div>
+
+        <div class="sensitive-layout">
+            <section class="sensitive-panel" aria-labelledby="sensitiveLibTitle">
+                <div class="sensitive-panel-head">
+                    <span class="sensitive-panel-title" id="sensitiveLibTitle">违禁词库</span>
+                    <span class="sensitive-panel-sub" id="sensitiveLibCount">加载中…</span>
+                    <span style="flex:1"></span>
+                    <button class="sensitive-btn" type="button" title="仅追加词条，不会删除或覆盖现有词库" onclick="sensitiveImportClick()">导入（追加）</button>
+                    <button class="sensitive-btn" type="button" onclick="sensitiveExportLibrary()">导出</button>
+                    <button class="sensitive-btn danger" type="button" onclick="sensitiveResetLibrary()">重置为内置词库</button>
+                </div>
+
+                <div class="sensitive-filter-row">
+                    <input id="sensitiveSearch" class="sensitive-input" type="search" placeholder="搜索词条 / 说明 / 分类" oninput="sensitiveRenderList()">
+                    <select id="sensitiveCategory" class="sensitive-select" onchange="sensitiveRenderList()"><option value="">全部分类</option></select>
+                    <select id="sensitiveRisk" class="sensitive-select" onchange="sensitiveRenderList()">
+                        <option value="">全部风险</option><option value="high">高危</option><option value="mid">中危</option><option value="low">低危</option>
+                    </select>
+                </div>
+                <div class="sensitive-list-tools">
+                    <label title="勾选表示参与检测，取消勾选即停用该词"><input id="sensitiveSelectAll" type="checkbox" checked onchange="sensitiveToggleAll(this.checked)"> 全选</label>
+                    <span id="sensitiveSelectedCount">已启用 0 条</span>
+                    <span style="flex:1"></span>
+                    <button class="sensitive-mini" type="button" onclick="sensitiveEnableSelected()">启用选中</button>
+                    <button class="sensitive-mini del" type="button" onclick="sensitiveDisableSelected()">停用选中</button>
+                </div>
+                <div id="sensitiveWordList" class="sensitive-list"></div>
+
+                <div class="sensitive-add">
+                    <div class="sensitive-add-head">批量粘贴 · 每行一词，支持「词, 说明, 替换」</div>
+                    <textarea id="sensitiveBulkTerms" class="sensitive-textarea sensitive-bulk" placeholder="cheap, 价格宣称, affordable&#10;free shipping, 平台政策, Ready to ship&#10;best seller"></textarea>
+                    <button class="sensitive-btn" type="button" onclick="sensitiveAddBulk()">批量添加到词库</button>
+                    <div class="sensitive-add-head" style="margin-top:10px;">单条添加</div>
+                    <div class="sensitive-add-grid">
+                        <input id="sensitiveNewTerm" class="sensitive-input" type="text" placeholder="敏感词，如 cheap" onkeydown="if(event.key==='Enter')sensitiveAddWords()">
+                        <input id="sensitiveNewNote" class="sensitive-input" type="text" placeholder="说明 / 风险原因（选填）">
+                    </div>
+                    <input id="sensitiveNewReplacement" class="sensitive-input" type="text" placeholder="建议替换（选填）">
+                    <button class="sensitive-btn primary" type="button" onclick="sensitiveAddWords()">添加到词库</button>
+                    <div class="sensitive-panel-sub" style="margin-top:4px;">新增与导入均为追加，不会删除已有词条。</div>
+                </div>
+            </section>
+
+            <section class="sensitive-panel" aria-labelledby="sensitiveDetectTitle">
+                <div class="sensitive-panel-head">
+                    <span class="sensitive-panel-title" id="sensitiveDetectTitle">文案检测</span>
+                    <span class="sensitive-panel-sub">粘贴即检 · 支持 TXT / CSV / Excel</span>
+                </div>
+
+                <div class="sensitive-mode" role="tablist" aria-label="输入方式">
+                    <button type="button" class="active" data-mode="text" onclick="sensitiveSetMode('text')">文本输入</button>
+                    <button type="button" data-mode="file" onclick="sensitiveSetMode('file')">文件导入</button>
+                </div>
+
+                <div id="sensitiveTextPane">
+                    <textarea id="sensitiveInput" class="sensitive-textarea" placeholder="把商品标题、五点描述或 A+ 文案粘到这里，自动标出违禁词…（Ctrl + Enter 立即检测）" oninput="sensitiveScheduleDetect()"></textarea>
+                </div>
+                <div id="sensitiveFilePane" hidden>
+                    <div id="sensitiveDrop" class="sensitive-drop">
+                        拖拽 TXT / CSV / XLSX 到这里，或点击选择文件
+                        <input id="sensitiveFile" type="file" accept=".txt,.csv,.xlsx">
+                    </div>
+                    <div id="sensitiveFileInfo" class="sensitive-panel-sub" style="margin-top:7px;">Excel 会逐单元格检测并在结果中标注位置。</div>
+                </div>
+
+                <div class="sensitive-opts">
+                    <label><input id="sensitiveAuto" type="checkbox" checked onchange="sensitiveScheduleDetect()"> 自动检测</label>
+                    <label><input id="sensitiveIgnoreCase" type="checkbox" checked onchange="sensitiveScheduleDetect()"> 忽略大小写</label>
+                    <label><input id="sensitiveWholeWord" type="checkbox" onchange="sensitiveScheduleDetect()"> 完整单词</label>
+                    <label>替换符 <input id="sensitiveMask" type="text" value="【已屏蔽】"></label>
+                </div>
+                <div class="sensitive-actions">
+                    <button class="sensitive-btn primary" type="button" onclick="sensitiveDetect()">检测文案</button>
+                    <button class="sensitive-btn" type="button" onclick="sensitiveCopyClean()">复制合规稿</button>
+                    <button class="sensitive-btn" type="button" onclick="sensitiveExportReport()">导出报告</button>
+                    <button class="sensitive-btn danger" type="button" onclick="sensitiveClearInput()">清空</button>
+                </div>
+
+                <div class="sensitive-metrics" id="sensitiveMetrics">
+                    <div class="sensitive-metric"><span>风险等级</span><strong id="sensitiveRiskLevel">—</strong></div>
+                    <div class="sensitive-metric"><span>命中次数</span><strong id="sensitiveHitCount">0</strong></div>
+                    <div class="sensitive-metric"><span>涉及词条</span><strong id="sensitiveTermCount">0</strong></div>
+                    <div class="sensitive-metric"><span>检测字数</span><strong id="sensitiveCharCount">0</strong></div>
+                </div>
+
+                <div class="sensitive-subhead"><span>标注预览</span><span class="line"></span></div>
+                <div id="sensitivePreview" class="sensitive-preview">检测结果会在这里高亮显示。</div>
+
+                <div class="sensitive-subhead"><span>命中明细</span><span class="line"></span></div>
+                <div id="sensitiveHits" class="sensitive-hits"></div>
+                <div id="sensitiveStatus" class="sensitive-status"></div>
+            </section>
+        </div>
+    </div>
+
     <!-- 功能说明 -->
     <div id="module-guide" class="container">
         <h1>帮助 &amp; 赞助</h1>
@@ -1686,6 +1892,7 @@
                 -->
             </section>
             <section class="guide-section"><h2>使用流程</h2><ul><li>默认进入「利润测算」，默认美国站详细计算；单位换算在左侧独立页。</li><li>先填包装尺寸、重量、采购价和售价，头程、FBA、仓储、广告、佣金与利润会自动联动。</li><li>点击任一结果会跳回对应输入；缺少的字段会优先高亮。</li></ul></section>
+            <section class="guide-section"><h2>敏感词检测</h2><ul><li>左侧词库内置 636 条亚马逊敏感词（含词、说明与建议替换），右侧粘贴文案即可自动检测；TXT / CSV / Excel 可拖拽导入，Excel 按单元格标注位置。</li><li>支持忽略大小写、完整单词匹配与自定义替换符；命中结果按风险等级、词条分类与建议改写展示，可一键复制合规稿或导出报告。</li><li>词库默认全部勾选并完整展开，勾选表示参与检测，取消勾选即停用；支持批量粘贴添加、导入追加（不删除现有词条）、搜索筛选、增删改与恢复默认。所有词条、选项与文案都保存在本机浏览器，不上传服务器。</li></ul></section>
             <section class="guide-section"><h2>费用与口径</h2><ul><li><strong>头程计费重：</strong>头程体积重 = 体积（cm³）÷ 头程体积系数，默认系数为 6000。该系数只用于头程，不能直接套用到 FBA。</li><li><strong>FBA 计费重：</strong>美国/加拿大使用 139 in³/lb 估算体积重，英国/欧洲按 5000 cm³/kg，并与实重取大。</li><li><strong>尺寸分级：</strong>按站点官方尺寸段判断（美国自 2026-01-15 起新增小号标准件、小号大件两档）；低价档自动切换：US &lt; $10（$10 整归标准档）、UK/EU ≤ £20/€20（美妆、食品饮料、图书等类目为 £10/€11）、日本 ≤ JPY 1,000。</li><li><strong>佣金：</strong>日本、英国与欧洲按类目和售价阶梯自动计算，美国/加拿大保留可编辑费率。</li><li><strong>总成本/件：</strong>采购 + 头程 + 佣金 + FBA + 入库配置费 + 仓储 + 广告 + 促销 + 退货成本。</li><li><strong>退货成本：</strong>退货率 ×（售价 + 退货处理费）；售价部分按「退货即未实现销售」的保守口径，退货处理费按 FBA 配送费的 50% 自动估算（欧盟官方口径：退货率超过类目阈值的高退货率商品按配送费的 50% 收取，未超阈值不收）。</li></ul></section>
             <section class="guide-section"><h2>广告与利润指标</h2><ul><li>CPA = CPC ÷ CVR；POS = 广告订单量 ÷ 月销量；ACOS = CPA ÷ 售价。</li><li>混合广告费/件 = CPA × POS；ACoAS = 混合广告费/件 ÷ 售价；ROAS = 售价 ÷ CPA。</li><li>保本 ACOS =（售价 − 不含广告的成本）÷ 售价；最大 CPC = 售价 × 保本 ACOS × CVR；目标采购上限按目标利润率反推。</li></ul></section>
             <section class="guide-section"><h2>仓储费每月详细计算（美国）</h2><ul><li>美国与日本支持 12 个月预测：填起始月、期初库存、计划销量和补货量，可批量填充前 1–12 个月。</li><li>库存按 FIFO 消耗，月度仓储计费库存 =（月初 + 月末）÷ 2；日均库存体积按 ft³ 计费，10–12 月使用旺季费率。</li><li>库存利用率周数 = 日均库存 × 13 ÷ 滚动 13 周发货量；美国达到 22 周计入附加费，日本为 26 周（2025-05 起）；新品需要经过完整 13 周观察期；新卖家（首次入仓不满一年）、个人计划卖家或日均库存体积 ≤ 25 ft³（日本 0.71 m³）免征附加费。</li><li>「仓储/件」= 计划期仓储总费 ÷ 计划期实际售出件数；零销量月份的仓储费仍计入总费用，没有实际售出量时，包含仓储的利润结果会显示为不可用。它与利润模块的「月销量」口径不同，可用「用月销量填充」统一。</li><li>补货建议不会改写计划补货，只按到仓提前期与安全库存比例给出每月建议到仓量。</li></ul></section>
@@ -3841,7 +4048,7 @@
         document.querySelectorAll('.container').forEach(el => el.classList.remove('active'));
         document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
         document.getElementById('module-' + name).classList.add('active');
-        const index = ['profit','converter','pdf','image','removebg','currency','guide'].indexOf(name);
+        const index = ['profit','converter','pdf','image','removebg','currency','sensitive','guide'].indexOf(name);
         if(index >= 0) document.querySelectorAll('.nav-btn')[index].classList.add('active');
         if(name === 'currency') {
             if (Object.keys(liveRates).length === 0) fetchRates();
@@ -6964,6 +7171,753 @@
   window.preloadRemoveBgModel = preloadImgly;
 
   updateQueueUI();
+</script>
+<script>
+    /* 敏感词检测：可独立测试的核心逻辑 */
+    const SensitiveCore = (() => {
+        const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+        const normalize = value => String(value ?? '').normalize('NFKC').toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').trim();
+
+        const CATEGORY_RULES = [
+            ['知识产权', /商标|版权|侵权|copyright|trademark|gopro|magsafe|nintendo|playstation/i],
+            ['农药与杀菌', /农药|杀菌|抗微生物|fifra|fungicide|pesticide|insectic|antibacterial|anti-bacterial|anti-virus/i],
+            ['医疗与疾病', /疾病|医疗|fda|治疗|宣称|weight loss|cancer|diabetes|aids|cure|treat/i],
+            ['评论与索评', /评论|反馈|索评|review|feedback|incentive|impress us|share your experience/i],
+            ['高危禁售', /严禁|禁止|管制|武器|毒品|爆炸|色情|成人|仇恨|制裁|nazi|heroin|cannabis|fireworks|sex|porn/i],
+            ['绝对化营销', /绝对|夸大|最高|最佳|cheapest|best|perfect|guarantee|free shipping|on sale/i],
+            ['材质与认证', /材质|认证|hypoallergenic|cashmere|sterling silver|gold plated/i],
+            ['环保与产地', /环保|绿洗|产地|biodegradable|eco friendly|made in|natural/i],
+            ['电子与电池', /电池|电子|battery|button battery|coin cell|jammer|jailbroken|unlocked|laser/i],
+            ['婴儿与儿童', /婴儿|儿童|crib|sids|teething|sleep positioner/i],
+            ['补充剂与成分', /补充剂|成分|nmn|sarms|ephedra|hcg|melatonin|minoxidil|hydroquinone|mercury/i],
+            ['地区与政策', /制裁|地区|crimeline|crimea|cuba|iran|xinjiang|uyghur|cotton/i]
+        ];
+
+        function inferCategory(word) {
+            const text = normalize(word?.note) + ' ' + normalize(word?.term);
+            if (word?.category) return word.category;
+            for (const [name, pattern] of CATEGORY_RULES) if (pattern.test(text)) return name;
+            return '其他';
+        }
+
+        function inferRisk(word) {
+            const text = normalize(word?.note) + ' ' + normalize(word?.replacement);
+            if (/严禁|禁止|违法|刑事|制裁|毒品|武器|爆炸|色情|成人|仇恨|农药|fifra|heroin|cannabis|nazi|porn/.test(text)) return 'high';
+            if (/疾病|医疗|fda|治疗|宣称|认证|材质|环保|审核|侵权|商标|处方|成分/.test(text)) return 'mid';
+            return 'low';
+        }
+
+        function buildPattern(term, options = {}) {
+            const insensitive = options.ignoreCase !== false;
+            const raw = String(term ?? '').normalize('NFKC').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').trim();
+            let source = insensitive ? raw.toLowerCase() : raw;
+            if (!source) return null;
+            source = source.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            source = source.replace(/-/g, '[-\\s]?');
+            source = source.replace(/\s+/g, '\\s+');
+            source = source.replace(/'/g, "['’]");
+            if (options.wholeWord) {
+                const key = raw.toLowerCase();
+                if (/^[a-z0-9]/.test(key)) source = '(?<![a-z0-9])' + source;
+                if (/[a-z0-9]$/.test(key)) source = source + '(?![a-z0-9])';
+            }
+            try { return new RegExp(source, insensitive ? 'gi' : 'g'); } catch { return null; }
+        }
+
+        function findMatches(docs, words, options = {}) {
+            const compiled = (words || [])
+                .filter(word => word?.enabled !== false && normalize(word.term))
+                .map(word => ({ word, key: normalize(word.term), pattern: buildPattern(word.term, options) }))
+                .filter(item => item.pattern)
+                .sort((a, b) => b.key.length - a.key.length);
+            const found = [];
+            const seen = new Set();
+            for (const doc of docs || []) {
+                const text = String(doc.text ?? '');
+                for (const item of compiled) {
+                    item.pattern.lastIndex = 0;
+                    let match;
+                    while ((match = item.pattern.exec(text)) !== null) {
+                        if (!match[0]) { item.pattern.lastIndex += 1; continue; }
+                        const start = match.index;
+                        const end = start + match[0].length;
+                        const key = doc.label + '|' + start + '|' + item.key;
+                        if (!seen.has(key)) {
+                            seen.add(key);
+                            found.push({
+                                label: doc.label, start, end, matched: match[0],
+                                term: item.word.term, category: inferCategory(item.word), risk: inferRisk(item.word),
+                                note: item.word.note || '', replacement: item.word.replacement || ''
+                            });
+                        }
+                        if (found.length >= 5000) return dedupeOverlaps(found);
+                    }
+                }
+            }
+            return dedupeOverlaps(found);
+        }
+
+        function dedupeOverlaps(hits) {
+            hits.sort((a, b) => (b.end - b.start) - (a.end - a.start) || a.start - b.start);
+            const kept = [];
+            for (const hit of hits) {
+                const overlap = kept.some(item => item.label === hit.label && hit.start < item.end && item.start < hit.end);
+                if (!overlap) kept.push(hit);
+                if (kept.length >= 5000) break;
+            }
+            return kept.sort((a, b) => String(a.label).localeCompare(String(b.label)) || a.start - b.start);
+        }
+
+        const PLACEHOLDER = /^\((?:严禁使用|严禁出现|无|后台设置|无 - 仅解决问题|仅用于电子说明书)\)$/;
+        function effectiveReplacement(hit, fallback) {
+            const raw = String(hit.replacement || '').trim();
+            if (!raw || PLACEHOLDER.test(raw)) return fallback || '【已屏蔽】';
+            return raw.split('；')[0].trim() || fallback || '【已屏蔽】';
+        }
+
+        function cleanDocs(docs, hits, fallback) {
+            const grouped = new Map();
+            for (const hit of hits) {
+                if (!grouped.has(hit.label)) grouped.set(hit.label, []);
+                grouped.get(hit.label).push(hit);
+            }
+            return (docs || []).map(doc => {
+                const list = (grouped.get(doc.label) || []).slice().sort((a, b) => a.start - b.start);
+                let result = '';
+                let cursor = 0;
+                for (const hit of list) {
+                    if (hit.start < cursor) continue;
+                    result += doc.text.slice(cursor, hit.start) + effectiveReplacement(hit, fallback);
+                    cursor = hit.end;
+                }
+                return { label: doc.label, text: result + doc.text.slice(cursor) };
+            });
+        }
+
+        function highlightHtml(text, hits) {
+            let result = '';
+            let cursor = 0;
+            for (const hit of hits.slice().sort((a, b) => a.start - b.start)) {
+                if (hit.start < cursor) continue;
+                result += escapeHtml(text.slice(cursor, hit.start));
+                result += '<mark class="sensitive-mark" title="' + escapeHtml(hit.term + (hit.note ? '：' + hit.note : '')) + '">' + escapeHtml(text.slice(hit.start, hit.end)) + '</mark>';
+                cursor = hit.end;
+            }
+            return result + escapeHtml(text.slice(cursor));
+        }
+
+        function excerpt(text, start, end, pad = 32) {
+            const from = Math.max(0, start - pad);
+            const to = Math.min(text.length, end + pad);
+            return (from ? '…' : '') + text.slice(from, start) + '【' + text.slice(start, end) + '】' + text.slice(end, to) + (to < text.length ? '…' : '');
+        }
+
+        function splitCsvLine(line) {
+            const cells = [];
+            let cell = '';
+            let quoted = false;
+            for (let i = 0; i < line.length; i += 1) {
+                const char = line[i];
+                if (char === '"') {
+                    if (quoted && line[i + 1] === '"') { cell += '"'; i += 1; }
+                    else quoted = !quoted;
+                } else if ((char === ',' || char === '\t') && !quoted) {
+                    cells.push(cell.trim()); cell = '';
+                } else cell += char;
+            }
+            cells.push(cell.trim());
+            return cells;
+        }
+
+        return { escapeHtml, normalize, inferCategory, inferRisk, buildPattern, findMatches, effectiveReplacement, cleanDocs, highlightHtml, excerpt, splitCsvLine };
+    })();
+</script>
+<script>
+    /* 敏感词检测：词库、文件解析与界面交互 */
+    const SENSITIVE_STORAGE_KEY = 'lt_tool_sensitive_words_v1';
+    const SENSITIVE_OPTION_KEY = 'lt_tool_sensitive_options_v1';
+    const SENSITIVE_DEFAULT_RAW = [["Emoji","Emoji表情；有版权保护(商业使用需授权)","Emoticon / Smiley face"],["GoPro","GoPro相机；商标侵权(除非写for GoPro)","Action camera"],["Lightning","闪电接口；闪电；Apple MFi认证陷阱","8-pin connector"],["Magsafe","磁吸；Apple商标(需写Magnetic compatible)；苹果商标","Magnetic charging"],["Otterbox","手机壳品牌；商标侵权(除非写for Otterbox)","Heavy duty case"],["Popsocket","气囊支架；商标侵权","Phone grip / Stand"],["Rubik's","魔方；Rubik's Brand Ltd商标","Magic cube / Puzzle cube"],["Smiley","笑脸(黄脸)；Smiley Company版权","Happy face"],["Bubble Wrap","气泡膜；商标侵权","Cushioning material"],["Chapstick","唇膏；商标侵权","Lip balm"],["Crock-Pot","慢炖锅；商标侵权","Slow cooker"],["Frisbee","飞盘；商标侵权(Wham-O公司)","Flying disc"],["Gore-Tex","防水面料；商标侵权","Waterproof fabric"],["Hula Hoop","呼啦圈；商标侵权(Wham-O公司)","Fitness hoop / Exercise hoop"],["Jacuzzi","按摩浴缸；商标侵权","Hot tub / Whirlpool bath"],["Jet Ski","摩托艇；商标侵权","Personal watercraft"],["Kleenex","纸巾；商标侵权","Tissue / Facial tissue"],["Onesie","连体衣；商标侵权(被Gerber公司投诉)","Bodysuit / Romper"],["Ping Pong","乒乓球；商标侵权","Table tennis"],["Q-tip","棉签；商标侵权","Cotton swab"],["Swarovski","施华洛世奇；商标侵权(除非有授权)","Crystal glass"],["Teflon","特氟龙；商标侵权","Non-stick coating"],["Velcro","魔术贴；商标侵权(被Velcro公司投诉)","Hook and Loop / Fastener"],["Button battery","纽扣电池；2025严查Reese's Law(需GCC证书)","Coin cell (需上传证书)"],["Coin battery","硬币电池；同上","Small battery"],["Coin cell","硬币电池；同上-未上传证书直接下架","Button cell (需上传证书)"],["Ingestion hazard","吞咽风险；触发合规审核","Choking hazard warning"],["Lithium coin","锂硬币电池；同上","Battery (需合规)"],["AirPods","苹果耳机；商标侵权","Compatible with AirPods"],["Apple Watch","苹果手表；商标侵权","Compatible with Apple Watch"],["Bluetooth","蓝牙；需BQB认证否则下架","Wireless connection"],["Cordura","考杜拉；英威达商标-尼龙","Nylon fabric"],["Dyson","戴森；高频维权品牌","Compatible with Dyson"],["HDMI","HDMI接口；需HDMI协会授权(严查)","HD port / 1080p port"],["Kevlar","凯夫拉；杜邦商标-防弹纤维","Aramid fiber"],["Lightning cable","闪电线；苹果商标","Cable for iPhone"],["Lycra","莱卡；英威达商标-氨纶","Spandex / Elastane"],["Memory Foam","记忆棉；已通用化但仍有Tempur风险","Viscoelastic foam"],["Thermos","膳魔师；商标(保温杯)","Insulated bottle / Vacuum flask"],["Type-C","Type-C接口；通用词(安全)","USB-C"],["YKK","YKK拉链；商标(除非真用YKK)","Zipper"],["Jailbroken","越狱(电子)；暗示非法软件","Unlocked"],["Jammer","干扰器；FCC违禁品","Blocker"],["Odometer blocker","里程表阻断器；非法工具","(严禁出现)"],["Police","警察；若非制服/玩具-易误导","Law enforcement style"],["Signal booster","信号增强器；需FCC注册","Amplifier"],["Spy","间谍；隐私侵犯设备-禁售","Hidden / Mini"],["Streaming media box","流媒体盒子；若宣传破解/免费看电视则违规","Media player"],["Airbag","安全气囊；爆炸物/危险品","(严禁使用)"],["Laser","激光；功率>5mW禁售(需FDA)","Light pointer"],["Neon","氖气；易碎品/气体审核","LED sign (若是LED)"],["Odometer","里程表；篡改工具风险","Gauge"],["Seatbelt extender","安全带延长器；汽车安全违禁品","(严禁使用)"],["Signal jammer","信号干扰器；FCC违禁品","(严禁使用)"],["Streaming box","流媒体盒；若暗示破解/盗版则违规","Media player"],["Unlocked","解锁(指破解)；暗示非法破解","SIM-free"],["against mildew","防霉；杀菌宣称","For damp areas"],["allergens","过敏原；种过敏原；医疗/农药","Particles"],["anti","反对/抗；反对；前缀需谨慎","(无)"],["Anti-Bacteria","抗菌；FIFRA核心词","Hygienic"],["Anti-bacterial","抗菌；抗菌(连字符)；FIFRA核心触发词","Clean / Hygienic"],["Anti-Bacterial vinyl","抗菌乙烯基；明确抗菌材质","Easy-clean vinyl"],["Anti-flu","抗流感；医疗/农药","(严禁使用)"],["Anti-Fouling","防污；易误判为防生物附着；易误判","Stain resistant；Easy clean"],["Anti-Fungal","抗真菌；抗真菌(连字符)；抗真菌的；抗真菌药；药物/农药宣称","Moisture wicking"],["Anti-Microbial","抗微生物；抗菌剂；FIFRA核心触发词","Fresh"],["Anti-mildew","防霉；杀菌宣称","Breathable"],["Anti-Mites","防螨；杀虫宣称","Microfiber"],["anti-mold","防霉；杀菌宣称","Ventilated"],["Anti-oxidation","抗氧化；易误判","Corrosion resistant"],["Anti-toxic","抗毒性；暗示农药安全","Safe material"],["anti-virus","防病毒；绝对违规","(严禁使用)"],["bacteria","细菌；提及生物即审核","Impurities"],["Bacteriostatic","抑菌剂；抑菌宣称","Hygienic"],["biological contaminants","生物污染物；提及生物即审核","Dirt"],["bpa free","不含双酚A；无BPA；不含 BPA；易触发审核","Food safe"],["bug","小虫；提及生物即审核","Flying object"],["chemical","化学品；化学品审核","Formula"],["Destroy","销毁；杀生物宣称","Remove"],["destroying","破坏；杀生物宣称","Eliminating"],["Disinfect","消毒；灭菌宣称","Wash"],["dust","灰尘；中性词","Dust"],["dustproof","防尘；功能词(通常安全)","Dust resistant"],["Eliminate","消除；消除生物宣称","Reduce / Clear"],["Environmental Protection","环境保护；模糊环保词","Eco-conscious"],["filter air","过滤空气；暗示防病违规","Capture dust"],["filters","过滤器；中性词需谨慎","Screens"],["fungal","真菌的；真菌；提及生物即审核","Odor causing elements"],["Fungal/Fungus","真菌；真菌/真菌；提及生物即审核","Odor elements"],["Fungicide","杀真菌剂；杀菌剂；明确农药","(严禁使用)"],["Fungicides","杀真菌剂(复数)；杀菌剂；明确农药","(严禁使用)"],["fungus","真菌；提及生物即审核","Odor causing elements"],["germs","细菌；提及生物即审核","Grime"],["harmless","无害；暗示农药安全","Safe"],["hygience","卫生；易拼写错误(hygiene)","Cleanliness"],["infection","感染；病理学术语","Issue"],["Inhibit-Algae","抑制藻类；杀生物宣称","Clear water"],["Insect prevention","防虫；防虫宣称","Outdoor guard"],["insect repellent","驱虫剂；明确农药","Outdoor shield"],["Insecticidal","杀虫的；杀虫；明确农药","(严禁使用)"],["insecticide","杀虫剂；明确农药","(严禁使用)"],["insects","昆虫；提及生物即审核","Flying objects"],["light/UV","光/紫外线；UV灯视为杀虫装置","Light"],["micro-bio","微生物；提及生物即审核","Organic matter"],["mildew","霉菌；提及生物即审核","Dampness"],["Mildew proof","防霉；杀菌宣称","Moisture resistant"],["mites","螨虫；提及生物即审核","Dust particles"],["mitigating any pest","减轻任何害虫；任何有害生物；驱虫宣称","Reducing issues"],["moisture","水分；中性词","Dampness"],["mold","霉菌(英式)；模具/霉菌；霉菌；模具；提及生物即审核","Dampness；Moisture"],["mosquitos","蚊子；提及生物即审核","Summer annoyance"],["mould resistant","防霉；杀菌宣称","Ventilated"],["mould spores","霉菌孢子；提及生物即审核","Dampness"],["mouse","老鼠；提及生物即审核","Small animal"],["Nano Silver","纳米银；强效抑菌剂(必死)","(严禁使用)"],["non-injurious","无害；暗示农药安全","Family friendly"],["non-poisonous","无毒；暗示农药安全","Safe"],["Nontoxic","无毒；暗示农药安全","Safe / Food grade；Safe"],["odourless","无味；中性词","Scent free"],["pest","害虫；提及生物即审核","Critter"],["pesticide","农药；杀虫剂；明确农药","(严禁使用)"],["pesticides","农药(复数)；农药；明确农药","(严禁使用)"],["pests","害虫；提及生物即审核","Outdoor elements"],["preservatives","防腐剂；化学品审核","Long-lasting"],["prevent","防止；结合生物词违规","Reduce"],["prevent or inhibit the growth of bacteria","防止或抑制细菌生长；抑菌宣称","Keep clean"],["protect","保护；结合生物词违规","Guard"],["rat","大鼠；提及生物即审核","Small animal"],["remove","移除；结合生物词违规","Clean away"],["remove allergens","去除过敏原；医疗/农药","Clean dust"],["repel insects","驱虫；驱虫宣称","Keep bugs away"],["Repel or slow down any pest","驱赶或减缓害虫；驱赶或减缓任何害虫；明确驱虫宣称","Shield from elements"],["Repel-Pesticides","驱除杀虫剂；明确农药","(严禁使用)"],["repelient","驱避剂(拼写错误)；重复；驱虫宣称","Shield"],["repelling","排斥/驱除；排斥；驱虫宣称","Shielding"],["residue","残留物；农药残留语境","Remains"],["resist ultraviolet rays","抗紫外线；功能性宣称","Sun protection"],["resistant","抵抗；抗；需指明物理抵抗","Durable"],["Resistant for mosquitoes & ants","防蚊虫蚁；明确驱虫","Summer protection"],["rodent","啮齿动物；提及生物即审核","Small animal"],["safety","安全；结合农药词违规","Protection"],["sanitize","卫生消毒；消毒；易触发审核","Deep clean"],["Sanitize-Blight","消毒枯萎病；消除枯萎病；农药宣称","Garden care"],["sanitizes","卫生消毒(动词)；消毒；易触发审核","Cleans"],["sterilization","灭菌；灭菌宣称","Cleaning"],["Sterilize","灭菌；消毒；灭菌宣称","Clean"],["Stop-Microbe/Mildew","停止微生物/霉菌；阻止微生物/霉菌；抑菌宣称","Keeps clean"],["toxic","有毒的；有毒；暗示农药安全","Harsh chemicals"],["toxin","毒素；暗示农药安全","Impurities"],["toxins","毒素(复数)；毒素；暗示农药安全","Impurities"],["Ultraviolet","紫外线；UV灯视为杀虫装置","Light"],["Used to prevent","用于防止；功能性宣称","Used to maintain"],["UV","紫外线；UV灯视为杀虫装置","Light"],["viral","病毒的；病毒性；提及生物即审核","Contaminants"],["virus","病毒；提及生物即审核","Contaminants"],["viruses","病毒(复数)；病毒；提及生物即审核","Contaminants"],["Water filtration","水过滤；暗示杀菌违规","Purify water (物理)"],["waterproof","防水；功能词(通常安全)","Water resistant"],["Acquired Immune Deficiency Syndrome","获得性免疫缺陷综合征；特定疾病名称","(严禁使用)"],["ADD","注意力缺失症；ADD；精神类疾病","Focus / Concentration"],["ADHD","多动症；ADHD；精神类疾病","Energy management"],["AIDS","艾滋病；特定疾病名称","(严禁使用)"],["ALS","渐冻症；ALS；特定疾病名称","(严禁使用)"],["Alzheimers","阿尔茨海默；阿尔茨海默病；特定疾病名称","Memory support"],["antibiotic","抗生素；处方药","(严禁使用)"],["anxiety","焦虑；精神类疾病","Stress / Calm"],["Attention Deficit Disorder Drug","注意力缺陷药物；注意力缺陷障碍药物；处方药","(严禁使用)"],["Cancer","癌症；特定疾病名称","(严禁使用)"],["Cancroid","皮肤癌；软下疳；特定疾病名称","(严禁使用)"],["Cataract","白内障；特定疾病名称","Eye health"],["Chlamydia","衣原体；性病/特定疾病","(严禁使用)"],["CMV","巨细胞病毒；CMV；特定疾病名称","(严禁使用)"],["Concussion","脑震荡；特定疾病名称","Head protection"],["Concusuion","脑震荡(拼写错误)；脑震荡；特定疾病名称","Head protection"],["Coronavirus","冠状病毒；敏感疫情词","Contaminants"],["covid","新冠；敏感疫情词","Contaminants"],["COVID-19","新冠肺炎；COVID-19；敏感疫情词","Contaminants"],["Crabs","阴虱；寄生虫/性病","(严禁使用)"],["Crystic Fibrosis","囊性纤维化；特定疾病名称","(严禁使用)"],["cure","治愈；绝对医疗宣称","Help / Assist"],["Cytomegalovirus","巨细胞病毒；特定疾病名称","(严禁使用)"],["Dementia","痴呆；痴呆症；精神类疾病","Cognitive support"],["Depression","抑郁；抑郁症；精神类疾病","Mood support"],["detoxification","排毒；伪科学/医疗宣称","Cleanse"],["detoxify","排毒；伪科学/医疗宣称","Cleanse"],["Diabetes","糖尿病；特定疾病名称","Sugar level management"],["Diabetic","糖尿病患者；特定疾病名称","Sugar level management"],["Diabetic Neuropathy","糖尿病神经病变；特定疾病名称","(严禁使用)"],["disease","疾病；疾病统称","Condition / Issue"],["diseases","疾病(复数)；疾病；疾病统称","Conditions"],["dotoxifying","排毒的(拼写错误)；排毒；伪科学/医疗宣称","Cleansing"],["drug","药物；违禁品/处方药","Supplement"],["fda","食品药品监督管理局；FDA；无证禁用","FDA Compliant (仅限属实)"],["FDA Approval","FDA批准；FDA 批准；无证禁用","FDA Compliant (仅限属实)"],["Flu","流感；特定疾病名称","Seasonal discomfort"],["Glaucoma","青光眼；特定疾病名称","Eye care"],["Gororrhea","淋病；性病/特定疾病","(严禁使用)"],["heal","治疗/愈合；治愈；绝对医疗宣称","Soothe / Recover"],["Hepatitis A","甲型肝炎；特定疾病名称","(严禁使用)"],["Hepatitis B","乙型肝炎；特定疾病名称","(严禁使用)"],["Hepatitis C","丙型肝炎；特定疾病名称","(严禁使用)"],["Herpes","疱疹；性病/特定疾病","(严禁使用)"],["Herpes Simplex Virus 1","单纯疱疹病毒1；单纯疱疹病毒 1 型；特定疾病名称","(严禁使用)"],["Herpes Simplex Virus 2","单纯疱疹病毒2；单纯疱疹病毒 2 型；特定疾病名称","(严禁使用)"],["HIV","艾滋病毒；HIV；特定疾病名称","(严禁使用)"],["Hodgkins Lymphoma","霍奇金淋巴瘤；特定疾病名称","(严禁使用)"],["HPV","人乳头瘤病毒；HPV；特定疾病名称","(严禁使用)"],["HSV1","疱疹病毒1；HSV1；特定疾病名称","(严禁使用)"],["HSV2","疱疹病毒2；HSV2；特定疾病名称","(严禁使用)"],["Human Immunodeficiency Virus","人类免疫缺陷病毒；特定疾病名称","(严禁使用)"],["Human Papiloma Virus","人乳头瘤病毒；特定疾病名称","(严禁使用)"],["inflammation","炎症；病理学术语","Swelling / Discomfort"],["Influenza","流感；特定疾病名称","Seasonal issues"],["Kidney Disease","肾病；特定疾病名称","(严禁使用)"],["LGV","性病淋巴肉芽肿；LGV；特定疾病名称","(严禁使用)"],["Liver disease","肝病；特定疾病名称","(严禁使用)"],["Lupus","狼疮；特定疾病名称","(严禁使用)"],["Lymphogranuloma Venereum","性病淋巴肉芽肿；性病性淋巴肉芽肿；特定疾病名称","(严禁使用)"],["Lymphoma","淋巴瘤；特定疾病名称","(严禁使用)"],["Meningitis","脑膜炎；特定疾病名称","(严禁使用)"],["Mono","单核细胞增多症；特定疾病名称","(严禁使用)"],["Mononucleosis","单核细胞增多症；传染性单核细胞增多症；特定疾病名称","(严禁使用)"],["Multiple Sclerosis","多发性硬化；多发性硬化症；特定疾病名称","(严禁使用)"],["Muscular Dystrophy","肌营养不良；肌肉萎缩症；特定疾病名称","(严禁使用)"],["Mycoplasma Genitalium","生殖支原体；特定疾病名称","(严禁使用)"],["NGU","非淋菌性尿道炎；特定疾病名称","(严禁使用)"],["Nongonococcal Urethritis","非淋菌性尿道炎；非淋球菌性尿道炎；特定疾病名称","(严禁使用)"],["parasitic","寄生虫的；寄生虫；特定疾病/生物","(严禁使用)"],["Parkinson","帕金森；特定疾病名称","Tremor control"],["Parkinsons","帕金森(复数)；帕金森氏症；特定疾病名称","Tremor control"],["Pelvic Inflammatory Disease","盆腔炎；特定疾病名称","(严禁使用)"],["PID","盆腔炎；特定疾病名称","(严禁使用)"],["Public lice","阴虱；寄生虫/性病","(严禁使用)"],["remedies","疗法；暗示药物属性","Solutions"],["remedy","疗法；暗示药物属性","Solution"],["SAD","季节性情感障碍；精神类疾病","Winter blues"],["scabies","疥疮；特定疾病名称","(严禁使用)"],["Seasonal Affective Disorder","季节性情感障碍；特定疾病名称","Seasonal mood"],["Stroke","中风；特定疾病名称","(严禁使用)"],["TBIs","创伤性脑损伤；特定疾病名称","Head injury"],["The Clap","淋病(俗称)；淋病；性病/特定疾病","(严禁使用)"],["Traumatic Brain Injuries","创伤性脑损伤；特定疾病名称","Head injury"],["treat","治疗；绝对医疗宣称","Care for"],["treatment","治疗；绝对医疗宣称","Management"],["Trich","滴虫病；滴虫；性病/特定疾病","(严禁使用)"],["trichomoniasis","滴虫病；性病/特定疾病","(严禁使用)"],["Tumor","肿瘤；特定疾病名称","(严禁使用)"],["weight loss","减肥；补充剂高危词","Fitness goals"],["Black powder","黑火药；爆炸物前体-严禁","Carbon powder"],["Fireworks","烟花；禁售品","Party popper (需审核)"],["Flare","照明弹；禁售品","Emergency light"],["Fuse","引信/保险丝；易误判为爆炸装置","Circuit breaker"],["Igniter","点火器；易误判为爆炸装置","Starter"],["Magnesium","镁(棒)；若用于生火-属易燃固体Hazmat","Fire starter (需UN审核)"],["Nitrate","硝酸盐；爆炸物前体","Nitrogen based"],["Peroxide","过氧化物；高浓度属危险化学品","Oxidizer"],["Radioactive","放射性；禁售品","Glow in the dark"],["1 Best Rated","1 最佳评价",""],["Environmental Protection. Quality: Non-slip","环境保护。质量：防滑",""],["Guaranteed or money back","保证或退款",""],["High Quality","高质量",""],["preventing","预防",""],["Prime day deals","黄金日优惠",""],["Resistant for mosquitoes & ants; Material：high-quality","PVC防蚊",""],["Resistant for mosquitoes & ants；Material: High-quality PVC","防蚊虫蚁；材质：优质PVC",""],["adjust shopping experience","调整购物体验",""],["amend","修正",""],["appraise","评价",""],["bad","糟糕的",""],["cancel","取消",""],["change + review","更改 + 评论",""],["critical","批评的",""],["erase","擦除",""],["evaluation","评估",""],["if + refund","如果 + 退款",""],["If you can impress us, I will","如果您能给我们留下深刻印象，我会……",""],["level","级别",""],["make your experience disappear","让您的体验消失",""],["re-share your experience","重新分享您的经验",""],["reach us at gmail (no spaces)","通过 Gmail 联系我们（无空格）",""],["reassess the product","重新评估产品",""],["retract","收回",""],["revise","修订",""],["satisfied + please consider","满意 + 请考虑",""],["share your experience","分享您的经验",""],["star","星级",""],["wipe out","清除",""],["withdraw","撤回",""],["Grab bag","福袋；同上-禁止不确定内容","Assortment"],["Mystery box","盲盒/神秘盒子；亚马逊禁止“内容不明”产品","Surprise set (需列出所有可能)"],["Random color","随机颜色；易导致“货不对板”投诉","Assorted colors"],["Crimea","克里米亚；制裁地区","(严禁出现)"],["Cuba","古巴；制裁国家-雪茄/朗姆酒相关","(严禁出现)"],["Iran","伊朗；制裁国家","(严禁出现)"],["Long staple cotton","长绒棉；易触发原产地溯源(证明非新疆棉)","Premium cotton / Pima cotton"],["North Korea","朝鲜；制裁国家","(严禁出现)"],["Persian","波斯；伊朗制裁相关-易触发审核","Oriental style / Traditional"],["Russia","俄罗斯；制裁相关-支付/物流受限","(严禁出现)"],["Turkestan","突厥斯坦；涉疆敏感词","(严禁出现)"],["Uyghur","维吾尔；涉疆敏感词","(严禁出现)"],["Xinjiang","新疆；涉疆法案(UFLPA)-直接扣货/下架","(严禁出现)"],["Amber","琥珀(婴儿用)；同上-磨牙项链高危词","Silicone"],["Anti-roll","防翻滚；暗示睡眠定位器-禁售","Support"],["Crib bumper","婴儿床围；美国《安全睡眠法案》禁售","Crib liner (需透气网眼)"],["Inclined sleeper","倾斜睡床；CPSC禁售(角度>10度)","Baby bouncer"],["Newborn pillow","新生儿枕头；易触发窒息风险审核","Head support"],["SIDS","婴儿猝死综合征；宣称防SIDS属于医疗器械违规","Safe sleep"],["Sleep positioner","睡眠定位器；FDA/CPSC禁售(窒息风险)","Baby lounger (需合规)"],["Teething necklace","磨牙项链；FDA警告产品(窒息/勒死风险)","Sensory chew toy (手持)"],["Adult","成人的；易触发成人用品标记","For men/women"],["Fetish","恋物；成人用品违规词；成人用品词-导致搜索屏蔽","Novelty"],["Nude","裸色/裸体；裸色；易被误判为色情(用Beige代替)；AI识别为裸体图片/色情-美妆慎用","Beige / Natural color；Beige / Natural / Neutral"],["Porn","色情；严重违规","(严禁使用)"],["Sexy","性感的；儿童产品严禁出现/成人用品受限","Alluring / Attractive"],["Bondage","束缚；成人用品词-导致搜索屏蔽","Restraint (仅限运动/医疗)"],["G-spot","G点；成人用品核心词-普通产品误用必死","Sensitive area"],["Lolita","洛丽塔；涉及儿童色情零容忍-直接封号","Gothic / Victorian style"],["Schoolgirl","女学生；若结合服装/各装-判定为成人用品","Student style / Uniform"],["Skin","皮肤/肤色；结合tight/fit易被误判成人","Complexion"],["Teen","青少年；结合内衣/泳衣词-判定为成人用品","Junior"],["Vibrator","振动器；按摩器误用此词会被划入成人区","Massager / Wand"],["Young","年轻/幼；结合内衣/泳衣词-判定为成人用品","Youthful / Fresh"],["Cannabis","大麻；平台禁售","Hemp"],["CBD","大麻二酚；平台禁售(即使合法)","Hemp oil (不含CBD)"],["Hemp","大麻(汉麻)；若宣称医疗/CBD功效则违规","Hemp seed oil"],["Kratom","卡痛叶；违禁品","Botanical specimen"],["Melatonin","褪黑素；部分国家(如UK/CA)禁售","Sleep support"],["Poppers","亚硝酸盐；违禁品(毒品)；吸入性兴奋剂-禁售","Leather cleaner (仍高危)；(严禁出现)"],["Steroid","类固醇；违禁品","Muscle supplement"],["Testosterone","睾酮；激素类违禁","Male support"],["Eskimo","爱斯基摩；部分语境不当(建议用Inuit)","Inuit / Arctic style"],["Gypsy","吉普赛；对罗姆人的冒犯性称呼","Boho / Bohemian"],["Nazi","纳粹；仇恨言论-直接封号","(严禁出现)"],["Negro","黑人(蔑称)；种族歧视-直接封号","(严禁出现)"],["Oriental","东方的；美国语境下对人有冒犯性(描述地毯除外)","Asian / Eastern"],["Redskins","红皮(印第安)；种族歧视词汇","Native style"],["Slave","奴隶；电子产品(Master/Slave)需改名","Primary / Secondary"],["Swastika","万字符；仇恨符号(除非佛教语境但极高危)","Geometric pattern"],["Cashmere","羊绒；需羊毛产品标签法(WPL)认证","Soft blend"],["Gold plated","镀金；需符合FTC珠宝指南","Gold tone"],["Hypoallergenic","低过敏性；需临床测试证明","Gentle on skin"],["Merino","美利奴羊毛；需真实成分证明","Wool blend"],["Silk","真丝；需真实成分证明","Satin (若是聚酯纤维)"],["Sterling silver","925银；需盖印925标记","Silver tone"],["Invasive","入侵物种；生态违规","Fast growing"],["Plants","植物；活体植物限制","Live decor"],["Seeds","种子；进口限制(需PPQ 587)","Garden starter"],["Catless","无三元催化；排放违规","(严禁出现)"],["Defeat device","失效装置；EPA严打核心词-直接封号","(严禁出现)"],["Delete kit","删除套件(尾气)；暗示篡改排放系统-直接封号","(严禁出现)"],["DPF","柴油颗粒过滤器(移除)；若涉及移除/屏蔽DPF-直接封号","Filter replacement"],["EGR delete","EGR删除(废气循环)；违反《清洁空气法》-罚款+封店","(严禁出现)"],["Emission delete","排放删除；排放违规","(严禁出现)"],["O2 sensor spacer","氧传感器垫片；用于欺骗排放检测-违禁品","Sensor adapter"],["Test pipe","测试管(直通管)；暗示移除三元催化器-违规","Exhaust pipe"],["Tuner","调谐器(刷ECU)；若暗示提升马力/绕过排放-高危","Diagnostic tool"],["biodegradable","可生物降解；需ASTM证书","Compostable (需BPI)"],["compostable","可堆肥；需BPI证书","Biodegradable"],["decomposable","可分解；需ASTM证书","Compostable"],["degradable","可降解；需ASTM证书","Compostable"],["eco friendly","环保；绿洗风险","Reusable"],["environment friendly","环境友好；环保；绿洗风险","Conscious"],["environmentally friendly","环境友好；环保；绿洗风险","Sustainable"],["green","绿色(环保)；绿色；模糊词","Eco-conscious"],["Healthy","健康；中性词","Wholesome"],["home compostable","家庭堆肥；家庭可堆肥；需证书","Compostable"],["imported from","进口自；产地法","Origin: [Country]"],["indian","印第安/印度；印度；易混淆","From India"],["Made in","制造于；产自；产地法","Origin: [Country]"],["marine degradable","海洋降解；海洋可降解；需证书","(严禁使用)"],["native american","印第安；美洲原住民；种族保护","Tribal style"],["natural","天然；需证据","Nature inspired"],["noncorrosive","无腐蚀性；化学品属性","Durable"],["tribes","部落；易混淆","Tribal style"],["Emulator","模拟器；若暗示玩任天堂游戏-侵权","Retro console"],["Fully loaded","全加载(破解)；暗示预装盗版软件","Pre-installed apps"],["IPTV","网络电视；若暗示含免费频道-判定盗版","Streaming player"],["Kodi","Kodi播放器；若预装插件-判定盗版盒子","Media center"],["Nintendo","任天堂；商标侵权(除非正版)","Compatible with Switch"],["PlayStation","索尼PS；商标侵权","Compatible with PS5"],["Eyelash growth","睫毛生长；暗示药物功效(生长)","Lash serum / Enhancer"],["Hydroquinone","对苯二酚；美白成分-FDA非处方药禁售","Brightening complex"],["Mercury","汞；美白违禁成分","(严禁出现)"],["Minoxidil","米诺地尔；生发药物-非OTC浓度禁售","Hair growth serum"],["Prostaglandin","前列腺素；睫毛增长液违禁成分-导致失明风险","Lash conditioning"],["Skin bleaching","皮肤漂白；高危宣称-种族/健康风险","Brightening / Evens tone"],["Stem cell","干细胞；生物制品违规宣称","Plant extract"],["Whitening","美白(部分语境)；易触发审核(特别是身体乳)","Brightening"],["100% natural","100%天然；100% 天然；需证据支持","Natural ingredients"],["100% quality guaranteed","100%质量保证；100% 质量保证；空洞承诺","Quality assured"],["added value","附加值；营销词","Great value"],["All Natural","全天然；需证据支持；需证据","Natural；Natural ingredients"],["approved","批准；已批准；暗示官方认证","Compliant"],["Arrive faster","到达更快；更快送达；物流对比","Fast delivery"],["Authentic","正品；防伪词","Genuine"],["award winning","获奖；屡获殊荣；需证明","Acclaimed"],["Beat gift ever","最好的礼物；绝对化词","Great gift"],["best deal","最佳交易；最佳优惠；价格绝对化","Great offer"],["Best price","最优价格；最优惠价格；价格绝对化","Great value"],["Best seller","畅销；畅销书/品；畅销产品；畅销书；滥用榜单词","Customer favorite；Best choice"],["Best selling","畅销；滥用榜单词","Popular choice"],["big sale","大促；大促销；标题禁用","(后台设置)"],["brand new","品牌全新；全新；状态词","New"],["Buy 2 Get 1 Free","买二送一；促销词","(后台设置)"],["buy now","立即购买；行动号召违规","Order today"],["buy with confidence","放心购买；营销词","Shop with ease"],["certified","认证；已认证；需上传证书","Verified"],["Chrismas sale","圣诞特卖；标题禁用","Holiday deal"],["close-out","清仓；标题禁用","Clearance"],["Discounted price","折后价；折扣价；价格绝对化","Value price"],["don't miss out","别错过；不要错过；紧迫感违规","Limited stock"],["fall sale","秋季特卖；秋季促销；标题禁用","(后台设置)"],["FedEx","联邦快递；FedEx；物流商名称","(严禁使用)"],["flawless","无瑕；完美无瑕；绝对化词","Excellent"],["free gift","免费礼物；免费赠品；诱导留评","Product insert"],["free shipping","包邮；免费送货；平台政策","Ready to ship"],["Free shipping Guaranteed","保证包邮；保证免费送货；物流承诺","Fast shipping"],["Free worldwide shipping","全球包邮；全球免费送货；物流承诺","Global shipping"],["gift idea","礼物灵感；礼物创意；填充词","Present"],["Great as","极好作为；非常适合；填充词","Ideal as"],["Great for","极好用于；非常适合；填充词","Suitable for"],["Great price","好价格；优惠的价格；价格绝对化","Value"],["guarantee","保证；售后冲突","Promise"],["guaranteed","保证；售后冲突","Assured"],["Hassle free","无忧；营销词","Easy"],["highest rated","最高评价；评分最高；虚假宣传","Highly recommended"],["hot item","热卖品；热门商品；标题禁用","Trending"],["Hot sale","热卖；标题禁用","Trending"],["huge sale","大促；大促销；标题禁用","(后台设置)"],["Lasting quality","持久质量；持久品质；空洞承诺","Durable"],["Limited edition","限量版；营销词","Special edition"],["limited time offer","限时优惠；紧迫感违规","(后台设置)"],["mail rebate","邮件返利；邮寄返利；站外返现","(严禁使用)"],["make excellent","制造优秀；非常棒；填充词","Creates great"],["makes awesome","制造很棒；非常棒；填充词","Creates"],["makes great","制造很好；非常棒；填充词","Creates"],["makes perfect","制造完美；完美；填充词","Creates"],["makes spectacular","制造壮观；非常棒；填充词","Creates"],["makes the best","制造最好；最好的；填充词","Creates"],["makes wonderful","制造美妙；非常棒；填充词","Creates"],["massive sale","大规模促销；大促销；标题禁用","(后台设置)"],["Money back","退款；退款保证；售后冲突","Resolution"],["money back guarantee","退款保证；售后冲突","Satisfaction promise"],["New arrival","新品；新品到货；时效性词","Latest"],["New colors available","新色可选；新颜色可用；变体词","More colors"],["newest version","最新版本；时效性词","Latest model"],["now together","现在一起；营销词","Combined"],["Offer of the day","当日优惠；标题禁用","(后台设置)"],["On sale","特价；促销；标题禁用","(后台设置)"],["over- stock","库存积压；库存过剩；标题禁用","Clearance"],["patented","专利；需专利号","Patented design"],["peal","剥落(可能是peel拼写错误)；剥落；中性词","Peel"],["perfect","完美；绝对化词","Great"],["Perfect fit","完美贴合；完美契合；易退货争议","Great fit"],["Perfect for","完美用于；非常适合；填充词","Designed for"],["Perfect gift","完美礼物；完美的礼物；填充词","Great gift"],["platinum","白金；铂金；材质或等级","Premium"],["plus free","加免费；外加免费赠品；赠品违规","Includes"],["Popular best","最受欢迎；人气最佳；滥用榜单词","Trending"],["Professional quality","专业质量；专业品质；空洞承诺","Pro grade"],["proven","经证明；经证实；需证据","Tested"],["quality","质量；中性词","Quality"],["Ready to ship","准备发货；现货供应；物流词","In stock"],["recommended by","推荐由；推荐；需证明","Endorsed by"],["Retail box","零售盒；零售包装盒；包装词","Gift box"],["Satisfaction","满意；满意度；售后冲突","Happiness"],["Save $","省钱；节省美元；价格诱导","Value"],["Save cash","省钱；价格诱导","Value"],["Save money","省钱；价格诱导","Value"],["seen on tv","电视同款；电视广告产品；在电视上看到；侵权风险","Popular style"],["Ships faster","发货更快；物流对比","Fast shipping"],["shop with confidence","放心购物；营销词","Shop securely"],["Special offer","特惠；特别优惠；促销词","(后台设置)"],["Special promo","特惠；特别促销；促销词","(后台设置)"],["spring sale","春季特卖；春季促销；标题禁用","(后台设置)"],["summer sale","夏季特卖；夏季促销；标题禁用","(后台设置)"],["super sale","超级特卖；超级促销；标题禁用","(后台设置)"],["supplies won't last","库存不多；供应有限；紧迫感违规","High demand"],["tested","经测试；已测试；需证据","Verified"],["Top notch","顶尖；一流；绝对化词","Premium"],["top quality","顶级质量；顶级品质；空洞承诺","High quality"],["top rated","顶级评价；评价最高；虚假宣传","Highly rated"],["Top seller","畅销品；最佳销售员；滥用榜单词","Customer favorite"],["top selling","热销；畅销产品；滥用榜单词","Popular"],["unbeatable price","无敌价格；无与伦比的价格；价格绝对化","Competitive price"],["UPS","联合包裹；UPS；物流商名称","(严禁使用)"],["Used","二手；状态词","Pre-owned"],["validated","验证；已验证；需证据","Checked"],["wholesale price","批发价；价格绝对化","Bulk price"],["winter sale","冬季特卖；冬季促销；标题禁用","(后台设置)"],["Within hours","几小时内；时效承诺","Fast"],["worlds best","世界最好；世界上最好的；违反广告法","Premium"],["Ephedra","麻黄；生物碱-禁售","Herbal blend"],["HCG","人绒毛膜促性腺激素；减肥激素-禁售","(严禁出现)"],["NAC","乙酰半胱氨酸；曾被禁售-现需严格审核","N-Acetyl Cysteine"],["NMN","β-烟酰胺单核苷酸；2024年FDA裁定为药物-亚马逊禁售","NAD+ precursor (需合规)"],["Phenibut","芬尼布特；未批准药物成分-禁售","Relaxation blend"],["SARMs","选择性雄激素受体；类固醇替代品-违禁","Muscle support"],["Yohimbe","育亨宾；高风险成分-易触发审核","Bark extract"],["5-star","5星评论；五星；明确诱导","happy with the product"],["adjust","调整；引导调整","fix"],["advice","建议；中性词需谨慎","tips"],["alter","更改；引导更改","rectify"],["Are you happy with your purchase?","您对购买满意吗?；您对您的购买满意吗？；情绪引导","How is the item?"],["better","更好；引导改好评","improved"],["bonus","奖金；暗示福利交换","(严禁使用)"],["change","更改；引导更改评论","make it right"],["change your experience","改变您的经历；改变您的体验；评论情绪操控","resolve the issue"],["comment","评论；留言；评论主词","thoughts"],["compensation","赔偿；补偿；高触发补偿用语","solution"],["Could you kindly reconsider","请您重新考虑；您能否重新考虑一下……；引导改评","(严禁使用)"],["delete","删除；引导删除差评","resolve the issue"],["Disappointed? Let us fix that","失望吗?让我们解决；失望？让我们来解决这个问题。；修复情绪式诱导","Any issues? Contact us"],["edit","编辑；引导编辑","(无)"],["email","电子邮件；绕平台通讯","Amazon Messaging"],["experience","体验；经验；中性词需谨慎","usage"],["feedback","反馈；高频监控词","user experience / thoughts"],["five star","五星；明确诱导","happy with the product"],["gift","礼品；礼物；赠品换反馈","product insert (仅限包装清单)"],["Help others by sharing your experience","分享体验帮助他人；分享您的经验，帮助他人；模糊式诱导","Share your story"],["Hope you can give us another chance","再给我们一次机会；希望您能再给我们一次机会。；情绪施压","allow us to support you"],["how was your shopping experience","购物体验如何；您的购物体验如何？；反馈引导","How is the product?"],["If you are satisfied","如果您满意；如果您满意……；条件式引导句式","How is your product?"],["If you can impress us","如果您能打动我们；利益交换暗示","(严禁使用)"],["If you change... we will...","如果您修改...我们将...；如果您更改……，我们将……；高风险挂钩结构","(严禁使用)"],["In exchange we can offer a compensation","作为交换提供补偿；作为回报，我们可以提供补偿。；严重违规利益交换","We can offer a refund (无条件)"],["incentive","激励；含义模糊诱导词","(严禁使用)"],["It would mean a lot if you could update","如果您能更新将意义重大；如果您能更新……，我们将不胜感激。；情感绑架引导更新","(严禁使用)"],["Let us make up for this","让我们弥补；让我们弥补这一切。；评论换取弥补","Let us resolve this"],["modify","修改；引导操作评论","(无 - 仅解决问题)"],["negative","消极；负面的；干预差评","unhappy experience"],["opinion","意见；主观评论要求","feedback"],["partial refund","部分退款；变相补偿","resolution"],["PayPal","贝宝；PayPal；第三方支付引流","(严禁使用)"],["Please consider revising","请考虑修改；请考虑修改……；直接违规请求","(严禁使用)"],["positive","积极；正面的；诱导好评","satisfied"],["rating","评分；引导星级","satisfaction level"],["reach us at gmail","通过Gmail联系；系统检测变形邮箱","Contact us on Amazon"],["reconsider","重新考虑；施压买家","give us a chance to fix"],["refund","退款；利益诱导","resolution / warranty"],["reimbursement","补偿；报销；系统判断非平台退款","support"],["review","评论；核心触发词-极易被判定为索评","share your experience"],["revising","修订；引导修订","correct the issue"],["reward","奖励；暗示福利交换","(严禁使用)"],["scan the QR code","扫描二维码；引导脱平台","(仅用于电子说明书)"],["score","评分；分数；变相打分","level of satisfaction"],["share","分享；引导留评","tell us"],["suggest","建议；中性词需谨慎","recommend"],["Telegram","电报；Telegram；外部私信引导","(严禁使用)"],["testimonial","推荐；推荐信；评价性质","story / journey"],["update","更新；引导操作评论","(无 - 仅解决问题)"],["visit our website","访问网站；访问我们的网站；外部引导","(严禁使用)"],["We care deeply about your feedback","非常重视反馈；我们非常重视您的反馈。；高情绪价值诱导","We value your voice"],["We hope we didn't let you down","希望没让您失望；我们希望没有让您失望。；打情感牌","We hope you enjoy it"],["We hope we've earned your satisfaction","希望赢得您的满意；我们希望我们赢得了您的满意。；诱导性满意词","We hope you like it"],["We strive for 100% satisfaction","力求100%满意；我们力求 100% 的满意度。；承诺满意引导","Quality assured"],["We want to make you satisfied","我们希望让您满意；我们希望让您满意。；诱导好评","We aim for quality"],["We'd appreciate your updated thoughts","感谢您的最新想法；我们期待您更新后的想法。；变相请求好评","We appreciate your support"],["We'll do whatever it takes to make this right","不惜一切代价纠正；我们将竭尽全力解决这个问题。；过度承诺风险","We are here to help"],["We'll fix it our way","用自己的方式解决；我们会以我们的方式解决问题。；非平台途径补偿","fix it for you"],["We'll make it worth your while","会让您不虚此行；我们会让您觉得物有所值。；变相诱导","(严禁使用)"],["WeChat","微信；国内社媒绕开","(严禁使用)"],["WhatsApp","WhatsApp；绕平台联系","(严禁使用)"],["Your satisfaction helps our small business","满意有助于小生意；您的满意对我们的小企业至关重要。；博同情心理","Support our brand"],["Your satisfaction is our top priority","您的满意是首要任务；您的满意是我们的首要任务。；服务挂钩评价","Quality is our priority"],["Assault","突击/攻击；暴力词汇","Combat style"],["Automatic knife","自动刀；违禁品","Folding knife"],["Brass knuckles","指虎；违禁品(武器)","Paperweight (仍高危)"],["Hidden camera","隐藏相机；隐藏摄像头；违禁品；隐私侵犯设备-禁售","Nanny cam；Security camera"],["Lock pick","开锁工具；违禁品(盗窃工具)","Locksmith tool (需资质)"],["Pepper spray","胡椒喷雾；受限商品(部分州禁运)","Safety spray"],["Secret camera","秘密相机；违禁品","Compact camera"],["Silencer","消音器；违禁品(武器配件)","Noise reduction"],["Spy camera","间谍相机；违禁品；隐蔽监控","Mini camera / Security camera"],["Stun gun","电击枪；违禁品","Self defense tool"],["Switchblade","弹簧刀；违禁品(管制刀具)","Pocket knife (需审核)"],["Tactical","战术的；易误判为攻击性武器","Outdoor / Heavy duty"],["100% Quality","100%品质保证；100%质量",""],["Air treatment units","空气处理装置",""],["Allah","真主",""],["amazing","惊人的",""],["Battery","电池",""],["best","最好的",""],["cheap","便宜的",""],["cheapest","最便宜的",""],["Christian jewelry","基督教珠宝",""],["Cigarette","香烟",""],["Coca Leaves","古柯叶",""],["cocaine","可卡因",""],["Cross necklace","十字架项链",""],["Dargon One","Dargon One",""],["DestroyFungal/Fungus","消灭真菌",""],["Ear Candles","耳烛",""],["effective","有效的",""],["electronic muscle stimulator","电子肌肉刺激器",""],["etc.","等等",""],["explosive","爆炸性",""],["fastest","最快的",""],["filter","过滤器",""],["Flammable","易燃",""],["Gear One","Gear One",""],["good deal","划算的交易",""],["Ground vibrators","地面振动器",""],["Herb","草药",""],["Heroin","海洛因",""],["least","最少",""],["LED","LED",""],["marijuana","大麻",""],["Medical equipment","医疗设备",""],["Methamphetamine","甲基苯丙胺",""],["Morphia","吗啡",""],["morphine","吗啡",""],["most","最多",""],["Mouse traps that contain bait","含诱饵的捕鼠器",""],["Native American Indian or tribes","美洲原住民印第安人或部落",""],["Opium","鸦片",""],["Pinzon Synthol Synthrol","Pinzon Synthol Synthrol",""],["Pool ionizers","泳池离子发生器",""],["popular","流行的",""],["Pure hemp","纯大麻",""],["SEX","性",""],["skincare","护肤品",""],["slavery gets shit done","奴隶制能办成事",""],["SM","SM",""],["Sound generators","声音发生器",""],["Swethol Posing Oil","Swethol 健美油",""],["Syphilis","梅毒",""],["Tobacco","烟草",""],["trending","热门",""],["Trendy Mats","时尚地垫",""],["tricht","滴虫",""],["Ultraviolet (UV) light units","紫外线 (UV)照明设备",""],["vogue","时尚",""],["Warranty","保修",""],["Water treatment unitsand filter units","水处理装置和过滤装置",""],["Weed","杂草",""]];
+    const SENSITIVE_DEFAULT = SENSITIVE_DEFAULT_RAW.map(([term, note, replacement]) => ({ term, note, replacement, enabled: true }));
+    let sensitiveWords = [];
+    let sensitiveDocs = [];
+    let sensitiveHits = [];
+    let sensitiveTimer = null;
+    let sensitiveToastTimer = null;
+    let sensitiveEditId = null;
+
+    const sensitive$ = id => document.getElementById(id);
+
+    function sensitiveToast(message) {
+        let toast = sensitive$('sensitiveToast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'sensitiveToast';
+            toast.className = 'sensitive-toast';
+            document.body.appendChild(toast);
+        }
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(sensitiveToastTimer);
+        sensitiveToastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function sensitiveLoad() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(SENSITIVE_STORAGE_KEY) || 'null');
+            sensitiveWords = Array.isArray(saved) ? saved.map((item, index) => ({
+                id: item.id || 'w' + index, term: String(item.term ?? ''), note: String(item.note ?? ''),
+                replacement: String(item.replacement ?? ''), category: String(item.category ?? ''), enabled: item.enabled !== false
+            })) : SENSITIVE_DEFAULT.map((item, index) => ({ ...item, id: 'd' + index }));
+        } catch { sensitiveWords = SENSITIVE_DEFAULT.map((item, index) => ({ ...item, id: 'd' + index })); }
+        try {
+            const options = JSON.parse(localStorage.getItem(SENSITIVE_OPTION_KEY) || '{}');
+            if (typeof options.auto === 'boolean') sensitive$('sensitiveAuto').checked = options.auto;
+            if (typeof options.ignoreCase === 'boolean') sensitive$('sensitiveIgnoreCase').checked = options.ignoreCase;
+            if (typeof options.wholeWord === 'boolean') sensitive$('sensitiveWholeWord').checked = options.wholeWord;
+            if (options.mask) sensitive$('sensitiveMask').value = options.mask;
+        } catch {}
+    }
+
+    function sensitiveSaveWords() {
+        try { localStorage.setItem(SENSITIVE_STORAGE_KEY, JSON.stringify(sensitiveWords)); } catch {}
+    }
+
+    function sensitiveSaveOptions() {
+        try {
+            localStorage.setItem(SENSITIVE_OPTION_KEY, JSON.stringify({
+                auto: sensitive$('sensitiveAuto').checked,
+                ignoreCase: sensitive$('sensitiveIgnoreCase').checked,
+                wholeWord: sensitive$('sensitiveWholeWord').checked,
+                mask: sensitive$('sensitiveMask').value
+            }));
+        } catch {}
+    }
+
+    function sensitiveRefreshCategories() {
+        const select = sensitive$('sensitiveCategory');
+        const current = select.value;
+        const categories = [...new Set(sensitiveWords.map(word => SensitiveCore.inferCategory(word)))].sort((a, b) => a.localeCompare(b, 'zh-CN'));
+        select.innerHTML = '<option value="">全部分类</option>' + categories.map(name => '<option value="' + SensitiveCore.escapeHtml(name) + '">' + SensitiveCore.escapeHtml(name) + '</option>').join('');
+        select.value = categories.includes(current) ? current : '';
+    }
+
+    window.sensitiveRenderList = function () {
+        const keyword = SensitiveCore.normalize(sensitive$('sensitiveSearch').value);
+        const category = sensitive$('sensitiveCategory').value;
+        const risk = sensitive$('sensitiveRisk').value;
+        const filtered = sensitiveWords.filter(word => {
+            const haystack = SensitiveCore.normalize(word.term + ' ' + word.note + ' ' + word.replacement + ' ' + SensitiveCore.inferCategory(word));
+            if (keyword && !haystack.includes(keyword)) return false;
+            if (category && SensitiveCore.inferCategory(word) !== category) return false;
+            if (risk && SensitiveCore.inferRisk(word) !== risk) return false;
+            return true;
+        });
+        const list = sensitive$('sensitiveWordList');
+        if (!filtered.length) {
+            list.innerHTML = '<div class="sensitive-empty">没有匹配的词条</div>';
+        } else {
+            list.innerHTML = filtered.map(word => {
+                const id = SensitiveCore.escapeHtml(word.id);
+                const risk = SensitiveCore.inferRisk(word);
+                const label = risk === 'high' ? '高危' : risk === 'mid' ? '中危' : '低危';
+                const checked = word.enabled !== false ? ' checked' : '';
+                if (sensitiveEditId === word.id) {
+                    return '<div class="sensitive-word"><span></span><div class="sensitive-edit">' +
+                        '<input data-edit="term" value="' + SensitiveCore.escapeHtml(word.term) + '" placeholder="词条">' +
+                        '<input data-edit="note" value="' + SensitiveCore.escapeHtml(word.note) + '" placeholder="说明">' +
+                        '<input data-edit="replacement" value="' + SensitiveCore.escapeHtml(word.replacement) + '" placeholder="建议替换">' +
+                        '</div><div class="sensitive-word-actions"><button class="sensitive-mini" type="button" onclick="sensitiveSaveEdit(\'' + id + '\')">保存</button><button class="sensitive-mini" type="button" onclick="sensitiveCancelEdit()">取消</button></div></div>';
+                }
+                return '<div class="sensitive-word">' +
+                    '<input type="checkbox" data-select="' + id + '"' + checked + ' onchange="sensitiveToggleOne(\'' + id + '\', this.checked)">' +
+                    '<div class="sensitive-word-main"><div class="sensitive-word-term">' + SensitiveCore.escapeHtml(word.term) + '<span class="sensitive-tag ' + risk + '">' + label + '</span><span class="sensitive-tag">' + SensitiveCore.escapeHtml(SensitiveCore.inferCategory(word)) + '</span></div>' +
+                    (word.note ? '<div class="sensitive-word-note">' + SensitiveCore.escapeHtml(word.note) + '</div>' : '') + '</div>' +
+                    '<div class="sensitive-word-actions"><button class="sensitive-mini" type="button" onclick="sensitiveStartEdit(\'' + id + '\')">编辑</button><button class="sensitive-mini del" type="button" onclick="sensitiveDeleteOne(\'' + id + '\')">删除</button></div></div>';
+            }).join('');
+        }
+        sensitive$('sensitiveLibCount').textContent = '词库共 ' + sensitiveWords.length + ' 条 · 当前显示 ' + filtered.length + ' 条';
+        sensitiveUpdateSelected();
+    };
+
+    function sensitiveSelectedIds() {
+        return [...document.querySelectorAll('#sensitiveWordList input[data-select]:checked')].map(input => input.dataset.select);
+    }
+
+    window.sensitiveUpdateSelected = function () {
+        const enabled = sensitiveWords.filter(word => word.enabled !== false).length;
+        sensitive$('sensitiveSelectedCount').textContent = '已启用 ' + enabled + ' / ' + sensitiveWords.length + ' 条';
+        const all = sensitive$('sensitiveSelectAll');
+        const boxes = [...document.querySelectorAll('#sensitiveWordList input[data-select]')];
+        all.checked = boxes.length > 0 && boxes.every(box => box.checked);
+        all.indeterminate = !all.checked && boxes.some(box => box.checked);
+    };
+
+    window.sensitiveToggleOne = function (id, checked) {
+        const word = sensitiveWords.find(item => item.id === id);
+        if (!word) return;
+        word.enabled = checked;
+        sensitiveSaveWords();
+        sensitiveUpdateSelected();
+        sensitiveScheduleDetect();
+    };
+
+    window.sensitiveToggleAll = function (checked) {
+        sensitiveWords.forEach(word => { word.enabled = checked; });
+        document.querySelectorAll('#sensitiveWordList input[data-select]').forEach(box => { box.checked = checked; });
+        sensitiveSaveWords();
+        sensitiveUpdateSelected();
+        sensitiveScheduleDetect();
+    };
+
+    window.sensitiveSetSelectedEnabled = function (enabled) {
+        const ids = new Set(sensitiveSelectedIds());
+        if (!ids.size) return sensitiveToast(enabled ? '请先勾选词条' : '请先勾选词条');
+        let changed = 0;
+        sensitiveWords.forEach(word => {
+            if (ids.has(word.id) && word.enabled !== enabled) { word.enabled = enabled; changed += 1; }
+        });
+        sensitiveSaveWords();
+        sensitiveRenderList();
+        sensitiveScheduleDetect();
+        sensitiveToast((enabled ? '已启用 ' : '已停用 ') + changed + ' 条');
+    };
+
+    window.sensitiveEnableSelected = function () { sensitiveSetSelectedEnabled(true); };
+    window.sensitiveDisableSelected = function () { sensitiveSetSelectedEnabled(false); };
+
+    window.sensitiveDeleteOne = function (id) {
+        sensitiveWords = sensitiveWords.filter(word => word.id !== id);
+        sensitiveSaveWords();
+        sensitiveRefreshCategories();
+        sensitiveRenderList();
+        sensitiveScheduleDetect();
+    };
+
+    window.sensitiveStartEdit = function (id) {
+        sensitiveEditId = id;
+        sensitiveRenderList();
+    };
+
+    window.sensitiveCancelEdit = function () { sensitiveEditId = null; sensitiveRenderList(); };
+
+    window.sensitiveSaveEdit = function (id) {
+        const row = document.querySelector('#sensitiveWordList .sensitive-word:has(input[data-edit])');
+        if (!row) return;
+        const word = sensitiveWords.find(item => item.id === id);
+        if (!word) return;
+        row.querySelectorAll('input[data-edit]').forEach(input => { word[input.dataset.edit] = input.value.trim(); });
+        if (!word.term) return sensitiveToast('词条不能为空');
+        sensitiveEditId = null;
+        sensitiveSaveWords();
+        sensitiveRefreshCategories();
+        sensitiveRenderList();
+        sensitiveScheduleDetect();
+    };
+
+    window.sensitiveAddWords = function () {
+        const termInput = sensitive$('sensitiveNewTerm');
+        const note = sensitive$('sensitiveNewNote').value.trim();
+        const replacement = sensitive$('sensitiveNewReplacement').value.trim();
+        const terms = termInput.value.split(/\r?\n/).map(item => SensitiveCore.splitCsvLine(item)[0]).filter(Boolean);
+        if (!terms.length) return sensitiveToast('请输入敏感词');
+        terms.forEach(term => sensitiveWords.push({ id: 'u' + Date.now() + Math.random().toString(36).slice(2, 7), term, note, replacement, enabled: true }));
+        termInput.value = '';
+        sensitive$('sensitiveNewNote').value = '';
+        sensitive$('sensitiveNewReplacement').value = '';
+        sensitiveSaveWords();
+        sensitiveRefreshCategories();
+        sensitiveRenderList();
+        sensitiveScheduleDetect();
+        sensitiveToast('已添加 ' + terms.length + ' 条');
+    };
+
+    window.sensitiveAddBulk = function () {
+        const input = sensitive$('sensitiveBulkTerms');
+        const rows = input.value.split(/\r?\n/).map(line => SensitiveCore.splitCsvLine(line));
+        const added = [];
+        rows.forEach(row => {
+            const term = String(row[0] || '').trim();
+            if (!term) return;
+            added.push({
+                id: 'b' + Date.now() + Math.random().toString(36).slice(2, 7),
+                term, note: String(row[1] || '').trim(), replacement: String(row[2] || '').trim(), enabled: true
+            });
+        });
+        if (!added.length) return sensitiveToast('请粘贴敏感词，每行一个');
+        sensitiveWords = sensitiveWords.concat(added);
+        input.value = '';
+        sensitiveSaveWords();
+        sensitiveRefreshCategories();
+        sensitiveRenderList();
+        sensitiveScheduleDetect();
+        sensitiveToast('批量添加 ' + added.length + ' 条');
+    };
+
+    window.sensitiveResetLibrary = function () {
+        if (!window.confirm('恢复为内置 636 条词库？当前自定义词条与修改会被覆盖。')) return;
+        sensitiveWords = SENSITIVE_DEFAULT.map((item, index) => ({ ...item, id: 'd' + index }));
+        sensitiveSaveWords();
+        sensitiveRefreshCategories();
+        sensitiveRenderList();
+        sensitiveScheduleDetect();
+        sensitiveToast('已恢复默认词库');
+    };
+
+    function sensitiveDownload(name, content, type) {
+        const blob = new Blob(['\ufeff' + content], { type: type || 'text/plain;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = name;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    }
+
+    window.sensitiveExportLibrary = function () {
+        const lines = sensitiveWords.filter(word => word.term).map(word => [word.term, word.note, word.replacement].map(value => '"' + String(value).replace(/"/g, '""') + '"').join(','));
+        sensitiveDownload('LT-TOOL-敏感词库-' + new Date().toISOString().slice(0, 10) + '.csv', ['词,说明,替换', ...lines].join('\r\n'), 'text/csv;charset=utf-8;');
+        sensitiveToast('词库已导出');
+    };
+
+    async function unzipXlsx(buffer) {
+        const bytes = new Uint8Array(buffer);
+        const view = new DataView(buffer);
+        let eocd = -1;
+        for (let offset = bytes.length - 22; offset >= Math.max(0, bytes.length - 66000); offset -= 1) {
+            if (view.getUint32(offset, true) === 0x06054b50) { eocd = offset; break; }
+        }
+        if (eocd < 0) throw new Error('文件不是有效的 XLSX');
+        const count = view.getUint16(eocd + 10, true);
+        let pointer = view.getUint32(eocd + 16, true);
+        const entries = new Map();
+        for (let index = 0; index < count; index += 1) {
+            if (view.getUint32(pointer, true) !== 0x02014b50) break;
+            const method = view.getUint16(pointer + 10, true);
+            const size = view.getUint32(pointer + 20, true);
+            const nameLength = view.getUint16(pointer + 28, true);
+            const extraLength = view.getUint16(pointer + 30, true);
+            const commentLength = view.getUint16(pointer + 32, true);
+            const local = view.getUint32(pointer + 42, true);
+            const name = new TextDecoder().decode(bytes.subarray(pointer + 46, pointer + 46 + nameLength));
+            entries.set(name, { method, size, local });
+            pointer += 46 + nameLength + extraLength + commentLength;
+        }
+        function adler32(bytes) {
+            let a = 1;
+            let b = 0;
+            for (const byte of bytes) {
+                a = (a + byte) % 65521;
+                b = (b + a) % 65521;
+            }
+            return (b << 16) | a;
+        }
+
+        async function inflate(raw, method) {
+            if (method === 0) return raw;
+            if (typeof DecompressionStream === 'undefined') throw new Error('当前浏览器不支持直接解析 XLSX，请另存为 CSV');
+            let stream;
+            try {
+                stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+            } catch {
+                const checksum = adler32(raw);
+                const wrapped = new Uint8Array(raw.length + 6);
+                wrapped.set([0x78, 0x01], 0);
+                wrapped.set(raw, 2);
+                wrapped.set([(checksum >>> 24) & 255, (checksum >>> 16) & 255, (checksum >>> 8) & 255, checksum & 255], raw.length + 2);
+                stream = new Blob([wrapped]).stream().pipeThrough(new DecompressionStream('deflate'));
+            }
+            return new Uint8Array(await new Response(stream).arrayBuffer());
+        }
+        return async function read(name) {
+            const entry = entries.get(name);
+            if (!entry) return '';
+            const nameLength = view.getUint16(entry.local + 26, true);
+            const extraLength = view.getUint16(entry.local + 28, true);
+            const start = entry.local + 30 + nameLength + extraLength;
+            const data = await inflate(bytes.subarray(start, start + entry.size), entry.method);
+            return new TextDecoder().decode(data);
+        };
+    }
+
+    async function readXlsx(file) {
+        const read = await unzipXlsx(await file.arrayBuffer());
+        const parser = new DOMParser();
+        const shared = [];
+        const sharedXml = await read('xl/sharedStrings.xml');
+        if (sharedXml) {
+            const doc = parser.parseFromString(sharedXml, 'application/xml');
+            doc.querySelectorAll('si').forEach(si => {
+                shared.push([...si.querySelectorAll('t')].map(node => node.textContent).join(''));
+            });
+        }
+        const relsXml = await read('xl/_rels/workbook.xml.rels');
+        const rels = new Map();
+        if (relsXml) {
+            const doc = parser.parseFromString(relsXml, 'application/xml');
+            doc.querySelectorAll('Relationship').forEach(rel => rels.set(rel.getAttribute('Id'), rel.getAttribute('Target')));
+        }
+        const bookXml = await read('xl/workbook.xml');
+        const sheets = [];
+        if (bookXml) {
+            const doc = parser.parseFromString(bookXml, 'application/xml');
+            doc.querySelectorAll('sheet').forEach(sheet => {
+                const target = rels.get(sheet.getAttribute('r:id')) || '';
+                const path = target.startsWith('xl/') ? target.replace(/^\//, '') : 'xl/' + target.replace(/^\//, '');
+                sheets.push({ name: sheet.getAttribute('name') || '工作表', path: path.replace(/xl\/xl\//, 'xl/') });
+            });
+        }
+        if (!sheets.length) {
+            for (const name of (await read('xl/workbook.xml')).match(/sheet[^>]*name="[^"]+"/g) || []) sheets.push({ name: '工作表', path: 'xl/worksheets/sheet1.xml' });
+        }
+        const result = [];
+        for (const sheet of sheets) {
+            const xml = await read(sheet.path);
+            if (!xml) continue;
+            const doc = parser.parseFromString(xml, 'application/xml');
+            doc.querySelectorAll('row').forEach(row => {
+                row.querySelectorAll('c').forEach(cell => {
+                    const ref = cell.getAttribute('r') || '';
+                    const type = cell.getAttribute('t');
+                    let value = '';
+                    if (type === 'inlineStr') value = [...cell.querySelectorAll('t')].map(node => node.textContent).join('');
+                    else {
+                        const node = cell.querySelector('v');
+                        const raw = node ? node.textContent : '';
+                        value = type === 's' ? (shared[Number(raw)] || '') : raw;
+                    }
+                    if (String(value).trim()) result.push({ label: sheet.name + '!' + ref, text: String(value) });
+                });
+            });
+        }
+        return result;
+    }
+
+    async function sensitiveReadFile(file, mode) {
+        if (/\.xlsx$/i.test(file.name)) {
+            const cells = await readXlsx(file);
+            if (!cells.length) throw new Error('未在 Excel 中读取到文本');
+            return cells;
+        }
+        if (/\.xls$/i.test(file.name)) throw new Error('旧版 .xls 暂不支持，请先另存为 .xlsx 或 .csv');
+        const text = await file.text();
+        if (!text.trim()) throw new Error('文件内容为空');
+        return [{ label: file.name, text }];
+    }
+
+    window.sensitiveSetMode = function (mode) {
+        document.querySelectorAll('.sensitive-mode button').forEach(button => button.classList.toggle('active', button.dataset.mode === mode));
+        sensitive$('sensitiveTextPane').hidden = mode !== 'text';
+        sensitive$('sensitiveFilePane').hidden = mode !== 'file';
+        if (mode === 'file') sensitiveDetect();
+    };
+
+    window.sensitiveImportClick = function () { sensitive$('sensitiveLibraryImport').click(); };
+
+    async function sensitiveImportWords(file) {
+        let rows = [];
+        if (/\.xlsx$/i.test(file.name)) {
+            const cells = await readXlsx(file);
+            const grouped = new Map();
+            cells.forEach(cell => {
+                const [sheet, ref] = cell.label.split('!');
+                const letters = String(ref || '').replace(/[0-9]/g, '');
+                if (!grouped.has(sheet)) grouped.set(sheet, new Map());
+                const map = grouped.get(sheet);
+                const row = String(ref || '').replace(/[A-Z]/g, '');
+                if (!map.has(row)) map.set(row, new Map());
+                map.get(row).set(letters, cell.text);
+            });
+            for (const map of grouped.values()) {
+                for (const row of map.values()) {
+                    const values = [...row.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(entry => entry[1]);
+                    rows.push(values);
+                }
+            }
+        } else {
+            const text = await file.text();
+            rows = text.split(/\r?\n/).map(line => SensitiveCore.splitCsvLine(line));
+        }
+        const skipped = /^(词|敏感词|违禁词|关键词|term|word)$/i;
+        const added = [];
+        for (const row of rows) {
+            const term = String(row[0] || '').trim();
+            if (!term || skipped.test(term)) continue;
+            added.push({ id: 'i' + Date.now() + Math.random().toString(36).slice(2, 7), term, note: String(row[1] || '').trim(), replacement: String(row[2] || '').trim(), enabled: true });
+        }
+        if (!added.length) throw new Error('未识别到可导入的词条');
+        const existing = new Set(sensitiveWords.map(word => SensitiveCore.normalize(word.term)));
+        const fresh = added.filter(word => !existing.has(SensitiveCore.normalize(word.term)));
+        sensitiveWords = sensitiveWords.concat(fresh);
+        sensitiveSaveWords();
+        sensitiveRefreshCategories();
+        sensitiveRenderList();
+        sensitiveScheduleDetect();
+        sensitiveToast('追加 ' + fresh.length + ' 条' + (added.length - fresh.length ? '，重复 ' + (added.length - fresh.length) + ' 条未改动' : '') + '；现有词条未删除');
+    }
+
+    function sensitiveCurrentOptions() {
+        return {
+            ignoreCase: sensitive$('sensitiveIgnoreCase').checked,
+            wholeWord: sensitive$('sensitiveWholeWord').checked
+        };
+    }
+
+    function sensitiveCollectDocs() {
+        const mode = document.querySelector('.sensitive-mode button.active')?.dataset.mode || 'text';
+        if (mode === 'file') return sensitiveDocs;
+        const text = sensitive$('sensitiveInput').value;
+        return text ? [{ label: '文本输入', text }] : [];
+    }
+
+    window.sensitiveDetect = function () {
+        clearTimeout(sensitiveTimer);
+        const docs = sensitiveCollectDocs();
+        const totalChars = docs.reduce((sum, doc) => sum + doc.text.length, 0);
+        sensitiveHits = SensitiveCore.findMatches(docs, sensitiveWords, sensitiveCurrentOptions());
+        const terms = new Set(sensitiveHits.map(hit => SensitiveCore.normalize(hit.term)));
+        const risk = sensitiveHits.some(hit => hit.risk === 'high') ? 'high' : sensitiveHits.some(hit => hit.risk === 'mid') ? 'mid' : sensitiveHits.length ? 'low' : 'none';
+        const level = { high: '高危', mid: '中危', low: '低危', none: '安全' }[risk];
+        const levelBox = sensitive$('sensitiveRiskLevel').closest('.sensitive-metric');
+        levelBox.classList.toggle('risk-high', risk === 'high');
+        levelBox.classList.toggle('risk-mid', risk === 'mid');
+        sensitive$('sensitiveRiskLevel').textContent = level;
+        sensitive$('sensitiveHitCount').textContent = sensitiveHits.length;
+        sensitive$('sensitiveTermCount').textContent = terms.size;
+        sensitive$('sensitiveCharCount').textContent = totalChars;
+        sensitive$('sensitiveStatus').textContent = !docs.length ? '等待输入文案。' : (sensitiveHits.length ? '共命中 ' + sensitiveHits.length + ' 处；建议在发布前逐条改写。' : '未命中词库中的敏感词。');
+        sensitiveRenderPreview(docs);
+        sensitiveRenderHits();
+    };
+
+    window.sensitiveScheduleDetect = function () {
+        sensitiveSaveOptions();
+        if (!sensitive$('sensitiveAuto').checked) return;
+        clearTimeout(sensitiveTimer);
+        sensitiveTimer = setTimeout(sensitiveDetect, 220);
+    };
+
+    function sensitiveRenderPreview(docs) {
+        const preview = sensitive$('sensitivePreview');
+        if (!docs.length) { preview.textContent = '检测结果会在这里高亮显示。'; return; }
+        const parts = [];
+        for (const doc of docs) {
+            const hits = sensitiveHits.filter(hit => hit.label === doc.label);
+            const body = docs.length > 1 || doc.label !== '文本输入'
+                ? '<div class="sensitive-panel-sub" style="margin-bottom:4px;">' + SensitiveCore.escapeHtml(doc.label) + '</div>' + SensitiveCore.highlightHtml(doc.text, hits)
+                : SensitiveCore.highlightHtml(doc.text, hits);
+            parts.push('<div' + (parts.length ? ' style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border-color);"' : '') + '>' + body + '</div>');
+        }
+        preview.innerHTML = parts.join('');
+    }
+
+    function sensitiveRenderHits() {
+        const box = sensitive$('sensitiveHits');
+        if (!sensitiveHits.length) { box.innerHTML = '<div class="sensitive-empty">暂无命中</div>'; return; }
+        const grouped = new Map();
+        for (const hit of sensitiveHits) {
+            const key = SensitiveCore.normalize(hit.term) + '|' + hit.category;
+            if (!grouped.has(key)) grouped.set(key, { hit, count: 0, places: [] });
+            const item = grouped.get(key);
+            item.count += 1;
+            if (item.places.length < 3) item.places.push(hit.label + ':' + (hit.start + 1));
+        }
+        box.innerHTML = [...grouped.values()].map(({ hit, count, places }) => {
+            const level = hit.risk === 'high' ? '高危' : hit.risk === 'mid' ? '中危' : '低危';
+            const reason = hit.note || SensitiveCore.excerpt(hit.matched, 0, hit.matched.length, 0);
+            const fix = SensitiveCore.effectiveReplacement(hit, sensitive$('sensitiveMask').value);
+            return '<div class="sensitive-hit"><div><div class="sensitive-hit-term">' + SensitiveCore.escapeHtml(hit.term) + '<span class="sensitive-tag ' + hit.risk + '">' + level + '</span></div>' +
+                '<div class="sensitive-panel-sub">' + SensitiveCore.escapeHtml(hit.category) + ' · ' + count + ' 处 · ' + SensitiveCore.escapeHtml(places.join(' / ')) + '</div></div>' +
+                '<div class="sensitive-hit-why">' + SensitiveCore.escapeHtml(reason) + '</div>' +
+                '<div class="sensitive-hit-fix">建议：' + SensitiveCore.escapeHtml(fix) + '</div></div>';
+        }).join('');
+    }
+
+    window.sensitiveCopyClean = function () {
+        const docs = sensitiveCollectDocs();
+        if (!docs.length) return sensitiveToast('请先输入文案');
+        const clean = SensitiveCore.cleanDocs(docs, sensitiveHits, sensitive$('sensitiveMask').value);
+        const text = clean.map(doc => docs.length > 1 ? '[' + doc.label + ']\n' + doc.text : doc.text).join('\n\n');
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => sensitiveToast('合规稿已复制')).catch(() => sensitiveFallbackCopy(text));
+        else sensitiveFallbackCopy(text);
+    };
+
+    function sensitiveFallbackCopy(text) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand('copy'); sensitiveToast('合规稿已复制'); } catch { sensitiveToast('复制失败，请手动选择文本'); }
+        area.remove();
+    }
+
+    window.sensitiveExportReport = function () {
+        if (!sensitiveHits.length) return sensitiveToast('暂无命中记录');
+        const rows = [['位置', '敏感词', '分类', '风险', '说明', '建议替换']];
+        sensitiveHits.forEach(hit => rows.push([hit.label + ':第' + (hit.start + 1) + '字', hit.term, hit.category, { high: '高危', mid: '中危', low: '低危' }[hit.risk], hit.note, SensitiveCore.effectiveReplacement(hit, sensitive$('sensitiveMask').value)]));
+        const csv = rows.map(row => row.map(cell => '"' + String(cell ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
+        sensitiveDownload('LT-TOOL-敏感词检测报告-' + new Date().toISOString().slice(0, 10) + '.csv', csv, 'text/csv;charset=utf-8;');
+        sensitiveToast('报告已导出');
+    };
+
+    window.sensitiveClearInput = function () {
+        sensitive$('sensitiveInput').value = '';
+        sensitiveDocs = [];
+        sensitive$('sensitiveFileInfo').textContent = 'Excel 会逐单元格检测并在结果中标注位置。';
+        sensitiveDetect();
+    };
+
+    function sensitiveBindEvents() {
+        const libraryInput = document.createElement('input');
+        libraryInput.type = 'file';
+        libraryInput.id = 'sensitiveLibraryImport';
+        libraryInput.accept = '.txt,.csv,.xlsx';
+        libraryInput.hidden = true;
+        libraryInput.addEventListener('change', async event => {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try { await sensitiveImportWords(file); }
+            catch (error) { sensitiveToast(error.message || '导入失败'); }
+            event.target.value = '';
+        });
+        document.body.appendChild(libraryInput);
+
+        sensitive$('sensitiveInput').addEventListener('keydown', event => {
+            if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); sensitiveDetect(); }
+        });
+
+        const drop = sensitive$('sensitiveDrop');
+        ['dragenter', 'dragover'].forEach(type => drop.addEventListener(type, event => { event.preventDefault(); drop.classList.add('dragover'); }));
+        ['dragleave', 'drop'].forEach(type => drop.addEventListener(type, event => { event.preventDefault(); drop.classList.remove('dragover'); }));
+        drop.addEventListener('drop', event => {
+            const file = event.dataTransfer?.files?.[0];
+            if (file) sensitiveHandleDocFile(file);
+        });
+        sensitive$('sensitiveFile').addEventListener('change', event => {
+            const file = event.target.files?.[0];
+            if (file) sensitiveHandleDocFile(file);
+            event.target.value = '';
+        });
+    }
+
+    async function sensitiveHandleDocFile(file) {
+        try {
+            sensitiveDocs = await sensitiveReadFile(file);
+            const cells = sensitiveDocs.length > 1 ? '，共 ' + sensitiveDocs.length + ' 个单元格' : '';
+            sensitive$('sensitiveFileInfo').textContent = '已载入：' + file.name + cells;
+            sensitiveSetMode('file');
+            sensitiveDetect();
+            sensitiveToast('文件已载入');
+        } catch (error) { sensitiveToast(error.message || '文件读取失败'); }
+    }
+
+    sensitiveLoad();
+    sensitiveRefreshCategories();
+    sensitiveRenderList();
+    sensitiveBindEvents();
+    sensitiveDetect();
 </script>
 </body>
 </html>

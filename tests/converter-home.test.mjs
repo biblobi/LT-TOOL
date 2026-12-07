@@ -18,7 +18,7 @@ test('profit calculator is the default home module and first navigation item', (
     /<button class="nav-btn active" title="利润测算" onclick="switchTab\('profit'\)"><span class="nav-label">利润测算<\/span><\/button>/,
   );
   // 方块按钮文字只有两字，靠 title 补全可读性与可访问性
-  assert.equal((html.match(/<button class="nav-btn[^"]*" title="[^"]+" onclick="switchTab\('/g) ?? []).length, 7);
+  assert.equal((html.match(/<button class="nav-btn[^"]*" title="[^"]+" onclick="switchTab\('/g) ?? []).length, 8);
   // 导航按钮是正方形，文字用 .nav-label 锁成每行两个字
   assert.match(html, /\.nav-label \{[^}]*width: 2\.4em/);
   assert.match(html, /\.nav-btn,\s*\n\s*\.converter-jump \{[\s\S]*?aspect-ratio: 1 \/ 1;/);
@@ -1393,7 +1393,7 @@ test('guide tab and marketplace switching expose automatic UK/EU fees without in
   ]) assert.match(html, new RegExp(required.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 
   assert.match(html, /country === 'MX' \|\| baseFee === null/);
-  assert.match(html, /const index = \['profit','converter','pdf','image','removebg','currency','guide'\]\.indexOf\(name\)/);
+  assert.match(html, /const index = \['profit','converter','pdf','image','removebg','currency','sensitive','guide'\]\.indexOf\(name\)/);
 });
 
 test('guide explains complex calculations, special interactions, and data-source boundaries', () => {
