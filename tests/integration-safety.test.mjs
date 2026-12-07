@@ -68,9 +68,10 @@ test('sensitive replacements respect placeholders and clean docs preserve untouc
  const core=loadSensitiveCore();
  const docs=[{label:'文本输入',text:'Use cheap parts.'}];
  const hits=core.findMatches(docs,[{term:'cheap',note:'价格宣称',replacement:'affordable'}],{ignoreCase:true});
- assert.equal(core.effectiveReplacement(hits[0],'【已屏蔽】'),'affordable');
- assert.equal(core.effectiveReplacement({replacement:'(严禁使用)'},'【已屏蔽】'),'【已屏蔽】');
- assert.equal(core.cleanDocs(docs,hits,'【已屏蔽】')[0].text,'Use affordable parts.');
+ assert.equal(core.effectiveReplacement(hits[0],'无'),'affordable');
+ assert.equal(core.effectiveReplacement({replacement:'(严禁使用)'},'无'),'无');
+ assert.equal(core.effectiveReplacement({replacement:''}),'无');
+ assert.equal(core.cleanDocs(docs,hits,'无')[0].text,'Use affordable parts.');
 });
 test('sensitive highlight escapes markup and risk inference labels high-risk terms',()=>{
  const core=loadSensitiveCore();
@@ -82,14 +83,25 @@ test('sensitive highlight escapes markup and risk inference labels high-risk ter
  assert.equal(core.inferRisk({note:'疾病宣称',replacement:'support'}),'mid');
  assert.equal(core.inferCategory({note:'FIFRA 农药宣称',term:'pesticide'}),'农药与杀菌');
 });
-test('sensitive module is reachable and embedded dictionary holds 636 source rows',()=>{
+test('sensitive module is reachable and embedded dictionary reflects the curated word list',()=>{
  assert.match(html,/<button class="nav-btn" title="敏感词检测 \/ 文案合规" onclick="switchTab\('sensitive'\)">/);
  assert.match(html,/<div id="module-sensitive" class="container converter-home">/);
- const raw=html.match(/const SENSITIVE_DEFAULT_RAW = (\[[\s\S]*?\]);\r?\n    const SENSITIVE_DEFAULT/)?.[1];
+ const raw=html.match(/const SENSITIVE_DEFAULT_RAW = (\[[\s\S]*?\]);\r?\n    const SENSITIVE_ADDED_RAW/)?.[1];
  assert.ok(raw,'missing embedded sensitive dictionary');
  const dictionary=vm.runInNewContext('('+raw+')');
- assert.equal(dictionary.length,636);
+ assert.equal(dictionary.length,675);
  assert.equal(dictionary[0].join('|'),'Emoji|Emoji表情；有版权保护(商业使用需授权)|Emoticon / Smiley face');
+ const terms=dictionary.map(row=>row[0]);
+ assert.ok(!terms.includes('LED'),'LED should be removed');
+ assert.ok(!terms.includes('SM'),'SM should be removed');
+ const addedRaw=html.match(/const SENSITIVE_ADDED_RAW = (\[[\s\S]*?\]);\r?\n    const SENSITIVE_DEFAULT/)?.[1];
+ assert.ok(addedRaw,'missing added word list');
+ const added=vm.runInNewContext('('+addedRaw+')');
+ assert.equal(added.length,41);
+ assert.ok(added.some(row=>row[0]==='Resistant to dust mites'&&row[2]==='删除未经许可的防螨宣称'));
+ assert.ok(added.some(row=>row[0]==='30% more powerful'&&row[2]==='提供测试依据'));
+ assert.ok(added.some(row=>row[0]==='Eliminate wrinkles'&&row[2].includes('Reduce the appearance of wrinkles')));
+ assert.match(html,/value="无"/);
 });
 test('sensitive library stays fully visible, defaults to enabled and only appends imports',()=>{
  assert.match(html,/id="sensitiveSelectAll" type="checkbox" checked onchange="sensitiveToggleAll\(this\.checked\)"/);
@@ -101,6 +113,8 @@ test('sensitive library stays fully visible, defaults to enabled and only append
  assert.match(html,/现有词条未删除/);
  assert.match(html,/sensitiveSetSelectedEnabled/);
  assert.doesNotMatch(html,/window\.sensitiveDeleteSelected/);
+ assert.match(html,/\['led', 'sm'\]/);
+ assert.match(html,/SENSITIVE_MIGRATION_KEY/);
 });
 
 
